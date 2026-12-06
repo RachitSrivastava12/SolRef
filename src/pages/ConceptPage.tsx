@@ -11,7 +11,7 @@ import type { ConceptLink } from "../lib/concepts";
 import { chapterConcepts, chapterForConceptId } from "../lib/chapters";
 import { deepDiveFor } from "../lib/deepDives";
 import ConceptDiagram, { hasDiagram } from "../lib/Diagrams";
-import ConceptLab, { hasLab, AlpenglowEmbed } from "../lib/Labs";
+import ConceptLab, { hasLab, AlpenglowEmbed, AlpenglowInfo } from "../lib/Labs";
 
 function useActiveSection(ids: string[]) {
   const [active, setActive] = useState(ids[0]);
@@ -302,6 +302,7 @@ export default function ConceptPage() {
               <a key={anchor} href={`#${anchor}`} className={`docs-toc__link ${active === anchor ? "on" : ""}`}>{label}</a>
             ))}
           </nav>
+          {m.id === "alpenglow" && <AlpenglowInfo />}
         </aside>
       </div>
 

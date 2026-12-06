@@ -3,7 +3,7 @@
 // Keyed by concept id. Pure-black, green-accent, no extra deps.
 import { useState, useEffect, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { ExternalLink, Play } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 
 const A = "var(--neon-green)";
 const RED = "var(--sol-red)";
@@ -205,44 +205,48 @@ function TowerLockout() {
   );
 }
 
+const SCL_INFO = [
+  "Circles are validators. The gold ring is the current leader.",
+  "Blue dots are shreds, green are votes, orange are certificates.",
+  "The timeline follows the hero transaction from inclusion to finality.",
+  "The 150ms clock starts after the block is complete.",
+];
+
+export function AlpenglowInfo({ compact = false }: { compact?: boolean }) {
+  return (
+    <div className={`scl-info${compact ? " scl-info--mobile" : ""}`}>
+      <div className="eyebrow">Visualization</div>
+      <h3>What you're seeing</h3>
+      <ul>
+        {SCL_INFO.map((line) => (
+          <li key={line}>{line}</li>
+        ))}
+      </ul>
+      <a href={SCL_COMPARE} target="_blank" rel="noopener noreferrer">
+        Compare with TowerBFT <ExternalLink size={11} />
+      </a>
+    </div>
+  );
+}
+
 export function AlpenglowEmbed() {
-  const [loaded, setLoaded] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const start = () => {
-    setLoaded(true);
-    setLoading(true);
-  };
+  const [loading, setLoading] = useState(true);
 
   return (
     <figure style={{ margin: 0 }}>
       <div className="scl-frame">
-        {!loaded ? (
-          <button type="button" className="scl-poster" onClick={start} aria-label="Play the Alpenglow simulation">
-            <img
-              src="/alpenglow-embed-poster.jpg"
-              alt="Alpenglow consensus simulation with votes, certificates, and block production"
-            />
-            <span className="scl-poster-shade" />
-            <span className="scl-play">
-              <Play size={18} /> Play the simulation
-            </span>
-            <span className="scl-poster-note">Loads the Solana Consensus Lab simulator, about 2 MB</span>
-          </button>
-        ) : (
-          <>
-            <iframe
-              src={SCL_EMBED}
-              title="Alpenglow consensus simulation"
-              className="scl-iframe"
-              onLoad={() => setLoading(false)}
-              referrerPolicy="strict-origin-when-cross-origin"
-            />
-            {loading && (
-              <div className="scl-loading" role="status">
-                Loading the simulator...
-              </div>
-            )}
-          </>
+        <iframe
+          src={SCL_EMBED}
+          title="Alpenglow consensus simulation"
+          className="scl-iframe"
+          loading="lazy"
+          onLoad={() => setLoading(false)}
+          referrerPolicy="strict-origin-when-cross-origin"
+        />
+        {loading && (
+          <div className="scl-loading" role="status">
+            Loading the simulator...
+          </div>
         )}
       </div>
       <figcaption className="scl-caption">
@@ -253,6 +257,7 @@ export function AlpenglowEmbed() {
           Compare with TowerBFT in the full lab <ExternalLink size={15} />
         </a>
       </div>
+      <AlpenglowInfo compact />
     </figure>
   );
 }
