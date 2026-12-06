@@ -29,7 +29,10 @@ links:
   - label: Anza — original Alpenglow design
     url: https://www.anza.xyz/blog/alpenglow-a-new-consensus-for-solana
     sourceKind: primary
-aiAssisted: unknown
+  - label: "Anza: Alpenglow white paper v1.1"
+    url: https://www.anza.xyz/alpenglow-1-1
+    sourceKind: primary
+aiAssisted: yes
 codeLanguage: typescript
 ---
 
@@ -42,6 +45,7 @@ Alpenglow is Solana's live mainnet consensus protocol. Votor replaced Tower BFT 
 - Votor replaces Tower BFT with direct validator votes and aggregate BLS certificates
 - Vote transactions are no longer included in blocks
 - Votor targets roughly 150ms finality and tolerates 20% adversarial plus 20% offline stake
+- The roughly 150ms target is measured after a block is complete, not from transaction submission; a transaction that lands early waits for block assembly
 - Rotor is planned for a later release; it is not live or scheduled and would replace Turbine
 - The Foundation's current migration guide lists Agave-based clients for Alpenglow and says Firedancer and Frankendancer are not supported for that migration; check the guide for changes.
 - Validators need a registered BLS key and 0.8 SOL VAT per epoch; an unpaid fee stops voting and block production the next epoch
@@ -52,11 +56,12 @@ Alpenglow is Solana's live mainnet consensus protocol. Votor replaced Tower BFT 
 
 ## Why it matters
 
-Alpenglow has replaced Tower BFT on mainnet, so validator voting no longer adds vote transactions to blocks. The Foundation targets finality in roughly 150ms, down from about 12.8 seconds. For app builders, execution and transaction formats stay the same, but `confirmed` and `finalized` now report the same consensus state. Infrastructure that consumes blocks, Geyser streams, vote data, or timestamps needs to account for the protocol changes.
+Alpenglow has replaced Tower BFT on mainnet, so validator voting no longer adds vote transactions to blocks. The Foundation targets finality in roughly 150ms, down from about 12.8 seconds. That target starts once the block is complete. A transaction that arrives while the leader is still building the block waits for block assembly before Votor can finalize it, so the time a user experiences can be longer than the finality target. For app builders, execution and transaction formats stay the same, but `confirmed` and `finalized` now report the same consensus state. Infrastructure that consumes blocks, Geyser streams, vote data, or timestamps needs to account for the protocol changes.
 
 ## Common mistakes
 - Assuming Rotor is already live — Votor is live; Rotor is a later, unscheduled phase
 - Confusing roughly 150ms finality with the separate 200ms mainnet slot time
+- Reading the roughly 150ms target as end-to-end user latency; block assembly can take up to a slot before consensus starts
 - Expecting Alpenglow to change SVM execution, program code, or transaction formats
 - Treating `confirmed` and `finalized` as different levels of consensus on mainnet today.
 - Building new code around `confirmed` without accounting for its planned removal.
@@ -67,6 +72,8 @@ Alpenglow has replaced Tower BFT on mainnet, so validator voting no longer adds 
 ```typescript
 // Alpenglow is a validator protocol change; apps still read transaction
 // status through RPC. Use `finalized` for new confirmation flows.
+// Requires Node 22+ and @solana/web3.js 1.x.
+// Verified on Node 26.13.1 with @solana/web3.js 1.99.0 against mainnet-beta.
 import { Connection, clusterApiUrl } from "@solana/web3.js";
 
 const connection = new Connection(clusterApiUrl("mainnet-beta"), "finalized");

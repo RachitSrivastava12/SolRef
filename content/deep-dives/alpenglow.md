@@ -15,6 +15,8 @@ stages:
 sourceNotes:
   - Votor is live on mainnet; Rotor is planned for a later release and is not
     yet scheduled.
+  - The 150ms median is measured after a block has been distributed; block
+    assembly is a separate phase.
   - Votor's direct votes and aggregate BLS certificates replaced Tower's
     on-chain vote transactions.
   - Mainnet activation began in epoch 1064; Tower handed off after the migration
@@ -33,7 +35,7 @@ reviewStatus: pending-expert-review
 lastReviewed: null
 expertReviewer: null
 temporalStatus: mixed
-aiAssisted: unknown
+aiAssisted: yes
 provenance: legacy-provenance-not-recorded
 license: GPL-3.0-only
 links:
@@ -78,6 +80,16 @@ Alpenglow replaces Tower's 32-slot rooting path, which took about 12.8 seconds, 
 - The Foundation's target is roughly 150ms finality, down from about 12.8 seconds under Tower.
 - Slot time is 200ms after a separate rollout; don't equate slot duration with finality latency.
 - Votor tolerates 20% adversarial stake plus 20% offline stake.
+
+### Finality starts after the block is complete
+
+The roughly 150ms target measures Votor's voting and certification phase, starting after the leader has produced and distributed the block. It is not the time from signing to confirmation. A transaction that arrives early in a slot waits for the leader to finish the block, then pays the finality phase; a transaction that arrives in the last slice pays almost none of the block assembly time. The same healthy cluster can therefore show very different end-to-end times depending on when the transaction lands.
+
+#### Key points
+
+- 150ms is consensus finality after block completion, not end-to-end user latency.
+- Block assembly can take up to one slot, so early transactions wait before voting starts.
+- The paper measures finalization after block distribution (§1.3, Fig. 14).
 
 ## Rotor
 

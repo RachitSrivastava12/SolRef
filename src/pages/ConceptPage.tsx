@@ -11,7 +11,7 @@ import type { ConceptLink } from "../lib/concepts";
 import { chapterConcepts, chapterForConceptId } from "../lib/chapters";
 import { deepDiveFor } from "../lib/deepDives";
 import ConceptDiagram, { hasDiagram } from "../lib/Diagrams";
-import ConceptLab, { hasLab } from "../lib/Labs";
+import ConceptLab, { hasLab, AlpenglowEmbed, AlpenglowInfo } from "../lib/Labs";
 
 function useActiveSection(ids: string[]) {
   const [active, setActive] = useState(ids[0]);
@@ -36,7 +36,17 @@ export default function ConceptPage() {
   const concept = conceptById(id);
   const [copied, setCopied] = useState(false);
 
-  useEffect(() => { window.scrollTo(0, 0); }, [id]);
+  useEffect(() => {
+    const hash = window.location.hash.slice(1);
+    if (hash) {
+      const el = document.getElementById(hash);
+      if (el) {
+        setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 90);
+        return;
+      }
+    }
+    window.scrollTo(0, 0);
+  }, [id]);
 
   const m = concept ? metaFor(concept.title) : null;
   const deepDive = m ? deepDiveFor(m.id) : undefined;
@@ -181,7 +191,7 @@ export default function ConceptPage() {
               <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 14 }}>
                 <span className="eyebrow">Try it</span>
               </div>
-              <ConceptLab id={m.id} />
+              {m.id === "alpenglow" ? <AlpenglowEmbed /> : <ConceptLab id={m.id} />}
             </section>
           )}
 
@@ -292,6 +302,7 @@ export default function ConceptPage() {
               <a key={anchor} href={`#${anchor}`} className={`docs-toc__link ${active === anchor ? "on" : ""}`}>{label}</a>
             ))}
           </nav>
+          {m.id === "alpenglow" && <AlpenglowInfo />}
         </aside>
       </div>
 

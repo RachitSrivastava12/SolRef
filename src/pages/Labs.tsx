@@ -6,6 +6,7 @@ import ConceptLab from "../lib/Labs";
 import { conceptById, metaFor } from "../lib/concepts";
 
 const LABS = [
+  { id: "alpenglow", anchor: "alpenglow", title: "Alpenglow consensus simulator", blurb: "Runs the Alpenglow lab on the consensus page. The full SCL lab has the TowerBFT comparison." },
   { id: "proof-of-history", anchor: "poh", title: "Proof of History (Tower-era model)", blurb: "Play the SHA-256 chain forward and see how PoH supplied Solana's clock under Tower BFT. Alpenglow changed block pacing and timestamp semantics." },
   { id: "sealevel", anchor: "sealevel", title: "Sealevel scheduler", blurb: "Change which account each transaction writes and watch what runs in parallel vs. what serializes." },
   { id: "priority-fees", anchor: "fees", title: "Fee & compute estimator", blurb: "Slide the compute-unit limit and price; watch the base + priority fee update live." },
