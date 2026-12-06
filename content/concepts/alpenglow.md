@@ -32,7 +32,7 @@ links:
   - label: "Anza: Alpenglow white paper v1.1"
     url: https://www.anza.xyz/alpenglow-1-1
     sourceKind: primary
-aiAssisted: unknown
+aiAssisted: yes
 codeLanguage: typescript
 ---
 

@@ -35,7 +35,7 @@ reviewStatus: pending-expert-review
 lastReviewed: null
 expertReviewer: null
 temporalStatus: mixed
-aiAssisted: unknown
+aiAssisted: yes
 provenance: legacy-provenance-not-recorded
 license: GPL-3.0-only
 links:
