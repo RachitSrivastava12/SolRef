@@ -219,6 +219,7 @@ const standaloneInnovationResults: SiteSearchResult[] = innovations
   });
 
 const labDocs = [
+  { id: "lab-alpenglow", title: "Alpenglow consensus simulator", route: "/docs/alpenglow#lab", icon: "Zap", body: "Run the Alpenglow lab on the consensus page. The full SCL lab has the TowerBFT comparison." },
   { id: "lab-poh", title: "Proof of History lab", route: "/labs#poh", icon: "Clock", body: "Play the SHA-256 chain forward and see how PoH supplied Solana's clock under Tower BFT. Alpenglow changed block pacing and timestamp semantics." },
   { id: "lab-sealevel", title: "Sealevel scheduler lab", route: "/labs#sealevel", icon: "Cpu", body: "Change which account each transaction writes and watch what runs in parallel versus what serializes." },
   { id: "lab-fees", title: "Fee and compute estimator", route: "/labs#fees", icon: "Activity", body: "Slide the compute-unit limit and price; watch the base and priority fee update live." },

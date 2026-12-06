@@ -2,9 +2,16 @@
 // a hard-to-visualize behavior into something you toggle/slide and watch react.
 // Keyed by concept id. Pure-black, green-accent, no extra deps.
 import { useState, useEffect, type ReactNode } from "react";
+import { Link } from "react-router-dom";
+import { ExternalLink, Play } from "lucide-react";
 
 const A = "var(--neon-green)";
 const RED = "var(--sol-red)";
+const SCL_ORIGIN = (
+  (import.meta.env.VITE_SCL_ORIGIN as string) || "https://www.solanaconsensuslab.com"
+).replace(/\/$/, "");
+const SCL_EMBED = `${SCL_ORIGIN}/?embed=1&scenario=ideal&mode=alpenglow&autoplay=1&utm_source=solref&utm_medium=embed`;
+const SCL_COMPARE = `${SCL_ORIGIN}/?scenario=ideal&mode=compare&utm_source=solref&utm_medium=cta`;
 
 function LabShell({ title, hint, children }: { title: string; hint: string; children: ReactNode }) {
   return (
@@ -198,7 +205,106 @@ function TowerLockout() {
   );
 }
 
+export function AlpenglowEmbed() {
+  const [loaded, setLoaded] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const start = () => {
+    setLoaded(true);
+    setLoading(true);
+  };
+
+  return (
+    <figure style={{ margin: 0 }}>
+      <div className="scl-frame">
+        {!loaded ? (
+          <button type="button" className="scl-poster" onClick={start} aria-label="Play the Alpenglow simulation">
+            <img
+              src="/alpenglow-embed-poster.jpg"
+              alt="Alpenglow consensus simulation with votes, certificates, and block production"
+            />
+            <span className="scl-poster-shade" />
+            <span className="scl-play">
+              <Play size={18} /> Play the simulation
+            </span>
+            <span className="scl-poster-note">Loads the Solana Consensus Lab simulator, about 2 MB</span>
+          </button>
+        ) : (
+          <>
+            <iframe
+              src={SCL_EMBED}
+              title="Alpenglow consensus simulation"
+              className="scl-iframe"
+              onLoad={() => setLoading(false)}
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
+            {loading && (
+              <div className="scl-loading" role="status">
+                Loading the simulator...
+              </div>
+            )}
+          </>
+        )}
+      </div>
+      <figcaption className="scl-caption">
+        The 150ms clock starts after the block is complete. The full lab has the side-by-side TowerBFT comparison.
+      </figcaption>
+      <div className="scl-actions">
+        <a className="btn btn-grad" href={SCL_COMPARE} target="_blank" rel="noopener noreferrer">
+          Compare with TowerBFT in the full lab <ExternalLink size={15} />
+        </a>
+      </div>
+    </figure>
+  );
+}
+
+function AlpenglowLabCard() {
+  return (
+    <LabShell
+      title="Alpenglow consensus simulator"
+      hint="Runs the Alpenglow lab on the consensus page. The full SCL lab has the TowerBFT comparison."
+    >
+      <Link
+        to="/docs/alpenglow#lab"
+        style={{ display: "block", borderRadius: 9, overflow: "hidden", border: "1px solid var(--line)", position: "relative" }}
+      >
+        <img
+          src="/alpenglow-embed-poster.jpg"
+          alt="Alpenglow consensus simulation"
+          style={{ width: "100%", display: "block", opacity: 0.82 }}
+        />
+        <span
+          style={{
+            position: "absolute",
+            inset: 0,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            background: "rgba(0,0,0,.25)",
+          }}
+        >
+          <span
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 8,
+              background: A,
+              color: "#04140d",
+              fontSize: 13,
+              fontWeight: 700,
+              padding: "10px 14px",
+              borderRadius: 8,
+            }}
+          >
+            Open the simulation
+          </span>
+        </span>
+      </Link>
+    </LabShell>
+  );
+}
+
 const labs: Record<string, () => ReactNode> = {
+  alpenglow: () => <AlpenglowLabCard />,
   "proof-of-history": () => <PohClock />,
   sealevel: () => <SealevelLab />,
   "priority-fees": () => <FeeEstimator />,
