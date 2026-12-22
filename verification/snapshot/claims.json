@@ -1,5 +1,5 @@
 {
-  "evaluatedAt": "2026-12-22T04:05:20.912Z",
+  "evaluatedAt": "2026-12-22T04:09:48.738Z",
   "results": [
     {
       "id": "alpenglow-live-mainnet",
@@ -44,12 +44,12 @@
         "state": "active",
         "activatedSlot": 459648000,
         "activatedEpoch": 1064,
-        "observedAtSlot": 484460549,
-        "checkedAt": "2026-12-22T04:05:20.912Z",
+        "observedAtSlot": 484461771,
+        "checkedAt": "2026-12-22T04:09:48.738Z",
         "stale": false,
         "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
       },
-      "checkedAt": "2026-12-22T04:05:20.912Z"
+      "checkedAt": "2026-12-22T04:09:48.738Z"
     },
     {
       "id": "alpenglow-fast-leader-handover-not-live",
@@ -92,12 +92,12 @@
         "state": "inactive",
         "activatedSlot": null,
         "activatedEpoch": null,
-        "observedAtSlot": 484460549,
-        "checkedAt": "2026-12-22T04:05:20.912Z",
+        "observedAtSlot": 484461771,
+        "checkedAt": "2026-12-22T04:09:48.738Z",
         "stale": false,
         "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
       },
-      "checkedAt": "2026-12-22T04:05:20.912Z"
+      "checkedAt": "2026-12-22T04:09:48.738Z"
     },
     {
       "id": "slot-time-350ms-live",
@@ -140,12 +140,12 @@
         "state": "active",
         "activatedSlot": 440208000,
         "activatedEpoch": 1019,
-        "observedAtSlot": 484460549,
-        "checkedAt": "2026-12-22T04:05:20.912Z",
+        "observedAtSlot": 484461771,
+        "checkedAt": "2026-12-22T04:09:48.738Z",
         "stale": false,
         "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
       },
-      "checkedAt": "2026-12-22T04:05:20.912Z"
+      "checkedAt": "2026-12-22T04:09:48.738Z"
     },
     {
       "id": "slot-time-300ms-live",
@@ -188,12 +188,12 @@
         "state": "active",
         "activatedSlot": 441936000,
         "activatedEpoch": 1023,
-        "observedAtSlot": 484460549,
-        "checkedAt": "2026-12-22T04:05:20.912Z",
+        "observedAtSlot": 484461771,
+        "checkedAt": "2026-12-22T04:09:48.738Z",
         "stale": false,
         "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
       },
-      "checkedAt": "2026-12-22T04:05:20.912Z"
+      "checkedAt": "2026-12-22T04:09:48.738Z"
     },
     {
       "id": "slot-time-250ms-live",
@@ -236,12 +236,12 @@
         "state": "active",
         "activatedSlot": 447552000,
         "activatedEpoch": 1036,
-        "observedAtSlot": 484460549,
-        "checkedAt": "2026-12-22T04:05:20.912Z",
+        "observedAtSlot": 484461771,
+        "checkedAt": "2026-12-22T04:09:48.738Z",
         "stale": false,
         "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
       },
-      "checkedAt": "2026-12-22T04:05:20.912Z"
+      "checkedAt": "2026-12-22T04:09:48.738Z"
     },
     {
       "id": "slot-time-200ms-live",
@@ -286,12 +286,12 @@
         "state": "active",
         "activatedSlot": 454464000,
         "activatedEpoch": 1052,
-        "observedAtSlot": 484460549,
-        "checkedAt": "2026-12-22T04:05:20.912Z",
+        "observedAtSlot": 484461771,
+        "checkedAt": "2026-12-22T04:09:48.738Z",
         "stale": false,
         "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
       },
-      "checkedAt": "2026-12-22T04:05:20.912Z"
+      "checkedAt": "2026-12-22T04:09:48.738Z"
     },
     {
       "id": "bls-pubkey-in-vote-account-live",
@@ -330,12 +330,12 @@
         "state": "active",
         "activatedSlot": 431568000,
         "activatedEpoch": 999,
-        "observedAtSlot": 484460549,
-        "checkedAt": "2026-12-22T04:05:20.912Z",
+        "observedAtSlot": 484461771,
+        "checkedAt": "2026-12-22T04:09:48.738Z",
         "stale": false,
         "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
       },
-      "checkedAt": "2026-12-22T04:05:20.912Z"
+      "checkedAt": "2026-12-22T04:09:48.738Z"
     },
     {
       "id": "double-disinflation-not-live",
@@ -377,12 +377,12 @@
         "state": "inactive",
         "activatedSlot": null,
         "activatedEpoch": null,
-        "observedAtSlot": 484460549,
-        "checkedAt": "2026-12-22T04:05:20.912Z",
+        "observedAtSlot": 484461771,
+        "checkedAt": "2026-12-22T04:09:48.738Z",
         "stale": false,
         "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
       },
-      "checkedAt": "2026-12-22T04:05:20.912Z"
+      "checkedAt": "2026-12-22T04:09:48.738Z"
     },
     {
       "id": "alpenglow-finality-is-a-target",
@@ -452,12 +452,12 @@
         "state": "active",
         "activatedSlot": 479952000,
         "activatedEpoch": 1111,
-        "observedAtSlot": 484460549,
-        "checkedAt": "2026-12-22T04:05:20.912Z",
+        "observedAtSlot": 484461771,
+        "checkedAt": "2026-12-22T04:09:48.738Z",
         "stale": false,
         "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
       },
-      "checkedAt": "2026-12-22T04:05:20.912Z"
+      "checkedAt": "2026-12-22T04:09:48.738Z"
     },
     {
       "id": "zk-elgamal-proof-reenabled",
@@ -494,12 +494,12 @@
         "state": "active",
         "activatedSlot": 424224000,
         "activatedEpoch": 982,
-        "observedAtSlot": 484460549,
-        "checkedAt": "2026-12-22T04:05:20.912Z",
+        "observedAtSlot": 484461771,
+        "checkedAt": "2026-12-22T04:09:48.738Z",
         "stale": false,
         "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
       },
-      "checkedAt": "2026-12-22T04:05:20.912Z"
+      "checkedAt": "2026-12-22T04:09:48.738Z"
     },
     {
       "id": "bls12-381-syscalls-live",
@@ -536,12 +536,12 @@
         "state": "active",
         "activatedSlot": 425952004,
         "activatedEpoch": 986,
-        "observedAtSlot": 484460549,
-        "checkedAt": "2026-12-22T04:05:20.912Z",
+        "observedAtSlot": 484461771,
+        "checkedAt": "2026-12-22T04:09:48.738Z",
         "stale": false,
         "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
       },
-      "checkedAt": "2026-12-22T04:05:20.912Z"
+      "checkedAt": "2026-12-22T04:09:48.738Z"
     },
     {
       "id": "sbpf-v3-execution-live",
@@ -578,12 +578,12 @@
         "state": "active",
         "activatedSlot": 428976000,
         "activatedEpoch": 993,
-        "observedAtSlot": 484460549,
-        "checkedAt": "2026-12-22T04:05:20.912Z",
+        "observedAtSlot": 484461771,
+        "checkedAt": "2026-12-22T04:09:48.738Z",
         "stale": false,
         "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
       },
-      "checkedAt": "2026-12-22T04:05:20.912Z"
+      "checkedAt": "2026-12-22T04:09:48.738Z"
     },
     {
       "id": "kit-is-v8",
@@ -628,10 +628,10 @@
         "latest": "8.7.0",
         "published": "2026-12-18T18:58:32.270Z",
         "url": "https://www.npmjs.com/package/@solana/kit",
-        "checkedAt": "2026-12-22T04:05:20.912Z",
+        "checkedAt": "2026-12-22T04:09:48.738Z",
         "stale": false
       },
-      "checkedAt": "2026-12-22T04:05:20.912Z"
+      "checkedAt": "2026-12-22T04:09:48.738Z"
     },
     {
       "id": "web3js-latest-is-v3",
@@ -675,10 +675,10 @@
         "latest": "3.2.1",
         "published": "2026-11-10T21:20:14.470Z",
         "url": "https://www.npmjs.com/package/@solana/web3.js",
-        "checkedAt": "2026-12-22T04:05:20.912Z",
+        "checkedAt": "2026-12-22T04:09:48.738Z",
         "stale": false
       },
-      "checkedAt": "2026-12-22T04:05:20.912Z"
+      "checkedAt": "2026-12-22T04:09:48.738Z"
     },
     {
       "id": "anchor-crate-is-1x",
@@ -723,10 +723,10 @@
         "latest": "1.2.2",
         "published": "2026-10-28T15:24:03.845546Z",
         "url": "https://crates.io/crates/anchor-lang",
-        "checkedAt": "2026-12-22T04:05:20.912Z",
+        "checkedAt": "2026-12-22T04:09:48.738Z",
         "stale": false
       },
-      "checkedAt": "2026-12-22T04:05:20.912Z"
+      "checkedAt": "2026-12-22T04:09:48.738Z"
     },
     {
       "id": "anchor-ts-client-is-anchor-lang-core",
@@ -765,10 +765,10 @@
         "latest": "1.2.2",
         "published": "2026-10-28T15:19:44.008Z",
         "url": "https://www.npmjs.com/package/@anchor-lang/core",
-        "checkedAt": "2026-12-22T04:05:20.912Z",
+        "checkedAt": "2026-12-22T04:09:48.738Z",
         "stale": false
       },
-      "checkedAt": "2026-12-22T04:05:20.912Z"
+      "checkedAt": "2026-12-22T04:09:48.738Z"
     },
     {
       "id": "coral-anchor-package-is-legacy",
@@ -807,10 +807,10 @@
         "latest": "0.32.1",
         "published": "2025-10-10T02:34:12.654Z",
         "url": "https://www.npmjs.com/package/@coral-xyz/anchor",
-        "checkedAt": "2026-12-22T04:05:20.912Z",
+        "checkedAt": "2026-12-22T04:09:48.738Z",
         "stale": false
       },
-      "checkedAt": "2026-12-22T04:05:20.912Z"
+      "checkedAt": "2026-12-22T04:09:48.738Z"
     },
     {
       "id": "agave-stable-is-4x",
@@ -850,10 +850,10 @@
         "latest": "v4.5.0",
         "published": "2026-12-08T21:55:58Z",
         "url": "https://github.com/anza-xyz/agave/releases/tag/v4.5.0",
-        "checkedAt": "2026-12-22T04:05:20.912Z",
+        "checkedAt": "2026-12-22T04:09:48.738Z",
         "stale": false
       },
-      "checkedAt": "2026-12-22T04:05:20.912Z"
+      "checkedAt": "2026-12-22T04:09:48.738Z"
     },
     {
       "id": "tx-v1-live-mainnet",
@@ -898,12 +898,12 @@
         "state": "active",
         "activatedSlot": 447120000,
         "activatedEpoch": 1035,
-        "observedAtSlot": 484460549,
-        "checkedAt": "2026-12-22T04:05:20.912Z",
+        "observedAtSlot": 484461771,
+        "checkedAt": "2026-12-22T04:09:48.738Z",
         "stale": false,
         "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
       },
-      "checkedAt": "2026-12-22T04:05:20.912Z"
+      "checkedAt": "2026-12-22T04:09:48.738Z"
     },
     {
       "id": "tx-v1-lock-limit-96-not-live",
@@ -945,12 +945,12 @@
         "state": "inactive",
         "activatedSlot": null,
         "activatedEpoch": null,
-        "observedAtSlot": 484460549,
-        "checkedAt": "2026-12-22T04:05:20.912Z",
+        "observedAtSlot": 484461771,
+        "checkedAt": "2026-12-22T04:09:48.738Z",
         "stale": false,
         "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
       },
-      "checkedAt": "2026-12-22T04:05:20.912Z"
+      "checkedAt": "2026-12-22T04:09:48.738Z"
     },
     {
       "id": "tx-v1-lock-limit-128-not-live",
@@ -992,16 +992,16 @@
         "state": "inactive",
         "activatedSlot": null,
         "activatedEpoch": null,
-        "observedAtSlot": 484460549,
-        "checkedAt": "2026-12-22T04:05:20.912Z",
+        "observedAtSlot": 484461771,
+        "checkedAt": "2026-12-22T04:09:48.738Z",
         "stale": false,
         "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
       },
-      "checkedAt": "2026-12-22T04:05:20.912Z"
+      "checkedAt": "2026-12-22T04:09:48.738Z"
     },
     {
       "id": "block-limit-100m-cu-live",
-      "statement": "Blocks may use up to 100M compute units on mainnet-beta; the gate activated in epoch 1009.",
+      "statement": "The SIMD-0286 block-limit gate (100M CU at the 400 ms baseline) is active on mainnet-beta; it activated in epoch 1009.",
       "check": {
         "type": "feature-gate",
         "feature": "raise_block_limits_to_100m",
@@ -1041,12 +1041,314 @@
         "state": "active",
         "activatedSlot": 435888000,
         "activatedEpoch": 1009,
-        "observedAtSlot": 484460549,
-        "checkedAt": "2026-12-22T04:05:20.912Z",
+        "observedAtSlot": 484461771,
+        "checkedAt": "2026-12-22T04:09:48.738Z",
         "stale": false,
         "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
       },
-      "checkedAt": "2026-12-22T04:05:20.912Z"
+      "checkedAt": "2026-12-22T04:09:48.738Z"
+    },
+    {
+      "id": "block-limits-at-200ms",
+      "statement": "At 200 ms slots, Agave applies a 50M CU per-block limit and a 20M CU per-writable-account limit (SIMD-0286's 100M baseline scaled by SIMD-0525), unless a SIMD-0698 stage is active.",
+      "check": {
+        "type": "manual"
+      },
+      "simd": "0525",
+      "sources": [
+        {
+          "url": "https://github.com/anza-xyz/agave/blob/1336c90739ae64c1abb5dcdd92bd412afb184d89/runtime/src/slot_params.rs",
+          "kind": "implementation",
+          "label": "Agave runtime/src/slot_params.rs (200 ms params and SIMD-0698 stages)"
+        },
+        {
+          "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0525-reduce-slot-times.md",
+          "kind": "specification",
+          "label": "SIMD-0525 (limits composed with SIMD-0286)"
+        }
+      ],
+      "pages": [
+        "/docs/async-execution",
+        "/docs/compute-units",
+        "/docs/blocks-slots"
+      ],
+      "sdk": null,
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "reviewedAt": null
+      },
+      "file": "verification/claims/transactions.yaml",
+      "outcome": "manual",
+      "observed": "not machine-checkable"
+    },
+    {
+      "id": "per-transaction-cu-limit",
+      "statement": "A single transaction can request at most 1.4M compute units.",
+      "check": {
+        "type": "manual"
+      },
+      "simd": null,
+      "sources": [
+        {
+          "url": "https://github.com/anza-xyz/agave/blob/1336c90739ae64c1abb5dcdd92bd412afb184d89/program-runtime/src/execution_budget.rs",
+          "kind": "implementation",
+          "label": "Agave MAX_COMPUTE_UNIT_LIMIT"
+        }
+      ],
+      "pages": [
+        "/docs/compute-units",
+        "/docs/async-execution"
+      ],
+      "sdk": null,
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "reviewedAt": null
+      },
+      "file": "verification/claims/transactions.yaml",
+      "outcome": "manual",
+      "observed": "not machine-checkable"
+    },
+    {
+      "id": "block-limit-200ms-60m-not-live",
+      "statement": "The SIMD-0698 stage raising the 200 ms block limit to 60M CU is not active on mainnet-beta.",
+      "check": {
+        "type": "feature-gate",
+        "feature": "raise_block_limit_200ms_60m",
+        "cluster": "mainnet-beta",
+        "expect": "inactive"
+      },
+      "simd": "0698",
+      "sources": [
+        {
+          "url": "https://github.com/anza-xyz/agave/blob/master/feature-set/src/lib.rs",
+          "kind": "implementation",
+          "label": "Agave feature registry"
+        },
+        {
+          "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0698-raise-block-limits-to-100M.md",
+          "kind": "specification",
+          "label": "SIMD-0698"
+        }
+      ],
+      "pages": [
+        "/docs/async-execution",
+        "/docs/compute-units"
+      ],
+      "sdk": null,
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "reviewedAt": null
+      },
+      "file": "verification/claims/transactions.yaml",
+      "outcome": "verified",
+      "observed": "inactive on mainnet-beta",
+      "evidence": {
+        "featureId": "A9wSW9VPPhixVKrwjz1CdkAxGpcezUCt9BYsj1WUiUu2",
+        "cluster": "mainnet-beta",
+        "state": "inactive",
+        "activatedSlot": null,
+        "activatedEpoch": null,
+        "observedAtSlot": 484461771,
+        "checkedAt": "2026-12-22T04:09:48.738Z",
+        "stale": false,
+        "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
+      },
+      "checkedAt": "2026-12-22T04:09:48.738Z"
+    },
+    {
+      "id": "block-limit-200ms-70m-not-live",
+      "statement": "The SIMD-0698 stage raising the 200 ms block limit to 70M CU is not active on mainnet-beta.",
+      "check": {
+        "type": "feature-gate",
+        "feature": "raise_block_limit_200ms_70m",
+        "cluster": "mainnet-beta",
+        "expect": "inactive"
+      },
+      "simd": "0698",
+      "sources": [
+        {
+          "url": "https://github.com/anza-xyz/agave/blob/master/feature-set/src/lib.rs",
+          "kind": "implementation",
+          "label": "Agave feature registry"
+        },
+        {
+          "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0698-raise-block-limits-to-100M.md",
+          "kind": "specification",
+          "label": "SIMD-0698"
+        }
+      ],
+      "pages": [
+        "/docs/async-execution",
+        "/docs/compute-units"
+      ],
+      "sdk": null,
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "reviewedAt": null
+      },
+      "file": "verification/claims/transactions.yaml",
+      "outcome": "verified",
+      "observed": "inactive on mainnet-beta",
+      "evidence": {
+        "featureId": "G9f2BtauT3xkt14x8UxHrBwF7meBucbH5qGvvULJt5qK",
+        "cluster": "mainnet-beta",
+        "state": "inactive",
+        "activatedSlot": null,
+        "activatedEpoch": null,
+        "observedAtSlot": 484461771,
+        "checkedAt": "2026-12-22T04:09:48.738Z",
+        "stale": false,
+        "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
+      },
+      "checkedAt": "2026-12-22T04:09:48.738Z"
+    },
+    {
+      "id": "block-limit-200ms-80m-not-live",
+      "statement": "The SIMD-0698 stage raising the 200 ms block limit to 80M CU is not active on mainnet-beta.",
+      "check": {
+        "type": "feature-gate",
+        "feature": "raise_block_limit_200ms_80m",
+        "cluster": "mainnet-beta",
+        "expect": "inactive"
+      },
+      "simd": "0698",
+      "sources": [
+        {
+          "url": "https://github.com/anza-xyz/agave/blob/master/feature-set/src/lib.rs",
+          "kind": "implementation",
+          "label": "Agave feature registry"
+        },
+        {
+          "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0698-raise-block-limits-to-100M.md",
+          "kind": "specification",
+          "label": "SIMD-0698"
+        }
+      ],
+      "pages": [
+        "/docs/async-execution",
+        "/docs/compute-units"
+      ],
+      "sdk": null,
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "reviewedAt": null
+      },
+      "file": "verification/claims/transactions.yaml",
+      "outcome": "verified",
+      "observed": "inactive on mainnet-beta",
+      "evidence": {
+        "featureId": "BNcHqpmTrQj658vkD97NfvjrPALgSSfAasxB3ApiZcM5",
+        "cluster": "mainnet-beta",
+        "state": "inactive",
+        "activatedSlot": null,
+        "activatedEpoch": null,
+        "observedAtSlot": 484461771,
+        "checkedAt": "2026-12-22T04:09:48.738Z",
+        "stale": false,
+        "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
+      },
+      "checkedAt": "2026-12-22T04:09:48.738Z"
+    },
+    {
+      "id": "block-limit-200ms-90m-not-live",
+      "statement": "The SIMD-0698 stage raising the 200 ms block limit to 90M CU is not active on mainnet-beta.",
+      "check": {
+        "type": "feature-gate",
+        "feature": "raise_block_limit_200ms_90m",
+        "cluster": "mainnet-beta",
+        "expect": "inactive"
+      },
+      "simd": "0698",
+      "sources": [
+        {
+          "url": "https://github.com/anza-xyz/agave/blob/master/feature-set/src/lib.rs",
+          "kind": "implementation",
+          "label": "Agave feature registry"
+        },
+        {
+          "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0698-raise-block-limits-to-100M.md",
+          "kind": "specification",
+          "label": "SIMD-0698"
+        }
+      ],
+      "pages": [
+        "/docs/async-execution",
+        "/docs/compute-units"
+      ],
+      "sdk": null,
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "reviewedAt": null
+      },
+      "file": "verification/claims/transactions.yaml",
+      "outcome": "verified",
+      "observed": "inactive on mainnet-beta",
+      "evidence": {
+        "featureId": "Ei7CkzE6f6v78ytXNkjQLU5gic2kp8r6M3uyU5PygqAN",
+        "cluster": "mainnet-beta",
+        "state": "inactive",
+        "activatedSlot": null,
+        "activatedEpoch": null,
+        "observedAtSlot": 484461771,
+        "checkedAt": "2026-12-22T04:09:48.738Z",
+        "stale": false,
+        "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
+      },
+      "checkedAt": "2026-12-22T04:09:48.738Z"
+    },
+    {
+      "id": "block-limit-200ms-100m-not-live",
+      "statement": "The SIMD-0698 stage raising the 200 ms block limit to 100M CU is not active on mainnet-beta.",
+      "check": {
+        "type": "feature-gate",
+        "feature": "raise_block_limit_200ms_100m",
+        "cluster": "mainnet-beta",
+        "expect": "inactive"
+      },
+      "simd": "0698",
+      "sources": [
+        {
+          "url": "https://github.com/anza-xyz/agave/blob/master/feature-set/src/lib.rs",
+          "kind": "implementation",
+          "label": "Agave feature registry"
+        },
+        {
+          "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0698-raise-block-limits-to-100M.md",
+          "kind": "specification",
+          "label": "SIMD-0698"
+        }
+      ],
+      "pages": [
+        "/docs/async-execution",
+        "/docs/compute-units"
+      ],
+      "sdk": null,
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "reviewedAt": null
+      },
+      "file": "verification/claims/transactions.yaml",
+      "outcome": "verified",
+      "observed": "inactive on mainnet-beta",
+      "evidence": {
+        "featureId": "7EbmGQFmSqsnyg6be5B48LdDGQDZnjQLPxa6fmV9GmzZ",
+        "cluster": "mainnet-beta",
+        "state": "inactive",
+        "activatedSlot": null,
+        "activatedEpoch": null,
+        "observedAtSlot": 484461771,
+        "checkedAt": "2026-12-22T04:09:48.738Z",
+        "stale": false,
+        "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
+      },
+      "checkedAt": "2026-12-22T04:09:48.738Z"
     }
   ]
 }

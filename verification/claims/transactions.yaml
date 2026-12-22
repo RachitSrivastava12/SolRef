@@ -28,11 +28,72 @@ claims:
     pages: [/docs/versioned-tx]
     review: { status: unreviewed, reviewer: null, reviewedAt: null }
   - id: block-limit-100m-cu-live
-    statement: "Blocks may use up to 100M compute units on mainnet-beta; the gate activated in epoch 1009."
+    statement: "The SIMD-0286 block-limit gate (100M CU at the 400 ms baseline) is active on mainnet-beta; it activated in epoch 1009."
     check: { type: feature-gate, feature: raise_block_limits_to_100m, cluster: mainnet-beta, expect: active, epoch: 1009 }
     simd: "0286"
     sources:
       - { url: "https://github.com/anza-xyz/agave/blob/master/feature-set/src/lib.rs", kind: implementation, label: "Agave feature registry (feature-set/src/lib.rs)" }
       - { url: "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0286-raise-block-limits-to-100M.md", kind: specification, label: "SIMD-0286" }
     pages: [/docs/compute-units, /docs/blocks-slots]
+    review: { status: unreviewed, reviewer: null, reviewedAt: null }
+  - id: block-limits-at-200ms
+    statement: "At 200 ms slots, Agave applies a 50M CU per-block limit and a 20M CU per-writable-account limit (SIMD-0286's 100M baseline scaled by SIMD-0525), unless a SIMD-0698 stage is active."
+    check: { type: manual }
+    simd: "0525"
+    sources:
+      - { url: "https://github.com/anza-xyz/agave/blob/1336c90739ae64c1abb5dcdd92bd412afb184d89/runtime/src/slot_params.rs", kind: implementation, label: "Agave runtime/src/slot_params.rs (200 ms params and SIMD-0698 stages)" }
+      - { url: "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0525-reduce-slot-times.md", kind: specification, label: "SIMD-0525 (limits composed with SIMD-0286)" }
+    pages: [/docs/async-execution, /docs/compute-units, /docs/blocks-slots]
+    review: { status: unreviewed, reviewer: null, reviewedAt: null }
+  - id: per-transaction-cu-limit
+    statement: "A single transaction can request at most 1.4M compute units."
+    check: { type: manual }
+    sources:
+      - { url: "https://github.com/anza-xyz/agave/blob/1336c90739ae64c1abb5dcdd92bd412afb184d89/program-runtime/src/execution_budget.rs", kind: implementation, label: "Agave MAX_COMPUTE_UNIT_LIMIT" }
+    pages: [/docs/compute-units, /docs/async-execution]
+    review: { status: unreviewed, reviewer: null, reviewedAt: null }
+  - id: block-limit-200ms-60m-not-live
+    statement: "The SIMD-0698 stage raising the 200 ms block limit to 60M CU is not active on mainnet-beta."
+    check: { type: feature-gate, feature: raise_block_limit_200ms_60m, cluster: mainnet-beta, expect: inactive }
+    simd: "0698"
+    sources:
+      - { url: "https://github.com/anza-xyz/agave/blob/master/feature-set/src/lib.rs", kind: implementation, label: "Agave feature registry" }
+      - { url: "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0698-raise-block-limits-to-100M.md", kind: specification, label: "SIMD-0698" }
+    pages: [/docs/async-execution, /docs/compute-units]
+    review: { status: unreviewed, reviewer: null, reviewedAt: null }
+  - id: block-limit-200ms-70m-not-live
+    statement: "The SIMD-0698 stage raising the 200 ms block limit to 70M CU is not active on mainnet-beta."
+    check: { type: feature-gate, feature: raise_block_limit_200ms_70m, cluster: mainnet-beta, expect: inactive }
+    simd: "0698"
+    sources:
+      - { url: "https://github.com/anza-xyz/agave/blob/master/feature-set/src/lib.rs", kind: implementation, label: "Agave feature registry" }
+      - { url: "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0698-raise-block-limits-to-100M.md", kind: specification, label: "SIMD-0698" }
+    pages: [/docs/async-execution, /docs/compute-units]
+    review: { status: unreviewed, reviewer: null, reviewedAt: null }
+  - id: block-limit-200ms-80m-not-live
+    statement: "The SIMD-0698 stage raising the 200 ms block limit to 80M CU is not active on mainnet-beta."
+    check: { type: feature-gate, feature: raise_block_limit_200ms_80m, cluster: mainnet-beta, expect: inactive }
+    simd: "0698"
+    sources:
+      - { url: "https://github.com/anza-xyz/agave/blob/master/feature-set/src/lib.rs", kind: implementation, label: "Agave feature registry" }
+      - { url: "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0698-raise-block-limits-to-100M.md", kind: specification, label: "SIMD-0698" }
+    pages: [/docs/async-execution, /docs/compute-units]
+    review: { status: unreviewed, reviewer: null, reviewedAt: null }
+  - id: block-limit-200ms-90m-not-live
+    statement: "The SIMD-0698 stage raising the 200 ms block limit to 90M CU is not active on mainnet-beta."
+    check: { type: feature-gate, feature: raise_block_limit_200ms_90m, cluster: mainnet-beta, expect: inactive }
+    simd: "0698"
+    sources:
+      - { url: "https://github.com/anza-xyz/agave/blob/master/feature-set/src/lib.rs", kind: implementation, label: "Agave feature registry" }
+      - { url: "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0698-raise-block-limits-to-100M.md", kind: specification, label: "SIMD-0698" }
+    pages: [/docs/async-execution, /docs/compute-units]
+    review: { status: unreviewed, reviewer: null, reviewedAt: null }
+  - id: block-limit-200ms-100m-not-live
+    statement: "The SIMD-0698 stage raising the 200 ms block limit to 100M CU is not active on mainnet-beta."
+    check: { type: feature-gate, feature: raise_block_limit_200ms_100m, cluster: mainnet-beta, expect: inactive }
+    simd: "0698"
+    sources:
+      - { url: "https://github.com/anza-xyz/agave/blob/master/feature-set/src/lib.rs", kind: implementation, label: "Agave feature registry" }
+      - { url: "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0698-raise-block-limits-to-100M.md", kind: specification, label: "SIMD-0698" }
+    pages: [/docs/async-execution, /docs/compute-units]
     review: { status: unreviewed, reviewer: null, reviewedAt: null }

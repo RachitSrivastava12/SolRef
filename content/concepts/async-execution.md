@@ -11,7 +11,7 @@ lastReviewed: null
 expertReviewer: null
 temporalStatus: mixed
 exampleStatus: needs-expert-verification
-provenance: legacy-provenance-not-recorded
+provenance: revised-2026-12-22-from-agave-source
 license: GPL-3.0-only
 links:
   - label: SIMD-0256 — raise block limits to 60M
@@ -20,8 +20,14 @@ links:
   - label: SIMD-0286 — raise block limits to 100M
     url: https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0286-raise-block-limits-to-100M.md
     sourceKind: implementation
-  - label: Solana Docs — 100M CU Blocks (live status)
-    url: https://solana.com/upgrades/100m-cu-blocks
+  - label: Agave runtime slot parameters (200 ms limits, SIMD-0698 stages)
+    url: https://github.com/anza-xyz/agave/blob/1336c90739ae64c1abb5dcdd92bd412afb184d89/runtime/src/slot_params.rs
+    sourceKind: implementation
+  - label: SIMD-0525 — reduce slot times (limits scale with slot time)
+    url: https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0525-reduce-slot-times.md
+    sourceKind: primary
+  - label: SIMD-0698 — staged 200 ms block-limit increases
+    url: https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0698-raise-block-limits-to-100M.md
     sourceKind: primary
 aiAssisted: unknown
 codeLanguage: typescript
@@ -29,25 +35,26 @@ codeLanguage: typescript
 
 ## Overview
 
-The current mainnet block limit is 100 million compute units (CU), raised from 60 million by SIMD-0286 on July 29, 2026. The limit for one writable account remains 12 million CU. Asynchronous Program Execution (APE) is a separate research direction: it would let validators agree on transaction order separately from calculating the resulting state. APE is not the current execution model.
+Block limits on Solana are set per slot, so they scale with slot time. SIMD-0286 raised the block limit to 100 million compute units (CU) at the 400 ms baseline, and its gate activated in epoch 1009. SIMD-0525 then shortened slots to 200 ms in four steps and scaled every per-slot limit by the same ratio, so per-second capacity stayed the same. On mainnet today, Agave applies **50 million CU per block** and **20 million CU per writable account per block**. SIMD-0698 defines five gates that would raise the 200 ms block limit in stages, to 60M, 70M, 80M, 90M and then 100M CU. None of them is active. Asynchronous Program Execution (APE) is a separate research direction, and it is not how execution works today.
 
 ## Key facts
-- 100 million CU per block is live on mainnet; 60 million CU was the previous limit.
-- One writable account can use up to 12 million CU in a block.
-- A busy block has less room for new transactions; the limit is shared by all transactions in that block.
-- The per-transaction CU limit remains at most 1.4 million CU.
-- Raising the block limit does not remove account conflicts or guarantee more capacity for a hot account.
-- APE and multiple concurrent leaders are research directions, separate from the live 100 million CU limit.
+- Current mainnet limits at 200 ms slots: 50M CU per block and 20M CU per writable account. That is the same budget per second as 100M CU and 40M CU at 400 ms.
+- The limits come from Agave's slot parameters, and SolRef's verification engine watches every gate that changes them. If a SIMD-0698 stage activates, the block limit becomes that stage's value; the largest active stage wins.
+- The per-transaction ceiling is unchanged at 1.4M CU (`MAX_COMPUTE_UNIT_LIMIT`).
+- The block limit is shared by every transaction in the slot. The writable-account limit caps how much of one block can touch one hot account.
+- Raising the block limit does not remove account conflicts or guarantee capacity for a hot account.
+- APE and multiple concurrent proposers are research directions. They are not live.
 
 ## Why it matters
 
-The block limit matters when many transactions compete to run in the same block. Raising it creates more room overall, but a popular writable account can still hit its 12 million CU limit and force transactions that use it to compete. APE would change how validators order and execute work, but it is not a feature app developers can rely on today.
+Anything that budgets in "CU per block" has to account for slot time. Throughput per second did not change when slots got shorter, but a single block now holds half as much as a 400 ms block did. That matters for searchers sizing bundles, schedulers estimating how much of a block a hot market can take, and capacity models written against the 100M figure. A popular writable account now saturates at 20M CU per 200 ms block, and transactions that write it compete for that budget whatever the overall block limit is.
 
 ## Common mistakes
-- Assuming the 100 million CU limit increases the per-transaction limit; that remains 1.4 million CU.
-- Assuming a hot account gets the same proportional increase; its limit remains 12 million CU per block.
-- Describing APE as live or assuming it has changed how programs execute.
-- Forgetting that each validator must still process and verify block data.
+- Quoting 100M CU as the current per-block limit. That figure is the 400 ms baseline, and mainnet runs 200 ms slots with 50M CU blocks.
+- Quoting 12M CU per writable account. That was the limit under SIMD-0286's original text; the implemented 200 ms limit is 20M CU.
+- Assuming a block-limit increase raises the per-transaction limit, which stays at 1.4M CU.
+- Converting slots to time with 400 ms. Mainnet slots target 200 ms.
+- Describing APE as live, or assuming it has changed how programs execute.
 
 ## Example
 
@@ -63,11 +70,13 @@ const tx = new Transaction().add(
   // ...your real instructions here
 );
 
-// Mainnet block limit: 100M CU. Per-writable-account limit: 12M CU.
+// Mainnet at 200 ms slots: 50M CU per block, 20M CU per writable account.
 // A priority fee can affect scheduling, but cannot guarantee inclusion.
 ```
 
 ## References
-- [Solana Docs — 100M CU Blocks](https://solana.com/upgrades/100m-cu-blocks)
+- [Agave runtime/src/slot_params.rs](https://github.com/anza-xyz/agave/blob/1336c90739ae64c1abb5dcdd92bd412afb184d89/runtime/src/slot_params.rs)
+- [SIMD-0525 — reduce slot times](https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0525-reduce-slot-times.md)
+- [SIMD-0698 — staged 200 ms block-limit increases](https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0698-raise-block-limits-to-100M.md)
 - [SIMD-0256 — raise block limits to 60M](https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0256-raise-block-limits-to-60M.md)
 - [SIMD-0286 — raise block limits to 100M](https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0286-raise-block-limits-to-100M.md)

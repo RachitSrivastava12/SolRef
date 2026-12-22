@@ -17,9 +17,12 @@ links:
   - label: Solana Docs — Compute Budget
     url: https://solana.com/docs/core/fees/compute-budget
     sourceKind: primary
-  - label: Solana Docs — 100M CU Blocks
-    url: https://solana.com/upgrades/100m-cu-blocks
+  - label: SIMD-0385 — transaction v1 (config mask, defaults)
+    url: https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0385-transaction-v1.md
     sourceKind: primary
+  - label: Agave runtime slot parameters (block limits at 200 ms)
+    url: https://github.com/anza-xyz/agave/blob/1336c90739ae64c1abb5dcdd92bd412afb184d89/runtime/src/slot_params.rs
+    sourceKind: implementation
 aiAssisted: unknown
 codeLanguage: typescript
 ---
@@ -31,7 +34,8 @@ Compute Units (CU) measure the work a transaction does. In legacy and v0 transac
 ## Key facts
 - Legacy/v0 default: 200,000 CU per non-built-in program instruction and usually 3,000 CU per built-in instruction; total cap is 1.4 million CU
 - v1 does not use Compute Budget instructions for its limits. Set its compute limit and loaded-account-data limit in the message.
-- Mainnet block limit: 100 million CU. The limit for one writable account stays at 12 million CU.
+- Mainnet at 200 ms slots: 50 million CU per block and 20 million CU per writable account (the 100M figure is the 400 ms baseline; see Async Execution & Rising Block Limits).
+- In a v1 transaction, an unset compute-unit limit means a limit of 0, not a default (SIMD-0385). Always set it.
 - Priority fee for legacy/v0 uses the requested CU limit, not the amount actually used.
 - Simulate the transaction first, then leave a reasonable margin above the measured work.
 - In legacy/v0, Compute Budget instructions each use an instruction slot and 150 CU.
@@ -91,4 +95,5 @@ async function buildTransaction(
 
 ## References
 - [Solana Docs — Compute Budget](https://solana.com/docs/core/fees/compute-budget)
-- [Solana Docs — 100M CU Blocks](https://solana.com/upgrades/100m-cu-blocks)
+- [SIMD-0385 — transaction v1](https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0385-transaction-v1.md)
+- [Agave runtime/src/slot_params.rs](https://github.com/anza-xyz/agave/blob/1336c90739ae64c1abb5dcdd92bd412afb184d89/runtime/src/slot_params.rs)
