@@ -1,7 +1,7 @@
 # SolRef 2.0 — implementation progress
 
-Branch: `solref-2.0` (from `origin/main` @ `5e4af82`). Nothing has been merged to `main`, force-pushed or
-deployed. Measurements are real runs on the author's machine (Apple Silicon, Chrome stable, local
+Branch: `solref-2.0` (from `origin/main` @ `5e4af82`). Nothing has been merged to `main` or force-pushed, and
+production has not changed (still `5e4af82`). The branch is pushed and Vercel builds **Preview** deployments from it. Measurements are real runs on the author's machine (Apple Silicon, Chrome stable, local
 static servers). They are not estimates.
 
 ## Status board
@@ -15,7 +15,86 @@ static servers). They are not estimates.
 | 1 | Astro proof of concept (landing, concept + deep dive, track, labs, search, nav, 404) | ✅ passes acceptance criteria (below) |
 | 1 | Port remaining routes (`/docs`, `/deep-dives`, `/learn`, `/innovations`, `/lifecycle`, `/sandwich`, `/resources`) | ✅ all 56 sitemap URLs + 404 build statically |
 | 1 | Switch build/deploy to Astro, retire Vite SPA entry, Vercel config | ✅ in branch (**not deployed**). See "Cut-over" below |
-| 2+ | Design system, verification engine, Radar, content, tools, agents | ⏳ |
+| 1 | Per-page Open Graph cards (1200×630, satori + resvg), self-hosted fonts | ✅ `c27582c`. Missing `og:image` resolved |
+| 1 | Stricter TypeScript (`strict`, `noImplicitReturns`, `noUnusedLocals`, `noFallthroughCasesInSwitch`) | ✅ `91cbd4c`. 0 errors; 2 real fixes, nothing suppressed |
+| 1 | Browser error monitor reviewed and tightened | ✅ see "Browser monitor" below |
+| 4 | Verification engine: claims registry, on-chain gates, registries, SIMDs, scheduled PR workflow | ✅ `0073111`, `255e2e9` |
+| 4 | First content correction found by the engine (200 ms block limits) | ✅ `de5332f` |
+| 5 | Radar: 11 entries, derived status, filters, entry pages, method page, RSS | ✅ `901bdf5` |
+| 2 | Light/dark themes (tokens, no-flash, OS default), status-badge vocabulary | ✅ `901bdf5`. Concept and lab views still have some inline colours (see below) |
+| 2 | Navigation Reference / Guides / Research / Radar / Labs (URLs unchanged), Research hub, new footer | ✅ `901bdf5` |
+| 2 | Homepage redesign | ✅ `95822f2` |
+| 2 | Per-article verification panel, 3-pane article layout, heading anchors, Shiki | ⏳ next |
+| 3 | Content modernization (SBPFv3, tx v1, Kit / web3.js v3, Anchor 1.x, testing stack), tested `examples/` | ⏳ |
+| 6–8 | Quantum pages, five labs, llms.txt / exports / MCP | ⏳ |
+
+## Milestone: verification engine, Radar, themes, homepage (2026-12-22)
+
+**Push and preview.**
+- Before the first push: gitleaks over every branch commit and over the branch tree found no leaks, and the hygiene gate passed.
+  `.env.local` is ignored, untracked and was never read or printed. `.env.example` holds placeholders only.
+  The branch fast-forwards from `origin/main`.
+- `git push -u origin solref-2.0` was a new branch, with no force and nothing to `main`. Every later push was rescanned.
+- Vercel created **Preview** deployments only (`91cbd4c` and `901bdf5`). Production is still `5e4af82`, from `main`.
+- The preview is behind Vercel Deployment Protection (302 to Vercel SSO, `x-robots-tag: noindex`). **Not yet verified on the
+  preview:** status codes, canonicals, social cards and analytics. That needs the owner signed in to Vercel in the browser,
+  or a protection-bypass token, which is a credential the owner would have to create. The same checks pass against the
+  local static build (`E2E_BASE_URL` lets the Playwright suite run against the preview unchanged).
+- CI now runs on pushes to `solref-2.0`. Run 50972068241 (site checks: lint, check, unit, claims, content, build,
+  99 Playwright tests) passed, and so did the hygiene and secret-scanning run.
+
+**Verification engine** (`scripts/verify/`, `verification/`).
+- 31 claims. Latest run: 28 machine-verified, 0 conflicts, 0 unavailable, 3 manual. All 31 are `review: unreviewed`, and
+  the schema refuses `expert-reviewed` without a named reviewer and date.
+- The daily workflow (`verification.yml`) opens or updates a `verification/auto` PR and never merges.
+- Two facts for the owner. Scheduled workflows run only from the default branch, so the schedule starts once this reaches
+  `main`. The repository setting "Allow GitHub Actions to create and approve pull requests" must be on for the PR step to work.
+- **Correction found:** at 200 ms slots Agave sets 50M CU per block and 20M per writable account (pinned
+  `runtime/src/slot_params.rs`). The site said 100M and 12M. Fixed in `async-execution` and `compute-units`.
+
+**Radar.**
+- `content/radar/*.md` holds editorial text only. Status, dates and versions are derived from the snapshot at build time
+  (`src/lib/radar-status.ts`, 19 unit tests).
+- An entry cannot claim a status, and an unknown claim id fails the build.
+
+**Themes and navigation.**
+- Dark stays the brand default. Light follows the OS unless the reader picks, and the choice is set before first paint
+  (tested with a MutationObserver on the first `<body>`). axe reports no serious violations in either theme on the new pages.
+- Remaining inline colours to tokenise: `ConceptPage.tsx` (5), `Labs.tsx` (5), `Diagrams.tsx` (4) and a few in
+  `Layout.tsx` icons. They read correctly in dark; some look heavy in light.
+
+**Homepage.**
+- The "Mainnet now" rows are each tied to a gate (and, where needed, a claim). An unknown gate fails the build, and an
+  inactive gate renders "Gate not active".
+- Trust counts are computed from the data: 28/31 claims machine-verified, 0/47 pages expert-reviewed.
+- The client-side public-RPC TPS fetch is gone.
+- Lighthouse, mobile, local preview (earlier baseline in brackets):
+
+  | Page | Perf | A11y | Best practices | SEO | LCP | TBT | JS |
+  |---|---|---|---|---|---|---|---|
+  | `/` | 100 (97) | 100 (96) | 96 | 100 | 0.90 s | 0 ms | ~2 KB |
+  | `/radar` | 100 | 100 | 96 | 100 | 0.75 s | 0 ms | ~2 KB |
+  | `/radar/transaction-v1` | 100 | 100 | 96 | 100 | 0.90 s | 0 ms | ~2 KB |
+
+  The best-practices 96 has not been investigated. The likely cause is the analytics script, which only exists on Vercel
+  and so 404s locally.
+
+**Browser monitor** (`tests/e2e/monitor.ts`).
+- It records console errors, page errors, failed requests and responses ≥ 400, including from subframes.
+- There is one exemption: `/_vercel/insights/*`, and only when testing the local build, where that endpoint cannot exist.
+  It is not exempted on a deployed preview.
+- `monitor.spec.ts` injects a missing image and a thrown error, and fails if either goes unreported.
+
+**Tests at this milestone.**
+- ESLint 0 errors and 0 warnings. `astro check` 0 errors, 0 warnings, 0 hints. `tsc` strict 0 errors.
+- Vitest: 53 tests. Playwright: 105 passed, 5 skipped (platform-specific). Claims `--offline --strict` OK. Content checks:
+  56 files, 127 links. 71 pages built.
+- Two tests were changed to match deliberate IA changes, and both were made more exact rather than looser:
+  - the sitemap test now asserts 56 + 3 + one URL per Radar entry;
+  - the mobile-menu test asserts all five new labels, and that "Reference" still goes to `/docs`.
+
+**PR #1.** Left untouched. See `pr-1-compatibility.md`. A read-only trial merge conflicts in two files. The embed needs
+porting to the island model, because as written its loading overlay would never clear on 2.0.
 
 ## Phase 1 proof of concept — acceptance criteria
 
@@ -95,8 +174,10 @@ SEO difference shows up for crawlers and link unfurlers that do not, which is wh
 ## Unresolved / needs a decision
 - **PR #1 (AkashJana18)** edits `src/pages/ConceptPage.tsx`, `src/pages/Labs.tsx` and `src/lib/Labs.tsx`. After this branch
   those views live in `src/views/`, so the PR will conflict. The content files (`content/*.md`) merge cleanly.
-- **`og:image`** points at `/og/default.png`, which does not exist yet. It is planned with the design-system work.
-- **RSS:** the feed link was removed from the layout. It comes back with Radar (Phase 5), when there is something to syndicate.
+- **Brand:** the header wordmark uses the Solana coin mark. The OG cards deliberately avoid it. Consider whether an
+  independent reference should use another project's logo in its own mark.
+- **Named reviewers:** nothing is marked expert-reviewed. The homepage and Radar say so plainly.
+- **History rewrite** (Phase 0 plan): not approved, not executed.
 - **`.env.local`** contains what looks like a live API key (untracked, never committed). Revoke it if it is unused.
 
 ## Verification commands
