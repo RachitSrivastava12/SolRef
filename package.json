@@ -19,6 +19,10 @@
     "verify": "npm run check:hygiene && npm run lint && npm run check && npm test && npm run check:reference-content && npm run check:reference-examples && npm run build"
   },
   "dependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource/geist-sans": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
     "@vercel/analytics": "^1.6.1",
     "lucide-react": "^0.462.0",
     "react": "^18.3.1",
@@ -31,6 +35,7 @@
     "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^9.32.0",
     "@playwright/test": "^1.66.1",
+    "@resvg/resvg-js": "^2.6.2",
     "@types/node": "^22.16.5",
     "@types/react": "^18.3.23",
     "@types/react-dom": "^18.3.7",
@@ -40,6 +45,7 @@
     "eslint-plugin-react-hooks": "^5.2.0",
     "globals": "^15.15.0",
     "postcss": "^8.5.6",
+    "satori": "^0.67.1",
     "tailwindcss": "^3.4.17",
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.38.0",

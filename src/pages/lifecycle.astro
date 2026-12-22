@@ -1,11 +1,12 @@
 ---
+import { pageMeta } from "../lib/pages";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { withRoute } from "../compat/router";
 import View from "../views/Lifecycle";
 import Body from "../components/LifecycleBody";
 const Page = withRoute(View);
 ---
-<BaseLayout title="Transaction lifecycle" description="Step a Solana transaction from local signature to Alpenglow finality, with the trigger that advances each stage." path="/lifecycle">
+<BaseLayout {...pageMeta("/lifecycle")}>
   <Page route={{ pathname: "/lifecycle" }}><Body slot="body" client:load /></Page>
 </BaseLayout>
 

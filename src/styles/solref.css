@@ -3,7 +3,6 @@
    Neutral crisp grays · Geist display · JetBrains Mono · one green accent.
    ════════════════════════════════════════════════════════════════════════ */
 
-@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;450;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
 :root {
   /* surfaces — pure black canvas, neutral near-black elevations */
@@ -40,8 +39,8 @@
   --sol-red: #ff5470;
   --sol-yellow: #f5c451;
 
-  --font-display: 'Geist', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+  --font-display: 'Geist Variable', 'Geist', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
 
   --r-sm: 8px; --r-md: 11px; --r-lg: 14px; --r-xl: 18px;
   --maxw: 1180px;

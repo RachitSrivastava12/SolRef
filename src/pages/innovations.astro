@@ -1,11 +1,12 @@
 ---
+import { pageMeta } from "../lib/pages";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { withRoute } from "../compat/router";
 import View from "../views/Innovations";
 import CommitmentExplorer from "../components/CommitmentExplorer";
 const Page = withRoute(View);
 ---
-<BaseLayout title="Protocol systems" description="The mechanisms behind Solana throughput — clock, consensus, propagation, parallel execution — and the current protocol changes." path="/innovations">
+<BaseLayout {...pageMeta("/innovations")}>
   <Page route={{ pathname: "/innovations" }}><CommitmentExplorer slot="explorer" client:visible /></Page>
 </BaseLayout>
 

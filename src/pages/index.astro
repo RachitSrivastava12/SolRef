@@ -1,4 +1,5 @@
 ---
+import { pageMeta } from "../lib/pages";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { withRoute } from "../compat/router";
 import LandingView from "../views/Landing";
@@ -7,9 +8,7 @@ import RaysHero from "../components/RaysHero";
 const Landing = withRoute(LandingView);
 ---
 <BaseLayout
-  title="SolRef"
-  description="An independent, source-verified reference for Solana engineers: protocol internals, runtime, consensus, networking, fees and current upgrade status."
-  path="/"
+  {...pageMeta("/")}
   jsonLd={{ "@context": "https://schema.org", "@type": "WebSite", name: "SolRef", url: Astro.site!.href }}
 >
   <Landing route={{ pathname: "/" }}>

@@ -1,4 +1,5 @@
 ---
+import { pageMeta } from "../../lib/pages";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { withRoute } from "../../compat/router";
 import ConceptPageView from "../../views/ConceptPage";
@@ -14,7 +15,7 @@ const ConceptPage = withRoute(ConceptPageView);
 const { id } = Astro.params;
 const concept = concepts.find((c) => c.id === id)!;
 const dive = deepDiveFor(id);
-const description = concept.desc.length > 158 ? `${concept.desc.slice(0, 155).replace(/\s+\S*$/, "")}…` : concept.desc;
+const { description } = pageMeta(`/docs/${id}`);
 const path = `/docs/${id}`;
 const jsonLd = {
   "@context": "https://schema.org",

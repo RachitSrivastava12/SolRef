@@ -1,9 +1,10 @@
 ---
+import { pageMeta } from "../../lib/pages";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { withRoute } from "../../compat/router";
 import View from "../../views/DeepDives";
 const Page = withRoute(View);
 ---
-<BaseLayout title="Deep study tracks" description="Ordered learning tracks through Solana's execution hot path, consensus and finality, runtime, networking, state and fees." path="/deep-dives">
+<BaseLayout {...pageMeta("/deep-dives")}>
   <Page route={{ pathname: "/deep-dives" }} />
 </BaseLayout>

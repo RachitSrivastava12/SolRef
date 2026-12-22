@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { monitorPage } from "./monitor";
 
 const ROUTES = ["/docs", "/deep-dives", "/learn", "/innovations", "/lifecycle", "/sandwich", "/resources"];
 
@@ -20,10 +21,7 @@ test.describe("ported routes render without JavaScript", () => {
 });
 
 test("no console errors across ported routes", async ({ page }) => {
-  const errors: string[] = [];
-  page.on("console", (m) => { if (m.type() === "error" && !/Failed to load resource/.test(m.text())) errors.push(`${page.url()}: ${m.text()}`); });
-  page.on("response", (r) => { if (r.status() >= 400 && !new URL(r.url()).pathname.startsWith("/_vercel/")) errors.push(`${r.status()} ${r.url()}`); });
-  page.on("pageerror", (e) => errors.push(`${page.url()}: ${e.message}`));
+  const errors = monitorPage(page);
   for (const path of ROUTES) await page.goto(path, { waitUntil: "networkidle" });
   expect(errors).toEqual([]);
 });
@@ -81,4 +79,30 @@ test("sitemap lists every reference and track URL", async ({ request }) => {
   expect(locs).toContain("https://www.solref.fun/docs/alpenglow");
   expect(locs).toContain("https://www.solref.fun/deep-dives/execution-hot-path");
   expect(locs.every((l) => !l.endsWith("/") || l === "https://www.solref.fun/")).toBe(true);
+});
+
+test("every sitemap page has a resolvable 1200×630 og:image", async ({ request }) => {
+  const xml = await (await request.get("/sitemap.xml")).text();
+  const paths = [...xml.matchAll(/<loc>https:\/\/www\.solref\.fun([^<]*)<\/loc>/g)].map((m) => m[1] || "/");
+  for (const path of paths) {
+    const html = await (await request.get(path)).text();
+    const og = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+    expect(og, path).toMatch(/^https:\/\/www\.solref\.fun\/og\/.+\.png$/);
+    const res = await request.get(new URL(og!).pathname);
+    expect(res.status(), og).toBe(200);
+    const png = await res.body();
+    expect(png.subarray(1, 4).toString(), og).toBe("PNG");
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)], og).toEqual([1200, 630]);
+  }
+});
+
+test("fonts are self-hosted and applied", async ({ page }) => {
+  const external: string[] = [];
+  page.on("request", (r) => { if (/fonts\.(googleapis|gstatic)\.com/.test(r.url())) external.push(r.url()); });
+  await page.goto("/docs/pda", { waitUntil: "networkidle" });
+  await page.evaluate(() => document.fonts.ready);
+  expect(await page.evaluate(() => document.fonts.check('600 16px "Geist Variable"'))).toBe(true);
+  expect(await page.evaluate(() => document.fonts.check('16px "JetBrains Mono Variable"'))).toBe(true);
+  expect(await page.evaluate(() => getComputedStyle(document.body).fontFamily)).toMatch(/^"?Geist Variable/);
+  expect(external).toEqual([]);
 });

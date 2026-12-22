@@ -1,11 +1,12 @@
 ---
+import { pageMeta } from "../lib/pages";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { withRoute } from "../compat/router";
 import View from "../views/SandwichSim";
 import Body from "../components/SandwichSimBody";
 const Page = withRoute(View);
 ---
-<BaseLayout title="Sandwich attack simulator" description="Set slippage and attacker size to see the value a sandwich extracts and how protection changes it." path="/sandwich">
+<BaseLayout {...pageMeta("/sandwich")}>
   <Page route={{ pathname: "/sandwich" }}><Body slot="body" client:load /></Page>
 </BaseLayout>
 
