@@ -1,0 +1,25 @@
+# What the verification engine watches beyond the feature gates and SIMDs that
+# claims and Radar entries reference (those are collected automatically).
+# Each entry is read from its primary registry; nothing here is hand-typed status.
+npm:
+  - "@solana/kit"
+  - "@solana/web3.js"
+  - "@anchor-lang/core"
+  - "@coral-xyz/anchor"   # legacy name; 0.x line
+  - "codama"
+  - "litesvm"
+  - "gill"
+crates:
+  - anchor-lang
+  - pinocchio
+  - litesvm
+  - mollusk-svm
+  - solana-sdk
+  - solana-program
+  - solana-winternitz
+releases:                 # GitHub releases (latest non-prerelease)
+  - anza-xyz/agave
+  - firedancer-io/firedancer
+  - otter-sec/anchor
+  - solana-foundation/surfpool
+  - LiteSVM/litesvm

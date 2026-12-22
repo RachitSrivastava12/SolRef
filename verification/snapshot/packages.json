@@ -1,0 +1,148 @@
+{
+  "npm": {
+    "@solana/kit": {
+      "version": "8.7.0",
+      "published": "2026-12-18T18:58:32.270Z",
+      "url": "https://www.npmjs.com/package/@solana/kit",
+      "checkedAt": "2026-12-22T04:05:20.912Z",
+      "stale": false
+    },
+    "@solana/web3.js": {
+      "version": "3.2.1",
+      "published": "2026-11-10T21:20:14.470Z",
+      "url": "https://www.npmjs.com/package/@solana/web3.js",
+      "checkedAt": "2026-12-22T04:05:20.912Z",
+      "stale": false
+    },
+    "@anchor-lang/core": {
+      "version": "1.2.2",
+      "published": "2026-10-28T15:19:44.008Z",
+      "url": "https://www.npmjs.com/package/@anchor-lang/core",
+      "checkedAt": "2026-12-22T04:05:20.912Z",
+      "stale": false
+    },
+    "@coral-xyz/anchor": {
+      "version": "0.32.1",
+      "published": "2025-10-10T02:34:12.654Z",
+      "url": "https://www.npmjs.com/package/@coral-xyz/anchor",
+      "checkedAt": "2026-12-22T04:05:20.912Z",
+      "stale": false
+    },
+    "codama": {
+      "version": "1.11.1",
+      "published": "2026-12-10T13:39:03.863Z",
+      "url": "https://www.npmjs.com/package/codama",
+      "checkedAt": "2026-12-22T04:05:20.912Z",
+      "stale": false
+    },
+    "litesvm": {
+      "version": "1.6.4",
+      "published": "2026-12-10T06:59:51.746Z",
+      "url": "https://www.npmjs.com/package/litesvm",
+      "checkedAt": "2026-12-22T04:05:20.912Z",
+      "stale": false
+    },
+    "gill": {
+      "version": "0.14.0",
+      "published": "2025-11-07T15:25:42.095Z",
+      "url": "https://www.npmjs.com/package/gill",
+      "checkedAt": "2026-12-22T04:05:20.912Z",
+      "stale": false
+    }
+  },
+  "crates": {
+    "anchor-lang": {
+      "version": "1.2.2",
+      "published": "2026-10-28T15:24:03.845546Z",
+      "prerelease": "2.0.0-rc.4",
+      "url": "https://crates.io/crates/anchor-lang",
+      "checkedAt": "2026-12-22T04:05:20.912Z",
+      "stale": false
+    },
+    "pinocchio": {
+      "version": "0.12.0",
+      "published": "2026-10-28T14:32:56.163524Z",
+      "prerelease": null,
+      "url": "https://crates.io/crates/pinocchio",
+      "checkedAt": "2026-12-22T04:05:20.912Z",
+      "stale": false
+    },
+    "litesvm": {
+      "version": "0.18.4",
+      "published": "2026-12-10T06:55:31.496864Z",
+      "prerelease": null,
+      "url": "https://crates.io/crates/litesvm",
+      "checkedAt": "2026-12-22T04:05:20.912Z",
+      "stale": false
+    },
+    "mollusk-svm": {
+      "version": "0.18.1",
+      "published": "2026-12-03T10:35:44.082142Z",
+      "prerelease": null,
+      "url": "https://crates.io/crates/mollusk-svm",
+      "checkedAt": "2026-12-22T04:05:20.912Z",
+      "stale": false
+    },
+    "solana-sdk": {
+      "version": "5.0.0",
+      "published": "2026-09-11T11:55:45.733455Z",
+      "prerelease": null,
+      "url": "https://crates.io/crates/solana-sdk",
+      "checkedAt": "2026-12-22T04:05:20.912Z",
+      "stale": false
+    },
+    "solana-program": {
+      "version": "6.0.0",
+      "published": "2026-11-23T11:11:54.085488Z",
+      "prerelease": null,
+      "url": "https://crates.io/crates/solana-program",
+      "checkedAt": "2026-12-22T04:05:20.912Z",
+      "stale": false
+    },
+    "solana-winternitz": {
+      "version": "0.3.0",
+      "published": "2026-11-14T05:43:03.359384Z",
+      "prerelease": null,
+      "url": "https://crates.io/crates/solana-winternitz",
+      "checkedAt": "2026-12-22T04:05:20.912Z",
+      "stale": false
+    }
+  },
+  "releases": {
+    "anza-xyz/agave": {
+      "version": "v4.5.0",
+      "published": "2026-12-08T21:55:58Z",
+      "url": "https://github.com/anza-xyz/agave/releases/tag/v4.5.0",
+      "checkedAt": "2026-12-22T04:05:20.912Z",
+      "stale": false
+    },
+    "firedancer-io/firedancer": {
+      "version": "v26.11.4",
+      "published": "2026-12-14T16:06:18Z",
+      "url": "https://github.com/firedancer-io/firedancer/releases/tag/v26.11.4",
+      "checkedAt": "2026-12-22T04:05:20.912Z",
+      "stale": false
+    },
+    "otter-sec/anchor": {
+      "version": "v1.2.2",
+      "published": "2026-10-28T15:26:26Z",
+      "url": "https://github.com/otter-sec/anchor/releases/tag/v1.2.2",
+      "checkedAt": "2026-12-22T04:05:20.912Z",
+      "stale": false
+    },
+    "solana-foundation/surfpool": {
+      "version": "v1.11.0",
+      "published": "2026-12-17T01:49:19Z",
+      "url": "https://github.com/solana-foundation/surfpool/releases/tag/v1.11.0",
+      "checkedAt": "2026-12-22T04:05:20.912Z",
+      "stale": false
+    },
+    "LiteSVM/litesvm": {
+      "version": "v0.18.4",
+      "published": "2026-12-10T06:56:45Z",
+      "url": "https://github.com/LiteSVM/litesvm/releases/tag/v0.18.4",
+      "checkedAt": "2026-12-22T04:05:20.912Z",
+      "stale": false
+    }
+  }
+}

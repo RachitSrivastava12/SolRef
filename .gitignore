@@ -51,3 +51,4 @@ test-results/
 # Build outputs
 .astro/
 .vercel/
+verification/.changes.txt

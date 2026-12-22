@@ -3,7 +3,7 @@ name: Site checks
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, solref-2.0]
   workflow_dispatch:
 
 permissions:
@@ -22,6 +22,8 @@ jobs:
       - run: npm run lint
       - run: npm run check          # astro check (TypeScript + .astro)
       - run: npm test               # vitest unit tests
+      - name: Claims validate and agree with the committed snapshot
+        run: node scripts/verify/run.mjs --offline --strict
       - run: npm run check:reference-content
       - run: npm run check:reference-examples
       - run: npm run build

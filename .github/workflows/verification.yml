@@ -1,0 +1,58 @@
+name: Verification engine
+
+# Daily machine verification of SolRef's claims against primary sources
+# (on-chain feature gates, Agave source, npm, crates.io, GitHub releases, SIMDs).
+# Opens or updates ONE review PR when something changed. It never merges,
+# never edits article text and never marks anything expert-reviewed.
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: verification-engine
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Collect and evaluate
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}   # raises GitHub API rate limits; read-only use
+        run: node scripts/verify/run.mjs
+      - name: Job summary
+        run: cat verification/REPORT.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Open or update review PR (only on semantic changes)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ ! -s verification/.changes.txt ]; then
+            echo "No semantic changes; timestamps only. No PR."
+            exit 0
+          fi
+          BRANCH=verification/auto
+          git config user.name "solref-verifier[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add verification/snapshot verification/REPORT.md
+          git commit -m "verification: $(wc -l < verification/.changes.txt | tr -d ' ') observed change(s)"
+          git push --force-with-lease origin "$BRANCH"
+          if gh pr view "$BRANCH" --json state -q .state 2>/dev/null | grep -q OPEN; then
+            gh pr edit "$BRANCH" --body-file verification/REPORT.md
+          else
+            gh pr create --head "$BRANCH" --base "${{ github.event.repository.default_branch }}" \
+              --title "Verification engine: observed changes need review" \
+              --body-file verification/REPORT.md
+          fi

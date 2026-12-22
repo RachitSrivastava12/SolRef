@@ -1,0 +1,126 @@
+{
+  "note": "SIMD front-matter status is recorded for reference only; it often lags deployment (e.g. live features still marked Review/Idea).",
+  "simds": {
+    "0178": {
+      "simd": "0178",
+      "title": "SBPF Static Syscalls",
+      "status": "Activated",
+      "created": "2024-09-27",
+      "type": "Core",
+      "category": "Standard",
+      "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0178-static-syscalls.md",
+      "checkedAt": "2026-12-22T04:05:20.912Z",
+      "stale": false
+    },
+    "0286": {
+      "simd": "0286",
+      "title": "Increase Block Limits to 100M CUs",
+      "status": "Activated",
+      "created": "2025-05-20",
+      "type": "Core",
+      "category": "Standard",
+      "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0286-raise-block-limits-to-100M.md",
+      "checkedAt": "2026-12-22T04:05:20.912Z",
+      "stale": false
+    },
+    "0326": {
+      "simd": "0326",
+      "title": "Alpenglow",
+      "status": "Review",
+      "created": "2025-07-25",
+      "type": "Core",
+      "category": "Standard",
+      "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0326-alpenglow.md",
+      "checkedAt": "2026-12-22T04:05:20.912Z",
+      "stale": false
+    },
+    "0385": {
+      "simd": "0385",
+      "title": "Transaction V1 Format",
+      "status": "Activated",
+      "created": "2025-10-24",
+      "type": "Core",
+      "category": "Standard",
+      "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0385-transaction-v1.md",
+      "checkedAt": "2026-12-22T04:05:20.912Z",
+      "stale": false
+    },
+    "0387": {
+      "simd": "0387",
+      "title": "BLS Pubkey management in vote account",
+      "status": "Activated",
+      "created": "2025-10-27",
+      "type": "Core",
+      "category": "Standard",
+      "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0387-bls-pubkey-management-in-vote-account.md",
+      "checkedAt": "2026-12-22T04:05:20.912Z",
+      "stale": false
+    },
+    "0388": {
+      "simd": "0388",
+      "title": "BLS12-381 Elliptic Curve Syscalls",
+      "status": "Activated",
+      "created": "2025-10-28",
+      "type": "Core",
+      "category": "Standard",
+      "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0388-bls12-381-syscalls.md",
+      "checkedAt": "2026-12-22T04:05:20.912Z",
+      "stale": false
+    },
+    "0500": {
+      "simd": "0500",
+      "title": "Disable deployment of SBPF-v0, -v1 and -v2",
+      "status": "Idea",
+      "created": "2026-03-17",
+      "type": "Core",
+      "category": "Standard",
+      "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0500-disable-deployment-of-sbpf-v0-v1-v2.md",
+      "checkedAt": "2026-12-22T04:05:20.912Z",
+      "stale": false
+    },
+    "0525": {
+      "simd": "0525",
+      "title": "Reduce Slot Times",
+      "status": "Activated",
+      "created": "2026-05-01",
+      "type": "Core",
+      "category": "Standard",
+      "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0525-reduce-slot-times.md",
+      "checkedAt": "2026-12-22T04:05:20.912Z",
+      "stale": false
+    },
+    "0550": {
+      "simd": "0550",
+      "title": "Double Disinflation Rate",
+      "status": "Review",
+      "created": "2026-06-02",
+      "type": "Core",
+      "category": "Standard",
+      "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0550-double-disinflation.md",
+      "checkedAt": "2026-12-22T04:05:20.912Z",
+      "stale": false
+    },
+    "0596": {
+      "simd": "0596",
+      "title": "Increase TxV1 Account Lock Limit to 96",
+      "status": "Draft",
+      "created": "2026-08-11",
+      "type": "Core",
+      "category": "Standard",
+      "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0596-increase-txv1-account-lock-limit-to-96.md",
+      "checkedAt": "2026-12-22T04:05:20.912Z",
+      "stale": false
+    },
+    "0743": {
+      "simd": "0743",
+      "title": "Increase TxV1 Account Lock Limit to 128",
+      "status": "Draft",
+      "created": "2026-11-30",
+      "type": "Core",
+      "category": "Standard",
+      "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0743-increase-txv1-account-lock-limit-to-128.md",
+      "checkedAt": "2026-12-22T04:05:20.912Z",
+      "stale": false
+    }
+  }
+}

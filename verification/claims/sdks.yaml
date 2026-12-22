@@ -1,0 +1,47 @@
+# SDK and client-release claims. Checked against npm, crates.io and GitHub releases.
+claims:
+  - id: kit-is-v8
+    statement: "The current major version of @solana/kit is 8."
+    check: { type: package, registry: npm, name: "@solana/kit", expect: { major: 8 } }
+    sources:
+      - { url: "https://www.npmjs.com/package/@solana/kit", kind: primary, label: "npm: @solana/kit" }
+      - { url: "https://github.com/anza-xyz/kit", kind: implementation, label: "anza-xyz/kit" }
+    pages: [/docs/transactions, /docs/pda]
+    review: { status: unreviewed, reviewer: null, reviewedAt: null }
+  - id: web3js-latest-is-v3
+    statement: "The latest dist-tag of @solana/web3.js points at the v3 line (async keypairs and serialization), not v1."
+    check: { type: package, registry: npm, name: "@solana/web3.js", expect: { major: 3 } }
+    sources:
+      - { url: "https://www.npmjs.com/package/@solana/web3.js", kind: primary, label: "npm: @solana/web3.js" }
+      - { url: "https://github.com/solana-foundation/solana-web3.js", kind: implementation, label: "solana-foundation/solana-web3.js" }
+    pages: [/docs/transactions]
+    review: { status: unreviewed, reviewer: null, reviewedAt: null }
+  - id: anchor-crate-is-1x
+    statement: "The stable anchor-lang crate is on the 1.x line."
+    check: { type: package, registry: crates, name: anchor-lang, expect: { major: 1 } }
+    sources:
+      - { url: "https://crates.io/crates/anchor-lang", kind: primary, label: "crates.io: anchor-lang" }
+      - { url: "https://github.com/otter-sec/anchor", kind: implementation, label: "otter-sec/anchor (formerly coral-xyz/anchor)" }
+    pages: [/docs/pda, /docs/instructions-cpis]
+    review: { status: unreviewed, reviewer: null, reviewedAt: null }
+  - id: anchor-ts-client-is-anchor-lang-core
+    statement: "Anchor 1.x's TypeScript client is published as @anchor-lang/core."
+    check: { type: package, registry: npm, name: "@anchor-lang/core", expect: { major: 1 } }
+    sources:
+      - { url: "https://www.npmjs.com/package/@anchor-lang/core", kind: primary, label: "npm: @anchor-lang/core" }
+    pages: [/docs/pda]
+    review: { status: unreviewed, reviewer: null, reviewedAt: null }
+  - id: coral-anchor-package-is-legacy
+    statement: "The @coral-xyz/anchor package remains on the 0.x line; Anchor 1.x does not publish under that name."
+    check: { type: package, registry: npm, name: "@coral-xyz/anchor", expect: { below: "1.0.0" } }
+    sources:
+      - { url: "https://www.npmjs.com/package/@coral-xyz/anchor", kind: primary, label: "npm: @coral-xyz/anchor" }
+    pages: [/docs/pda]
+    review: { status: unreviewed, reviewer: null, reviewedAt: null }
+  - id: agave-stable-is-4x
+    statement: "The latest stable Agave validator release is on the 4.x line."
+    check: { type: package, registry: releases, name: anza-xyz/agave, expect: { major: 4 } }
+    sources:
+      - { url: "https://github.com/anza-xyz/agave/releases", kind: primary, label: "Agave releases" }
+    pages: [/docs/firedancer, /docs/epochs-validators]
+    review: { status: unreviewed, reviewer: null, reviewedAt: null }

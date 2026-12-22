@@ -1,0 +1,38 @@
+# Transaction format and block-limit claims.
+claims:
+  - id: tx-v1-live-mainnet
+    statement: "Transaction v1 is enabled on mainnet-beta; its gate activated in epoch 1035."
+    check: { type: feature-gate, feature: enable_tx_v1, cluster: mainnet-beta, expect: active, epoch: 1035 }
+    simd: "0385"
+    sources:
+      - { url: "https://github.com/anza-xyz/agave/blob/master/feature-set/src/lib.rs", kind: implementation, label: "Agave feature registry (feature-set/src/lib.rs)" }
+      - { url: "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0385-transaction-v1.md", kind: specification, label: "SIMD-0385" }
+    pages: [/docs/versioned-tx, /docs/transactions, /docs/lookup-tables]
+    review: { status: unreviewed, reviewer: null, reviewedAt: null }
+  - id: tx-v1-lock-limit-96-not-live
+    statement: "Raising the v1 account-lock limit to 96 is not active on mainnet-beta."
+    check: { type: feature-gate, feature: increase_tx_v1_account_lock_limit_96, cluster: mainnet-beta, expect: inactive }
+    simd: "0596"
+    sources:
+      - { url: "https://github.com/anza-xyz/agave/blob/master/feature-set/src/lib.rs", kind: implementation, label: "Agave feature registry (feature-set/src/lib.rs)" }
+      - { url: "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0596-increase-txv1-account-lock-limit-to-96.md", kind: specification, label: "SIMD-0596" }
+    pages: [/docs/versioned-tx]
+    review: { status: unreviewed, reviewer: null, reviewedAt: null }
+  - id: tx-v1-lock-limit-128-not-live
+    statement: "Raising the v1 account-lock limit to 128 is not active on mainnet-beta."
+    check: { type: feature-gate, feature: increase_tx_v1_account_lock_limit_128, cluster: mainnet-beta, expect: inactive }
+    simd: "0743"
+    sources:
+      - { url: "https://github.com/anza-xyz/agave/blob/master/feature-set/src/lib.rs", kind: implementation, label: "Agave feature registry (feature-set/src/lib.rs)" }
+      - { url: "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0743-increase-txv1-account-lock-limit-to-128.md", kind: specification, label: "SIMD-0743" }
+    pages: [/docs/versioned-tx]
+    review: { status: unreviewed, reviewer: null, reviewedAt: null }
+  - id: block-limit-100m-cu-live
+    statement: "Blocks may use up to 100M compute units on mainnet-beta; the gate activated in epoch 1009."
+    check: { type: feature-gate, feature: raise_block_limits_to_100m, cluster: mainnet-beta, expect: active, epoch: 1009 }
+    simd: "0286"
+    sources:
+      - { url: "https://github.com/anza-xyz/agave/blob/master/feature-set/src/lib.rs", kind: implementation, label: "Agave feature registry (feature-set/src/lib.rs)" }
+      - { url: "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0286-raise-block-limits-to-100M.md", kind: specification, label: "SIMD-0286" }
+    pages: [/docs/compute-units, /docs/blocks-slots]
+    review: { status: unreviewed, reviewer: null, reviewedAt: null }

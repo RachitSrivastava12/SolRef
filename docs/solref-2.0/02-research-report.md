@@ -16,6 +16,12 @@ Firedancer, SIMD text) · **T2** = reputable secondary (infra-provider docs, est
 > (marked T1\*) and checked the important facts at T0 where possible. The T1\* extracts
 > should be re-read in a browser before publishing.
 
+> **Errata (2026-12-22, found by the verification engine; see `verification/`).**
+> 1. Gates listed below as **QUEUED** or **NOT ACTIVE** have *no feature account* on mainnet. Their addresses
+>    are System-owned, pre-funded accounts, so "queued" here means only "declared in Agave's source and not active".
+>    It does not mean an activation is pending. The engine reports these as `inactive`.
+> 2. The latest *stable* Agave release on GitHub is **v4.5.0**. v4.5.1 exists but is marked as a prerelease.
+
 ## 2.1 How the protocol facts were verified (method worth productizing)
 
 A feature on Solana is live when its **feature account** exists on-chain and records an activation

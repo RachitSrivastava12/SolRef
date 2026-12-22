@@ -16,7 +16,9 @@
     "check:reference-examples": "node scripts/check-reference-content.mjs --examples",
     "check:reference-links": "node scripts/check-reference-content.mjs --links",
     "check:hygiene": "node scripts/check-repo-hygiene.mjs",
-    "verify": "npm run check:hygiene && npm run lint && npm run check && npm test && npm run check:reference-content && npm run check:reference-examples && npm run build"
+    "verify": "npm run check:hygiene && npm run lint && npm run check && npm test && npm run verify:claims && npm run check:reference-content && npm run check:reference-examples && npm run build",
+    "verify:claims": "node scripts/verify/run.mjs --offline --strict",
+    "verify:sources": "node scripts/verify/run.mjs"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.1",

@@ -1,0 +1,1052 @@
+{
+  "evaluatedAt": "2026-12-22T04:05:20.912Z",
+  "results": [
+    {
+      "id": "alpenglow-live-mainnet",
+      "statement": "Alpenglow (Votor) consensus is active on mainnet-beta; its gate activated in epoch 1064.",
+      "check": {
+        "type": "feature-gate",
+        "feature": "alpenglow",
+        "cluster": "mainnet-beta",
+        "expect": "active",
+        "epoch": 1064
+      },
+      "simd": "0326",
+      "sources": [
+        {
+          "url": "https://github.com/anza-xyz/agave/blob/master/feature-set/src/lib.rs",
+          "kind": "implementation",
+          "label": "Agave feature registry (feature-set/src/lib.rs)"
+        },
+        {
+          "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0326-alpenglow.md",
+          "kind": "specification",
+          "label": "SIMD-0326"
+        }
+      ],
+      "pages": [
+        "/docs/alpenglow",
+        "/docs/tower-bft",
+        "/docs/proof-of-history"
+      ],
+      "sdk": null,
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "reviewedAt": null
+      },
+      "file": "verification/claims/consensus.yaml",
+      "outcome": "verified",
+      "observed": "active on mainnet-beta since epoch 1064 (slot 459648000)",
+      "evidence": {
+        "featureId": "A1pengvuM6JEcyNuTnMqepBKhwHE3N6PmUrdATGawhJS",
+        "cluster": "mainnet-beta",
+        "state": "active",
+        "activatedSlot": 459648000,
+        "activatedEpoch": 1064,
+        "observedAtSlot": 484460549,
+        "checkedAt": "2026-12-22T04:05:20.912Z",
+        "stale": false,
+        "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
+      },
+      "checkedAt": "2026-12-22T04:05:20.912Z"
+    },
+    {
+      "id": "alpenglow-fast-leader-handover-not-live",
+      "statement": "Alpenglow fast leader handover is not yet active on mainnet-beta.",
+      "check": {
+        "type": "feature-gate",
+        "feature": "alpenglow_fast_leader_handover",
+        "cluster": "mainnet-beta",
+        "expect": "inactive"
+      },
+      "simd": "0326",
+      "sources": [
+        {
+          "url": "https://github.com/anza-xyz/agave/blob/master/feature-set/src/lib.rs",
+          "kind": "implementation",
+          "label": "Agave feature registry (feature-set/src/lib.rs)"
+        },
+        {
+          "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0326-alpenglow.md",
+          "kind": "specification",
+          "label": "SIMD-0326"
+        }
+      ],
+      "pages": [
+        "/docs/alpenglow",
+        "/docs/geyser"
+      ],
+      "sdk": null,
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "reviewedAt": null
+      },
+      "file": "verification/claims/consensus.yaml",
+      "outcome": "verified",
+      "observed": "inactive on mainnet-beta",
+      "evidence": {
+        "featureId": "FExvq8oXh3wk3n4vDzLQUFhYWzbyiyhrKSQDmNfucoBN",
+        "cluster": "mainnet-beta",
+        "state": "inactive",
+        "activatedSlot": null,
+        "activatedEpoch": null,
+        "observedAtSlot": 484460549,
+        "checkedAt": "2026-12-22T04:05:20.912Z",
+        "stale": false,
+        "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
+      },
+      "checkedAt": "2026-12-22T04:05:20.912Z"
+    },
+    {
+      "id": "slot-time-350ms-live",
+      "statement": "The 350 ms slot-time gate activated on mainnet-beta in epoch 1019.",
+      "check": {
+        "type": "feature-gate",
+        "feature": "reduce_slot_time_to_350ms",
+        "cluster": "mainnet-beta",
+        "expect": "active",
+        "epoch": 1019
+      },
+      "simd": "0525",
+      "sources": [
+        {
+          "url": "https://github.com/anza-xyz/agave/blob/master/feature-set/src/lib.rs",
+          "kind": "implementation",
+          "label": "Agave feature registry (feature-set/src/lib.rs)"
+        },
+        {
+          "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0525-reduce-slot-times.md",
+          "kind": "specification",
+          "label": "SIMD-0525"
+        }
+      ],
+      "pages": [
+        "/docs/blocks-slots"
+      ],
+      "sdk": null,
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "reviewedAt": null
+      },
+      "file": "verification/claims/consensus.yaml",
+      "outcome": "verified",
+      "observed": "active on mainnet-beta since epoch 1019 (slot 440208000)",
+      "evidence": {
+        "featureId": "iBRL5RuWhw4yqaAZu96RUULHckHTZAoe2b77qaV38JZ",
+        "cluster": "mainnet-beta",
+        "state": "active",
+        "activatedSlot": 440208000,
+        "activatedEpoch": 1019,
+        "observedAtSlot": 484460549,
+        "checkedAt": "2026-12-22T04:05:20.912Z",
+        "stale": false,
+        "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
+      },
+      "checkedAt": "2026-12-22T04:05:20.912Z"
+    },
+    {
+      "id": "slot-time-300ms-live",
+      "statement": "The 300 ms slot-time gate activated on mainnet-beta in epoch 1023.",
+      "check": {
+        "type": "feature-gate",
+        "feature": "reduce_slot_time_to_300ms",
+        "cluster": "mainnet-beta",
+        "expect": "active",
+        "epoch": 1023
+      },
+      "simd": "0525",
+      "sources": [
+        {
+          "url": "https://github.com/anza-xyz/agave/blob/master/feature-set/src/lib.rs",
+          "kind": "implementation",
+          "label": "Agave feature registry (feature-set/src/lib.rs)"
+        },
+        {
+          "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0525-reduce-slot-times.md",
+          "kind": "specification",
+          "label": "SIMD-0525"
+        }
+      ],
+      "pages": [
+        "/docs/blocks-slots"
+      ],
+      "sdk": null,
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "reviewedAt": null
+      },
+      "file": "verification/claims/consensus.yaml",
+      "outcome": "verified",
+      "observed": "active on mainnet-beta since epoch 1023 (slot 441936000)",
+      "evidence": {
+        "featureId": "iBRLL3k18HST852F1Mf3Lv83waTNQmmqvKDxvYGwQFL",
+        "cluster": "mainnet-beta",
+        "state": "active",
+        "activatedSlot": 441936000,
+        "activatedEpoch": 1023,
+        "observedAtSlot": 484460549,
+        "checkedAt": "2026-12-22T04:05:20.912Z",
+        "stale": false,
+        "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
+      },
+      "checkedAt": "2026-12-22T04:05:20.912Z"
+    },
+    {
+      "id": "slot-time-250ms-live",
+      "statement": "The 250 ms slot-time gate activated on mainnet-beta in epoch 1036.",
+      "check": {
+        "type": "feature-gate",
+        "feature": "reduce_slot_time_to_250ms",
+        "cluster": "mainnet-beta",
+        "expect": "active",
+        "epoch": 1036
+      },
+      "simd": "0525",
+      "sources": [
+        {
+          "url": "https://github.com/anza-xyz/agave/blob/master/feature-set/src/lib.rs",
+          "kind": "implementation",
+          "label": "Agave feature registry (feature-set/src/lib.rs)"
+        },
+        {
+          "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0525-reduce-slot-times.md",
+          "kind": "specification",
+          "label": "SIMD-0525"
+        }
+      ],
+      "pages": [
+        "/docs/blocks-slots"
+      ],
+      "sdk": null,
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "reviewedAt": null
+      },
+      "file": "verification/claims/consensus.yaml",
+      "outcome": "verified",
+      "observed": "active on mainnet-beta since epoch 1036 (slot 447552000)",
+      "evidence": {
+        "featureId": "iBRLMc81UjRa8fn8A6eE8bJTnRbgQoPTynM51akENCV",
+        "cluster": "mainnet-beta",
+        "state": "active",
+        "activatedSlot": 447552000,
+        "activatedEpoch": 1036,
+        "observedAtSlot": 484460549,
+        "checkedAt": "2026-12-22T04:05:20.912Z",
+        "stale": false,
+        "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
+      },
+      "checkedAt": "2026-12-22T04:05:20.912Z"
+    },
+    {
+      "id": "slot-time-200ms-live",
+      "statement": "Mainnet-beta targets 200 ms slots; the final slot-time gate activated in epoch 1052.",
+      "check": {
+        "type": "feature-gate",
+        "feature": "reduce_slot_time_to_200ms",
+        "cluster": "mainnet-beta",
+        "expect": "active",
+        "epoch": 1052
+      },
+      "simd": "0525",
+      "sources": [
+        {
+          "url": "https://github.com/anza-xyz/agave/blob/master/feature-set/src/lib.rs",
+          "kind": "implementation",
+          "label": "Agave feature registry (feature-set/src/lib.rs)"
+        },
+        {
+          "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0525-reduce-slot-times.md",
+          "kind": "specification",
+          "label": "SIMD-0525"
+        }
+      ],
+      "pages": [
+        "/docs/blocks-slots",
+        "/docs/transactions",
+        "/docs/tx-lifecycle"
+      ],
+      "sdk": null,
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "reviewedAt": null
+      },
+      "file": "verification/claims/consensus.yaml",
+      "outcome": "verified",
+      "observed": "active on mainnet-beta since epoch 1052 (slot 454464000)",
+      "evidence": {
+        "featureId": "iBRLjhJnkmDZgNoZRDMW11d8ZV7HvsL3vAyRjZB5npW",
+        "cluster": "mainnet-beta",
+        "state": "active",
+        "activatedSlot": 454464000,
+        "activatedEpoch": 1052,
+        "observedAtSlot": 484460549,
+        "checkedAt": "2026-12-22T04:05:20.912Z",
+        "stale": false,
+        "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
+      },
+      "checkedAt": "2026-12-22T04:05:20.912Z"
+    },
+    {
+      "id": "bls-pubkey-in-vote-account-live",
+      "statement": "Vote accounts can register a BLS public key on mainnet-beta (required for Alpenglow voting).",
+      "check": {
+        "type": "feature-gate",
+        "feature": "bls_pubkey_management_in_vote_account",
+        "cluster": "mainnet-beta",
+        "expect": "active",
+        "epoch": 999
+      },
+      "simd": null,
+      "sources": [
+        {
+          "url": "https://github.com/anza-xyz/agave/blob/master/feature-set/src/lib.rs",
+          "kind": "implementation",
+          "label": "Agave feature registry (feature-set/src/lib.rs)"
+        }
+      ],
+      "pages": [
+        "/docs/alpenglow",
+        "/docs/epochs-validators"
+      ],
+      "sdk": null,
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "reviewedAt": null
+      },
+      "file": "verification/claims/consensus.yaml",
+      "outcome": "verified",
+      "observed": "active on mainnet-beta since epoch 999 (slot 431568000)",
+      "evidence": {
+        "featureId": "AnAP9zPV4KL7czAPQbFhpDKV2tx7g4UGNbK9wvXwjaRo",
+        "cluster": "mainnet-beta",
+        "state": "active",
+        "activatedSlot": 431568000,
+        "activatedEpoch": 999,
+        "observedAtSlot": 484460549,
+        "checkedAt": "2026-12-22T04:05:20.912Z",
+        "stale": false,
+        "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
+      },
+      "checkedAt": "2026-12-22T04:05:20.912Z"
+    },
+    {
+      "id": "double-disinflation-not-live",
+      "statement": "The doubled disinflation rate (SIMD-0550) is not active on mainnet-beta.",
+      "check": {
+        "type": "feature-gate",
+        "feature": "double_disinflation_rate",
+        "cluster": "mainnet-beta",
+        "expect": "inactive"
+      },
+      "simd": "0550",
+      "sources": [
+        {
+          "url": "https://github.com/anza-xyz/agave/blob/master/feature-set/src/lib.rs",
+          "kind": "implementation",
+          "label": "Agave feature registry (feature-set/src/lib.rs)"
+        },
+        {
+          "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0550-double-disinflation.md",
+          "kind": "specification",
+          "label": "SIMD-0550"
+        }
+      ],
+      "pages": [
+        "/docs/validator-economics"
+      ],
+      "sdk": null,
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "reviewedAt": null
+      },
+      "file": "verification/claims/consensus.yaml",
+      "outcome": "verified",
+      "observed": "inactive on mainnet-beta",
+      "evidence": {
+        "featureId": "3jcLEDNBGKmoMcr92WadR7ZWKHqX52im2V7vRrrStz7v",
+        "cluster": "mainnet-beta",
+        "state": "inactive",
+        "activatedSlot": null,
+        "activatedEpoch": null,
+        "observedAtSlot": 484460549,
+        "checkedAt": "2026-12-22T04:05:20.912Z",
+        "stale": false,
+        "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
+      },
+      "checkedAt": "2026-12-22T04:05:20.912Z"
+    },
+    {
+      "id": "alpenglow-finality-is-a-target",
+      "statement": "Votor's roughly 150 ms finality is a design target; SolRef does not state a measured mainnet figure.",
+      "check": {
+        "type": "manual"
+      },
+      "simd": "0326",
+      "sources": [
+        {
+          "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0326-alpenglow.md",
+          "kind": "specification",
+          "label": "SIMD-0326"
+        }
+      ],
+      "pages": [
+        "/docs/alpenglow"
+      ],
+      "sdk": null,
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "reviewedAt": null
+      },
+      "file": "verification/claims/consensus.yaml",
+      "outcome": "manual",
+      "observed": "not machine-checkable"
+    },
+    {
+      "id": "sbpf-v3-only-deployment-live",
+      "statement": "New program deployments and upgrades on mainnet-beta must use SBPFv3; the gate disabling v0–v2 deployment activated in epoch 1111.",
+      "check": {
+        "type": "feature-gate",
+        "feature": "disable_sbpf_v0_v1_v2_deployment",
+        "cluster": "mainnet-beta",
+        "expect": "active",
+        "epoch": 1111
+      },
+      "simd": "0500",
+      "sources": [
+        {
+          "url": "https://github.com/anza-xyz/agave/blob/master/feature-set/src/lib.rs",
+          "kind": "implementation",
+          "label": "Agave feature registry (feature-set/src/lib.rs)"
+        },
+        {
+          "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0500-disable-deployment-of-sbpf-v0-v1-v2.md",
+          "kind": "specification",
+          "label": "SIMD-0500"
+        }
+      ],
+      "pages": [
+        "/docs/svm-bytecode"
+      ],
+      "sdk": null,
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "reviewedAt": null
+      },
+      "file": "verification/claims/programs.yaml",
+      "outcome": "verified",
+      "observed": "active on mainnet-beta since epoch 1111 (slot 479952000)",
+      "evidence": {
+        "featureId": "B8JJXCy5amZyWG9r7EnUYLwzXSXTxG7GZ1qZ1qggo83g",
+        "cluster": "mainnet-beta",
+        "state": "active",
+        "activatedSlot": 479952000,
+        "activatedEpoch": 1111,
+        "observedAtSlot": 484460549,
+        "checkedAt": "2026-12-22T04:05:20.912Z",
+        "stale": false,
+        "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
+      },
+      "checkedAt": "2026-12-22T04:05:20.912Z"
+    },
+    {
+      "id": "zk-elgamal-proof-reenabled",
+      "statement": "The ZK ElGamal proof program is re-enabled on mainnet-beta.",
+      "check": {
+        "type": "feature-gate",
+        "feature": "reenable_zk_elgamal_proof_program",
+        "cluster": "mainnet-beta",
+        "expect": "active"
+      },
+      "simd": null,
+      "sources": [
+        {
+          "url": "https://github.com/anza-xyz/agave/blob/master/feature-set/src/lib.rs",
+          "kind": "implementation",
+          "label": "Agave feature registry (feature-set/src/lib.rs)"
+        }
+      ],
+      "pages": [
+        "/docs/token-extensions"
+      ],
+      "sdk": null,
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "reviewedAt": null
+      },
+      "file": "verification/claims/programs.yaml",
+      "outcome": "verified",
+      "observed": "active on mainnet-beta since epoch 982 (slot 424224000)",
+      "evidence": {
+        "featureId": "zkexuyPRdyTVbZqEAREueqL2xvvoBhRgth9xGSc1tMN",
+        "cluster": "mainnet-beta",
+        "state": "active",
+        "activatedSlot": 424224000,
+        "activatedEpoch": 982,
+        "observedAtSlot": 484460549,
+        "checkedAt": "2026-12-22T04:05:20.912Z",
+        "stale": false,
+        "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
+      },
+      "checkedAt": "2026-12-22T04:05:20.912Z"
+    },
+    {
+      "id": "bls12-381-syscalls-live",
+      "statement": "BLS12-381 syscalls are available to programs on mainnet-beta.",
+      "check": {
+        "type": "feature-gate",
+        "feature": "enable_bls12_381_syscall",
+        "cluster": "mainnet-beta",
+        "expect": "active"
+      },
+      "simd": null,
+      "sources": [
+        {
+          "url": "https://github.com/anza-xyz/agave/blob/master/feature-set/src/lib.rs",
+          "kind": "implementation",
+          "label": "Agave feature registry (feature-set/src/lib.rs)"
+        }
+      ],
+      "pages": [
+        "/docs/signatures"
+      ],
+      "sdk": null,
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "reviewedAt": null
+      },
+      "file": "verification/claims/programs.yaml",
+      "outcome": "verified",
+      "observed": "active on mainnet-beta since epoch 986 (slot 425952004)",
+      "evidence": {
+        "featureId": "b1sgUiJ3qu7hYm3tNDyyqZNQd6gLGJmJppnLNa93PCQ",
+        "cluster": "mainnet-beta",
+        "state": "active",
+        "activatedSlot": 425952004,
+        "activatedEpoch": 986,
+        "observedAtSlot": 484460549,
+        "checkedAt": "2026-12-22T04:05:20.912Z",
+        "stale": false,
+        "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
+      },
+      "checkedAt": "2026-12-22T04:05:20.912Z"
+    },
+    {
+      "id": "sbpf-v3-execution-live",
+      "statement": "SBPFv3 programs can be deployed and executed on mainnet-beta.",
+      "check": {
+        "type": "feature-gate",
+        "feature": "enable_sbpf_v3_deployment_and_execution",
+        "cluster": "mainnet-beta",
+        "expect": "active"
+      },
+      "simd": "0178",
+      "sources": [
+        {
+          "url": "https://github.com/anza-xyz/agave/blob/master/feature-set/src/lib.rs",
+          "kind": "implementation",
+          "label": "Agave feature registry (feature-set/src/lib.rs)"
+        }
+      ],
+      "pages": [
+        "/docs/svm-bytecode"
+      ],
+      "sdk": null,
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "reviewedAt": null
+      },
+      "file": "verification/claims/programs.yaml",
+      "outcome": "verified",
+      "observed": "active on mainnet-beta since epoch 993 (slot 428976000)",
+      "evidence": {
+        "featureId": "5cC3foj77CWun58pC51ebHFUWavHWKarWyR5UUik7dnC",
+        "cluster": "mainnet-beta",
+        "state": "active",
+        "activatedSlot": 428976000,
+        "activatedEpoch": 993,
+        "observedAtSlot": 484460549,
+        "checkedAt": "2026-12-22T04:05:20.912Z",
+        "stale": false,
+        "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
+      },
+      "checkedAt": "2026-12-22T04:05:20.912Z"
+    },
+    {
+      "id": "kit-is-v8",
+      "statement": "The current major version of @solana/kit is 8.",
+      "check": {
+        "type": "package",
+        "registry": "npm",
+        "name": "@solana/kit",
+        "expect": {
+          "major": 8
+        }
+      },
+      "simd": null,
+      "sources": [
+        {
+          "url": "https://www.npmjs.com/package/@solana/kit",
+          "kind": "primary",
+          "label": "npm: @solana/kit"
+        },
+        {
+          "url": "https://github.com/anza-xyz/kit",
+          "kind": "implementation",
+          "label": "anza-xyz/kit"
+        }
+      ],
+      "pages": [
+        "/docs/transactions",
+        "/docs/pda"
+      ],
+      "sdk": null,
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "reviewedAt": null
+      },
+      "file": "verification/claims/sdks.yaml",
+      "outcome": "verified",
+      "observed": "latest 8.7.0",
+      "evidence": {
+        "registry": "npm",
+        "name": "@solana/kit",
+        "latest": "8.7.0",
+        "published": "2026-12-18T18:58:32.270Z",
+        "url": "https://www.npmjs.com/package/@solana/kit",
+        "checkedAt": "2026-12-22T04:05:20.912Z",
+        "stale": false
+      },
+      "checkedAt": "2026-12-22T04:05:20.912Z"
+    },
+    {
+      "id": "web3js-latest-is-v3",
+      "statement": "The latest dist-tag of @solana/web3.js points at the v3 line (async keypairs and serialization), not v1.",
+      "check": {
+        "type": "package",
+        "registry": "npm",
+        "name": "@solana/web3.js",
+        "expect": {
+          "major": 3
+        }
+      },
+      "simd": null,
+      "sources": [
+        {
+          "url": "https://www.npmjs.com/package/@solana/web3.js",
+          "kind": "primary",
+          "label": "npm: @solana/web3.js"
+        },
+        {
+          "url": "https://github.com/solana-foundation/solana-web3.js",
+          "kind": "implementation",
+          "label": "solana-foundation/solana-web3.js"
+        }
+      ],
+      "pages": [
+        "/docs/transactions"
+      ],
+      "sdk": null,
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "reviewedAt": null
+      },
+      "file": "verification/claims/sdks.yaml",
+      "outcome": "verified",
+      "observed": "latest 3.2.1",
+      "evidence": {
+        "registry": "npm",
+        "name": "@solana/web3.js",
+        "latest": "3.2.1",
+        "published": "2026-11-10T21:20:14.470Z",
+        "url": "https://www.npmjs.com/package/@solana/web3.js",
+        "checkedAt": "2026-12-22T04:05:20.912Z",
+        "stale": false
+      },
+      "checkedAt": "2026-12-22T04:05:20.912Z"
+    },
+    {
+      "id": "anchor-crate-is-1x",
+      "statement": "The stable anchor-lang crate is on the 1.x line.",
+      "check": {
+        "type": "package",
+        "registry": "crates",
+        "name": "anchor-lang",
+        "expect": {
+          "major": 1
+        }
+      },
+      "simd": null,
+      "sources": [
+        {
+          "url": "https://crates.io/crates/anchor-lang",
+          "kind": "primary",
+          "label": "crates.io: anchor-lang"
+        },
+        {
+          "url": "https://github.com/otter-sec/anchor",
+          "kind": "implementation",
+          "label": "otter-sec/anchor (formerly coral-xyz/anchor)"
+        }
+      ],
+      "pages": [
+        "/docs/pda",
+        "/docs/instructions-cpis"
+      ],
+      "sdk": null,
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "reviewedAt": null
+      },
+      "file": "verification/claims/sdks.yaml",
+      "outcome": "verified",
+      "observed": "latest 1.2.2",
+      "evidence": {
+        "registry": "crates",
+        "name": "anchor-lang",
+        "latest": "1.2.2",
+        "published": "2026-10-28T15:24:03.845546Z",
+        "url": "https://crates.io/crates/anchor-lang",
+        "checkedAt": "2026-12-22T04:05:20.912Z",
+        "stale": false
+      },
+      "checkedAt": "2026-12-22T04:05:20.912Z"
+    },
+    {
+      "id": "anchor-ts-client-is-anchor-lang-core",
+      "statement": "Anchor 1.x's TypeScript client is published as @anchor-lang/core.",
+      "check": {
+        "type": "package",
+        "registry": "npm",
+        "name": "@anchor-lang/core",
+        "expect": {
+          "major": 1
+        }
+      },
+      "simd": null,
+      "sources": [
+        {
+          "url": "https://www.npmjs.com/package/@anchor-lang/core",
+          "kind": "primary",
+          "label": "npm: @anchor-lang/core"
+        }
+      ],
+      "pages": [
+        "/docs/pda"
+      ],
+      "sdk": null,
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "reviewedAt": null
+      },
+      "file": "verification/claims/sdks.yaml",
+      "outcome": "verified",
+      "observed": "latest 1.2.2",
+      "evidence": {
+        "registry": "npm",
+        "name": "@anchor-lang/core",
+        "latest": "1.2.2",
+        "published": "2026-10-28T15:19:44.008Z",
+        "url": "https://www.npmjs.com/package/@anchor-lang/core",
+        "checkedAt": "2026-12-22T04:05:20.912Z",
+        "stale": false
+      },
+      "checkedAt": "2026-12-22T04:05:20.912Z"
+    },
+    {
+      "id": "coral-anchor-package-is-legacy",
+      "statement": "The @coral-xyz/anchor package remains on the 0.x line; Anchor 1.x does not publish under that name.",
+      "check": {
+        "type": "package",
+        "registry": "npm",
+        "name": "@coral-xyz/anchor",
+        "expect": {
+          "below": "1.0.0"
+        }
+      },
+      "simd": null,
+      "sources": [
+        {
+          "url": "https://www.npmjs.com/package/@coral-xyz/anchor",
+          "kind": "primary",
+          "label": "npm: @coral-xyz/anchor"
+        }
+      ],
+      "pages": [
+        "/docs/pda"
+      ],
+      "sdk": null,
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "reviewedAt": null
+      },
+      "file": "verification/claims/sdks.yaml",
+      "outcome": "verified",
+      "observed": "latest 0.32.1",
+      "evidence": {
+        "registry": "npm",
+        "name": "@coral-xyz/anchor",
+        "latest": "0.32.1",
+        "published": "2025-10-10T02:34:12.654Z",
+        "url": "https://www.npmjs.com/package/@coral-xyz/anchor",
+        "checkedAt": "2026-12-22T04:05:20.912Z",
+        "stale": false
+      },
+      "checkedAt": "2026-12-22T04:05:20.912Z"
+    },
+    {
+      "id": "agave-stable-is-4x",
+      "statement": "The latest stable Agave validator release is on the 4.x line.",
+      "check": {
+        "type": "package",
+        "registry": "releases",
+        "name": "anza-xyz/agave",
+        "expect": {
+          "major": 4
+        }
+      },
+      "simd": null,
+      "sources": [
+        {
+          "url": "https://github.com/anza-xyz/agave/releases",
+          "kind": "primary",
+          "label": "Agave releases"
+        }
+      ],
+      "pages": [
+        "/docs/firedancer",
+        "/docs/epochs-validators"
+      ],
+      "sdk": null,
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "reviewedAt": null
+      },
+      "file": "verification/claims/sdks.yaml",
+      "outcome": "verified",
+      "observed": "latest v4.5.0",
+      "evidence": {
+        "registry": "releases",
+        "name": "anza-xyz/agave",
+        "latest": "v4.5.0",
+        "published": "2026-12-08T21:55:58Z",
+        "url": "https://github.com/anza-xyz/agave/releases/tag/v4.5.0",
+        "checkedAt": "2026-12-22T04:05:20.912Z",
+        "stale": false
+      },
+      "checkedAt": "2026-12-22T04:05:20.912Z"
+    },
+    {
+      "id": "tx-v1-live-mainnet",
+      "statement": "Transaction v1 is enabled on mainnet-beta; its gate activated in epoch 1035.",
+      "check": {
+        "type": "feature-gate",
+        "feature": "enable_tx_v1",
+        "cluster": "mainnet-beta",
+        "expect": "active",
+        "epoch": 1035
+      },
+      "simd": "0385",
+      "sources": [
+        {
+          "url": "https://github.com/anza-xyz/agave/blob/master/feature-set/src/lib.rs",
+          "kind": "implementation",
+          "label": "Agave feature registry (feature-set/src/lib.rs)"
+        },
+        {
+          "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0385-transaction-v1.md",
+          "kind": "specification",
+          "label": "SIMD-0385"
+        }
+      ],
+      "pages": [
+        "/docs/versioned-tx",
+        "/docs/transactions",
+        "/docs/lookup-tables"
+      ],
+      "sdk": null,
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "reviewedAt": null
+      },
+      "file": "verification/claims/transactions.yaml",
+      "outcome": "verified",
+      "observed": "active on mainnet-beta since epoch 1035 (slot 447120000)",
+      "evidence": {
+        "featureId": "txv1aq4pp281K9um3tnPgkfX8UqtFT6wcVW3hNezGLL",
+        "cluster": "mainnet-beta",
+        "state": "active",
+        "activatedSlot": 447120000,
+        "activatedEpoch": 1035,
+        "observedAtSlot": 484460549,
+        "checkedAt": "2026-12-22T04:05:20.912Z",
+        "stale": false,
+        "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
+      },
+      "checkedAt": "2026-12-22T04:05:20.912Z"
+    },
+    {
+      "id": "tx-v1-lock-limit-96-not-live",
+      "statement": "Raising the v1 account-lock limit to 96 is not active on mainnet-beta.",
+      "check": {
+        "type": "feature-gate",
+        "feature": "increase_tx_v1_account_lock_limit_96",
+        "cluster": "mainnet-beta",
+        "expect": "inactive"
+      },
+      "simd": "0596",
+      "sources": [
+        {
+          "url": "https://github.com/anza-xyz/agave/blob/master/feature-set/src/lib.rs",
+          "kind": "implementation",
+          "label": "Agave feature registry (feature-set/src/lib.rs)"
+        },
+        {
+          "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0596-increase-txv1-account-lock-limit-to-96.md",
+          "kind": "specification",
+          "label": "SIMD-0596"
+        }
+      ],
+      "pages": [
+        "/docs/versioned-tx"
+      ],
+      "sdk": null,
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "reviewedAt": null
+      },
+      "file": "verification/claims/transactions.yaml",
+      "outcome": "verified",
+      "observed": "inactive on mainnet-beta",
+      "evidence": {
+        "featureId": "28mfE1G1NQXsPZCEFSUe2YdX35v3ZVSKvqZBKQfq7HFp",
+        "cluster": "mainnet-beta",
+        "state": "inactive",
+        "activatedSlot": null,
+        "activatedEpoch": null,
+        "observedAtSlot": 484460549,
+        "checkedAt": "2026-12-22T04:05:20.912Z",
+        "stale": false,
+        "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
+      },
+      "checkedAt": "2026-12-22T04:05:20.912Z"
+    },
+    {
+      "id": "tx-v1-lock-limit-128-not-live",
+      "statement": "Raising the v1 account-lock limit to 128 is not active on mainnet-beta.",
+      "check": {
+        "type": "feature-gate",
+        "feature": "increase_tx_v1_account_lock_limit_128",
+        "cluster": "mainnet-beta",
+        "expect": "inactive"
+      },
+      "simd": "0743",
+      "sources": [
+        {
+          "url": "https://github.com/anza-xyz/agave/blob/master/feature-set/src/lib.rs",
+          "kind": "implementation",
+          "label": "Agave feature registry (feature-set/src/lib.rs)"
+        },
+        {
+          "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0743-increase-txv1-account-lock-limit-to-128.md",
+          "kind": "specification",
+          "label": "SIMD-0743"
+        }
+      ],
+      "pages": [
+        "/docs/versioned-tx"
+      ],
+      "sdk": null,
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "reviewedAt": null
+      },
+      "file": "verification/claims/transactions.yaml",
+      "outcome": "verified",
+      "observed": "inactive on mainnet-beta",
+      "evidence": {
+        "featureId": "CqijsG1WUeeLRtFNE89UdY7Z1cnhJ4WLgrSS4knP4xSY",
+        "cluster": "mainnet-beta",
+        "state": "inactive",
+        "activatedSlot": null,
+        "activatedEpoch": null,
+        "observedAtSlot": 484460549,
+        "checkedAt": "2026-12-22T04:05:20.912Z",
+        "stale": false,
+        "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
+      },
+      "checkedAt": "2026-12-22T04:05:20.912Z"
+    },
+    {
+      "id": "block-limit-100m-cu-live",
+      "statement": "Blocks may use up to 100M compute units on mainnet-beta; the gate activated in epoch 1009.",
+      "check": {
+        "type": "feature-gate",
+        "feature": "raise_block_limits_to_100m",
+        "cluster": "mainnet-beta",
+        "expect": "active",
+        "epoch": 1009
+      },
+      "simd": "0286",
+      "sources": [
+        {
+          "url": "https://github.com/anza-xyz/agave/blob/master/feature-set/src/lib.rs",
+          "kind": "implementation",
+          "label": "Agave feature registry (feature-set/src/lib.rs)"
+        },
+        {
+          "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0286-raise-block-limits-to-100M.md",
+          "kind": "specification",
+          "label": "SIMD-0286"
+        }
+      ],
+      "pages": [
+        "/docs/compute-units",
+        "/docs/blocks-slots"
+      ],
+      "sdk": null,
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "reviewedAt": null
+      },
+      "file": "verification/claims/transactions.yaml",
+      "outcome": "verified",
+      "observed": "active on mainnet-beta since epoch 1009 (slot 435888000)",
+      "evidence": {
+        "featureId": "P1BCUMpAC7V2GRBRiJCNUgpMyWZhoqt3LKo712ePqsz",
+        "cluster": "mainnet-beta",
+        "state": "active",
+        "activatedSlot": 435888000,
+        "activatedEpoch": 1009,
+        "observedAtSlot": 484460549,
+        "checkedAt": "2026-12-22T04:05:20.912Z",
+        "stale": false,
+        "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
+      },
+      "checkedAt": "2026-12-22T04:05:20.912Z"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+# Consensus and timing claims. Gate state is read from chain; review is human-only.
+claims:
+  - id: alpenglow-live-mainnet
+    statement: "Alpenglow (Votor) consensus is active on mainnet-beta; its gate activated in epoch 1064."
+    check: { type: feature-gate, feature: alpenglow, cluster: mainnet-beta, expect: active, epoch: 1064 }
+    simd: "0326"
+    sources:
+      - { url: "https://github.com/anza-xyz/agave/blob/master/feature-set/src/lib.rs", kind: implementation, label: "Agave feature registry (feature-set/src/lib.rs)" }
+      - { url: "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0326-alpenglow.md", kind: specification, label: "SIMD-0326" }
+    pages: [/docs/alpenglow, /docs/tower-bft, /docs/proof-of-history]
+    review: { status: unreviewed, reviewer: null, reviewedAt: null }
+  - id: alpenglow-fast-leader-handover-not-live
+    statement: "Alpenglow fast leader handover is not yet active on mainnet-beta."
+    check: { type: feature-gate, feature: alpenglow_fast_leader_handover, cluster: mainnet-beta, expect: inactive }
+    simd: "0326"
+    sources:
+      - { url: "https://github.com/anza-xyz/agave/blob/master/feature-set/src/lib.rs", kind: implementation, label: "Agave feature registry (feature-set/src/lib.rs)" }
+      - { url: "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0326-alpenglow.md", kind: specification, label: "SIMD-0326" }
+    pages: [/docs/alpenglow, /docs/geyser]
+    review: { status: unreviewed, reviewer: null, reviewedAt: null }
+  - id: slot-time-350ms-live
+    statement: "The 350 ms slot-time gate activated on mainnet-beta in epoch 1019."
+    check: { type: feature-gate, feature: reduce_slot_time_to_350ms, cluster: mainnet-beta, expect: active, epoch: 1019 }
+    simd: "0525"
+    sources:
+      - { url: "https://github.com/anza-xyz/agave/blob/master/feature-set/src/lib.rs", kind: implementation, label: "Agave feature registry (feature-set/src/lib.rs)" }
+      - { url: "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0525-reduce-slot-times.md", kind: specification, label: "SIMD-0525" }
+    pages: [/docs/blocks-slots]
+    review: { status: unreviewed, reviewer: null, reviewedAt: null }
+  - id: slot-time-300ms-live
+    statement: "The 300 ms slot-time gate activated on mainnet-beta in epoch 1023."
+    check: { type: feature-gate, feature: reduce_slot_time_to_300ms, cluster: mainnet-beta, expect: active, epoch: 1023 }
+    simd: "0525"
+    sources:
+      - { url: "https://github.com/anza-xyz/agave/blob/master/feature-set/src/lib.rs", kind: implementation, label: "Agave feature registry (feature-set/src/lib.rs)" }
+      - { url: "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0525-reduce-slot-times.md", kind: specification, label: "SIMD-0525" }
+    pages: [/docs/blocks-slots]
+    review: { status: unreviewed, reviewer: null, reviewedAt: null }
+  - id: slot-time-250ms-live
+    statement: "The 250 ms slot-time gate activated on mainnet-beta in epoch 1036."
+    check: { type: feature-gate, feature: reduce_slot_time_to_250ms, cluster: mainnet-beta, expect: active, epoch: 1036 }
+    simd: "0525"
+    sources:
+      - { url: "https://github.com/anza-xyz/agave/blob/master/feature-set/src/lib.rs", kind: implementation, label: "Agave feature registry (feature-set/src/lib.rs)" }
+      - { url: "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0525-reduce-slot-times.md", kind: specification, label: "SIMD-0525" }
+    pages: [/docs/blocks-slots]
+    review: { status: unreviewed, reviewer: null, reviewedAt: null }
+  - id: slot-time-200ms-live
+    statement: "Mainnet-beta targets 200 ms slots; the final slot-time gate activated in epoch 1052."
+    check: { type: feature-gate, feature: reduce_slot_time_to_200ms, cluster: mainnet-beta, expect: active, epoch: 1052 }
+    simd: "0525"
+    sources:
+      - { url: "https://github.com/anza-xyz/agave/blob/master/feature-set/src/lib.rs", kind: implementation, label: "Agave feature registry (feature-set/src/lib.rs)" }
+      - { url: "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0525-reduce-slot-times.md", kind: specification, label: "SIMD-0525" }
+    pages: [/docs/blocks-slots, /docs/transactions, /docs/tx-lifecycle]
+    review: { status: unreviewed, reviewer: null, reviewedAt: null }
+  - id: bls-pubkey-in-vote-account-live
+    statement: "Vote accounts can register a BLS public key on mainnet-beta (required for Alpenglow voting)."
+    check: { type: feature-gate, feature: bls_pubkey_management_in_vote_account, cluster: mainnet-beta, expect: active, epoch: 999 }
+    sources:
+      - { url: "https://github.com/anza-xyz/agave/blob/master/feature-set/src/lib.rs", kind: implementation, label: "Agave feature registry (feature-set/src/lib.rs)" }
+    pages: [/docs/alpenglow, /docs/epochs-validators]
+    review: { status: unreviewed, reviewer: null, reviewedAt: null }
+  - id: double-disinflation-not-live
+    statement: "The doubled disinflation rate (SIMD-0550) is not active on mainnet-beta."
+    check: { type: feature-gate, feature: double_disinflation_rate, cluster: mainnet-beta, expect: inactive }
+    simd: "0550"
+    sources:
+      - { url: "https://github.com/anza-xyz/agave/blob/master/feature-set/src/lib.rs", kind: implementation, label: "Agave feature registry (feature-set/src/lib.rs)" }
+      - { url: "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0550-double-disinflation.md", kind: specification, label: "SIMD-0550" }
+    pages: [/docs/validator-economics]
+    review: { status: unreviewed, reviewer: null, reviewedAt: null }
+  - id: alpenglow-finality-is-a-target
+    statement: "Votor's roughly 150 ms finality is a design target; SolRef does not state a measured mainnet figure."
+    check: { type: manual }
+    simd: "0326"
+    sources:
+      - { url: "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0326-alpenglow.md", kind: specification, label: "SIMD-0326" }
+    pages: [/docs/alpenglow]
+    review: { status: unreviewed, reviewer: null, reviewedAt: null }

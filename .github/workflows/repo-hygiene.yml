@@ -3,7 +3,7 @@ name: Repository hygiene and secret scanning
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, solref-2.0]
   workflow_dispatch:
   schedule:
     - cron: "0 6 * * 1" # weekly full-history scan
