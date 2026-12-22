@@ -58,7 +58,7 @@ export default function ConceptPage({ lab }: { lab?: ReactNode } = {}) {
       ["code", "Code"],
       references.length > 0 && ["resources", "Sources"],
     ].filter(Boolean) as [string, string][];
-  }, [concept, m, deepDive]);
+  }, [concept, m, deepDive, references.length]);
 
   const active = useActiveSection(toc.map((t) => t[0]));
 

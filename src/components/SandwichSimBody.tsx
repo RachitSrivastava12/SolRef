@@ -12,7 +12,6 @@ export default function SandwichSimBody() {
     const userTrade = 100;
     const frontRun = attackerSize;
     const baseImpact = (frontRun / (1000 + frontRun)) * 100;     // % the attacker pushes price up
-    const userImpact = (userTrade / (1000 + frontRun + userTrade)) * 100;
     const userExpectedPrice = 1.0;
     const userExecPrice = userExpectedPrice * (1 + baseImpact / 100);
     const userSlipPct = ((userExecPrice - userExpectedPrice) / userExpectedPrice) * 100;
