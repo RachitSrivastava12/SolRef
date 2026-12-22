@@ -13,8 +13,8 @@ static servers). They are not estimates.
 | 0 | History-cleanup plan | ✅ written, **not executed** (needs approval) |
 | 0 | Licensing check | ✅ `licensing-check.md`. MIT **not applied**, pending grant terms |
 | 1 | Astro proof of concept (landing, concept + deep dive, track, labs, search, nav, 404) | ✅ passes acceptance criteria (below) |
-| 1 | Port remaining routes (`/docs`, `/deep-dives`, `/learn`, `/innovations`, `/lifecycle`, `/sandwich`, `/resources`) | ⏳ next |
-| 1 | Switch build/deploy to Astro, retire Vite SPA entry, Vercel config | ⏳ |
+| 1 | Port remaining routes (`/docs`, `/deep-dives`, `/learn`, `/innovations`, `/lifecycle`, `/sandwich`, `/resources`) | ✅ all 56 sitemap URLs + 404 build statically |
+| 1 | Switch build/deploy to Astro, retire Vite SPA entry, Vercel config | ✅ in branch (**not deployed**). See "Cut-over" below |
 | 2+ | Design system, verification engine, Radar, content, tools, agents | ⏳ |
 
 ## Phase 1 proof of concept — acceptance criteria
@@ -73,11 +73,39 @@ SEO difference shows up for crawlers and link unfurlers that do not, which is wh
 - Tailwind is still loaded for its preflight reset and two icon utilities. Replace it with a small reset.
 - Fonts load through a render-blocking Google Fonts `@import` (twice). Self-host them.
 
+## Cut-over (commit after the PoC)
+
+- **Routes:** `/docs` keeps `?cat=` filtering. Without JS every category shows, and a 0.5 KB script filters in place.
+  `/innovations` (commitment explorer), `/lifecycle` and `/sandwich` hydrate their interactive bodies as islands;
+  `/learn`, `/resources` and `/deep-dives` ship no page-specific JS.
+- **Sitemap:** generated at the same URL (`/sitemap.xml`) from content, with `lastmod` from `last_reviewed`.
+  This replaces the prebuild script. The test checks all 56 URLs.
+- **Removed:** Vite SPA entry (`index.html`, `main.tsx`, `App.tsx`, `vite.config.ts`, `lovable-tagger`), 48 unused
+  shadcn/ui components, `bun.lockb`, the placeholder test, 45 unused dependencies (Radix, react-query, recharts, Monaco,
+  zod, react-router-dom…). Runtime dependencies are now `react`, `react-dom`, `lucide-react`, `yaml` and `@vercel/analytics`.
+- **Vercel (`vercel.json`):** Astro output, `cleanUrls`, no trailing slash, immutable caching for `/_astro/*`,
+  baseline security headers (nosniff, referrer policy, permissions policy, frame options, HSTS). The SPA catch-all
+  rewrite is gone, so unknown URLs now return a real 404. **A preview deployment is needed before production**,
+  and it needs your approval.
+- **Analytics:** Vercel Analytics is kept (same as before), now through its Astro component.
+- **Tooling:** `astro check` (0 errors), ESLint 0 errors (was 3), Vitest 14 real unit tests (was 1 placeholder),
+  Playwright 65 tests. New `site.yml` CI runs lint → check → unit → content → build → Playwright on every PR.
+  TypeScript `strict` is still off; turning it on is a follow-up.
+
+## Unresolved / needs a decision
+- **PR #1 (AkashJana18)** edits `src/pages/ConceptPage.tsx`, `src/pages/Labs.tsx` and `src/lib/Labs.tsx`. After this branch
+  those views live in `src/views/`, so the PR will conflict. The content files (`content/*.md`) merge cleanly.
+- **`og:image`** points at `/og/default.png`, which does not exist yet. It is planned with the design-system work.
+- **RSS** is linked in the layout but there is nothing to syndicate until Radar exists (Phase 5). The link will be removed
+  until then.
+- **`.env.local`** contains what looks like a live API key (untracked, never committed). Revoke it if it is unused.
+
 ## Verification commands
 
 ```bash
 npx astro build                       # static build → dist/
-npx playwright test                   # 35 smoke + a11y tests (desktop + mobile), uses installed Chrome
+npm run verify                        # hygiene, lint, astro check, unit, content, build
+npx playwright test                   # 65 e2e + a11y tests (desktop + mobile)
 npm run check:reference-content       # content schema
 npm run check:hygiene                 # repository hygiene gate
 ```

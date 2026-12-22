@@ -1,0 +1,11 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { withRoute } from "../compat/router";
+import View from "../views/Learn";
+
+const Page = withRoute(View);
+---
+<BaseLayout title="Learning path" description="An ordered route through Solana internals: eight tracks from core foundations to the protocol frontier." path="/learn">
+  <Page route={{ pathname: "/learn" }}></Page>
+</BaseLayout>
+

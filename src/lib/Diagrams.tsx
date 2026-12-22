@@ -10,7 +10,6 @@ const MID = "var(--text-mid)";
 const DIM = "var(--text-dim)";
 const LINE = "var(--line-2)";
 const PANEL = "var(--surface)";
-const PANEL2 = "var(--surface-2)";
 const RED = "var(--sol-red)";
 const YEL = "var(--sol-yellow)";
 

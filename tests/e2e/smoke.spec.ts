@@ -27,7 +27,9 @@ test.describe("static HTML without JavaScript", () => {
 
 test("no console errors on key pages", async ({ page }) => {
   const errors: string[] = [];
-  page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
+  // Vercel Analytics' script only exists on Vercel's edge (/_vercel/*).
+  page.on("console", (m) => { if (m.type() === "error" && !m.location().url.includes("/_vercel/") && !/Failed to load resource/.test(m.text())) errors.push(m.text()); });
+  page.on("response", (r) => { if (r.status() >= 400 && !new URL(r.url()).pathname.startsWith("/_vercel/")) errors.push(`${r.status()} ${r.url()}`); });
   page.on("pageerror", (e) => errors.push(e.message));
   for (const path of PAGES) await page.goto(path, { waitUntil: "networkidle" });
   expect(errors).toEqual([]);

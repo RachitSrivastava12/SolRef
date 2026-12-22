@@ -1,7 +1,6 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 import react from "@astrojs/react";
-import sitemap from "@astrojs/sitemap";
 import { fileURLToPath } from "node:url";
 
 export const SITE = "https://www.solref.fun";
@@ -12,10 +11,7 @@ export default defineConfig({
   // Vercel's cleanUrls serve it at /docs/pda.
   trailingSlash: "never",
   build: { format: "file" },
-  integrations: [
-    react(),
-    sitemap({ filter: (page) => !page.endsWith("/404") }),
-  ],
+  integrations: [react()],
   vite: {
     resolve: {
       alias: {

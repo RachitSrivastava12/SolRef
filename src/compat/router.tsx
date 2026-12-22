@@ -83,11 +83,11 @@ export function useNavigate() {
   }, []);
 }
 
-export function useSearchParams(): [URLSearchParams, (next: URLSearchParams | Record<string, string>) => void] {
+export function useSearchParams(): [URLSearchParams, (next: URLSearchParams | Record<string, string>, opts?: { replace?: boolean }) => void] {
   const ctx = useContext(RouteContext);
   const [search, setSearch] = useState(() => currentRoute(ctx).search);
   const params = useMemo(() => new URLSearchParams(search), [search]);
-  const set = useCallback((next: URLSearchParams | Record<string, string>) => {
+  const set = useCallback((next: URLSearchParams | Record<string, string>, _opts?: { replace?: boolean }) => {
     const value = next instanceof URLSearchParams ? next : new URLSearchParams(next);
     const qs = value.toString();
     if (typeof window !== "undefined") {

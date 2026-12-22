@@ -103,18 +103,18 @@ export default function DocsIndex() {
 
           <div className="reveal" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 38, animationDelay: ".1s" }}>
             {categories.map((c) => (
-              <button key={c} onClick={() => setCat(c)} className={`pill ${cat === c ? "on" : ""}`}>
+              <button key={c} type="button" onClick={() => setCat(c)} data-cat-filter={c} aria-pressed={cat === c} className={`pill ${cat === c ? "on" : ""}`}>
                 <span>{c}</span>
                 <span style={{ opacity: .6 }}>{c === "All" ? concepts.length : concepts.filter((x) => x.tag === c).length}</span>
               </button>
             ))}
           </div>
 
-          {groupsToShow.map((group) => {
+          {GROUPS.map((group) => {
             const items = concepts.filter((c) => c.tag === group);
             if (items.length === 0) return null;
             return (
-              <section key={group} id={group} style={{ marginBottom: 44, scrollMarginTop: "calc(var(--nav-h) + 8px)" }}>
+              <section key={group} id={group} data-cat-group={group} hidden={!groupsToShow.includes(group)} style={{ marginBottom: 44, scrollMarginTop: "calc(var(--nav-h) + 8px)" }}>
                 <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", marginBottom: 14, gap: 12 }}>
                   <h2 style={{ fontSize: 18, fontWeight: 650, letterSpacing: 0 }}>
                     {group === "Frontier" && <span style={{ color: "var(--neon-green)" }}>● </span>}{group}

@@ -1,0 +1,11 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { withRoute } from "../compat/router";
+import View from "../views/DocsIndex";
+
+const Page = withRoute(View);
+---
+<BaseLayout title="Reference" description="Every SolRef concept page by topic: frontier upgrades, core infrastructure, consensus, networking, data flow, programs, MEV and economics." path="/docs">
+  <Page route={{ pathname: "/docs" }}></Page>
+</BaseLayout>
+<script src="../scripts/docs-filter.ts"></script>

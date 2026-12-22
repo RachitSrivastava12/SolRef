@@ -3,8 +3,6 @@
 let booted: Promise<void> | null = null;
 let mounted = false;
 
-declare global { interface Window { __solrefSearchPending?: boolean } }
-
 function boot(openNow: boolean) {
   // The palette reads this flag when it mounts, so an open request made while
   // the module is still downloading is never lost.

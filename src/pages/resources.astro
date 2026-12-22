@@ -1,0 +1,11 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { withRoute } from "../compat/router";
+import View from "../views/Resources";
+
+const Page = withRoute(View);
+---
+<BaseLayout title="Resources" description="Official Solana references, frameworks, RPC and infrastructure providers, explorers and technical reading." path="/resources">
+  <Page route={{ pathname: "/resources" }}></Page>
+</BaseLayout>
+
