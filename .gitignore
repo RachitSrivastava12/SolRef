@@ -27,3 +27,27 @@ dist-ssr
 .env
 .env.local
 .env*.local
+
+# ── Automation artifacts (never commit) ─────────────────────────────────────
+# Browser profiles and screenshots produced by coding agents / headless Chrome.
+# A browser profile can contain cookies, saved logins, history and tokens.
+.codex*/
+.claude-screens/
+**/chrome-profile/
+**/chrome-profile*/
+**/*-chrome-profile/
+**/User Data/
+**/Default/Cookies*
+**/Default/Login Data*
+**/Default/Web Data*
+**/Local State
+*.pma
+screenshots/
+.playwright/
+playwright-report/
+test-results/
+.lighthouseci/
+
+# Build outputs
+.astro/
+.vercel/

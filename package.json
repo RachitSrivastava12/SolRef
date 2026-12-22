@@ -14,7 +14,8 @@
     "test:watch": "vitest",
     "check:reference-content": "node scripts/check-reference-content.mjs",
     "check:reference-examples": "node scripts/check-reference-content.mjs --examples",
-    "check:reference-links": "node scripts/check-reference-content.mjs --links"
+    "check:reference-links": "node scripts/check-reference-content.mjs --links",
+    "check:hygiene": "node scripts/check-repo-hygiene.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

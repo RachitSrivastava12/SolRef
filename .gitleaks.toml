@@ -1,0 +1,14 @@
+# gitleaks configuration — default rules plus one documented, path-scoped exception.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = """
+Historical automation artifacts deleted in 99ecc00 (see
+docs/solref-2.0/security/chrome-profile-exposure.md). The 332 findings in these
+paths are Chrome's internal per-install MACs (Secure Preferences / Preferences),
+component manifests and topic state — not credentials. New files under these
+paths are rejected by scripts/check-repo-hygiene.mjs. Remove this exception if
+history is rewritten.
+"""
+paths = ['''^\.codex[^/]*/''']
