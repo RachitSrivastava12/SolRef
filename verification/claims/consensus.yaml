@@ -78,3 +78,12 @@ claims:
       - { url: "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0326-alpenglow.md", kind: specification, label: "SIMD-0326" }
     pages: [/docs/alpenglow]
     review: { status: unreviewed, reviewer: null, reviewedAt: null }
+  - id: confirmed-equals-finalized
+    statement: "Under Alpenglow, `finalized` no longer trails `confirmed` by ~32 slots as it did under Tower; on mainnet the two commitment levels report the same or adjacent slots."
+    check: { type: commitment-gap, cluster: mainnet-beta, maxSlots: 2 }
+    simd: "0326"
+    sources:
+      - { url: "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0326-alpenglow.md", kind: specification, label: "SIMD-0326: optimistic confirmation is superseded by finality" }
+      - { url: "https://solana.com/docs/rpc", kind: primary, label: "Solana RPC docs: commitment levels" }
+    pages: [/docs/alpenglow, /docs/tx-lifecycle, /docs/rpc-infra]
+    review: { status: unreviewed, reviewer: null, reviewedAt: null }

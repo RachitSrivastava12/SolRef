@@ -1,5 +1,5 @@
 {
-  "evaluatedAt": "2026-12-22T04:09:48.738Z",
+  "evaluatedAt": "2026-12-22T04:16:10.439Z",
   "results": [
     {
       "id": "alpenglow-live-mainnet",
@@ -44,12 +44,13 @@
         "state": "active",
         "activatedSlot": 459648000,
         "activatedEpoch": 1064,
-        "observedAtSlot": 484461771,
-        "checkedAt": "2026-12-22T04:09:48.738Z",
+        "activatedAt": "2026-10-21T13:36:05.000Z",
+        "observedAtSlot": 484463523,
+        "checkedAt": "2026-12-22T04:16:10.439Z",
         "stale": false,
         "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
       },
-      "checkedAt": "2026-12-22T04:09:48.738Z"
+      "checkedAt": "2026-12-22T04:16:10.439Z"
     },
     {
       "id": "alpenglow-fast-leader-handover-not-live",
@@ -92,12 +93,13 @@
         "state": "inactive",
         "activatedSlot": null,
         "activatedEpoch": null,
-        "observedAtSlot": 484461771,
-        "checkedAt": "2026-12-22T04:09:48.738Z",
+        "activatedAt": null,
+        "observedAtSlot": 484463523,
+        "checkedAt": "2026-12-22T04:16:10.439Z",
         "stale": false,
         "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
       },
-      "checkedAt": "2026-12-22T04:09:48.738Z"
+      "checkedAt": "2026-12-22T04:16:10.439Z"
     },
     {
       "id": "slot-time-350ms-live",
@@ -140,12 +142,13 @@
         "state": "active",
         "activatedSlot": 440208000,
         "activatedEpoch": 1019,
-        "observedAtSlot": 484461771,
-        "checkedAt": "2026-12-22T04:09:48.738Z",
+        "activatedAt": "2026-08-19T05:50:49.000Z",
+        "observedAtSlot": 484463523,
+        "checkedAt": "2026-12-22T04:16:10.439Z",
         "stale": false,
         "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
       },
-      "checkedAt": "2026-12-22T04:09:48.738Z"
+      "checkedAt": "2026-12-22T04:16:10.439Z"
     },
     {
       "id": "slot-time-300ms-live",
@@ -188,12 +191,13 @@
         "state": "active",
         "activatedSlot": 441936000,
         "activatedEpoch": 1023,
-        "observedAtSlot": 484461771,
-        "checkedAt": "2026-12-22T04:09:48.738Z",
+        "activatedAt": "2026-08-26T19:29:59.000Z",
+        "observedAtSlot": 484463523,
+        "checkedAt": "2026-12-22T04:16:10.439Z",
         "stale": false,
         "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
       },
-      "checkedAt": "2026-12-22T04:09:48.738Z"
+      "checkedAt": "2026-12-22T04:16:10.439Z"
     },
     {
       "id": "slot-time-250ms-live",
@@ -236,12 +240,13 @@
         "state": "active",
         "activatedSlot": 447552000,
         "activatedEpoch": 1036,
-        "observedAtSlot": 484461771,
-        "checkedAt": "2026-12-22T04:09:48.738Z",
+        "activatedAt": "2026-09-16T15:03:24.000Z",
+        "observedAtSlot": 484463523,
+        "checkedAt": "2026-12-22T04:16:10.439Z",
         "stale": false,
         "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
       },
-      "checkedAt": "2026-12-22T04:09:48.738Z"
+      "checkedAt": "2026-12-22T04:16:10.439Z"
     },
     {
       "id": "slot-time-200ms-live",
@@ -286,12 +291,13 @@
         "state": "active",
         "activatedSlot": 454464000,
         "activatedEpoch": 1052,
-        "observedAtSlot": 484461771,
-        "checkedAt": "2026-12-22T04:09:48.738Z",
+        "activatedAt": "2026-10-08T06:28:01.000Z",
+        "observedAtSlot": 484463523,
+        "checkedAt": "2026-12-22T04:16:10.439Z",
         "stale": false,
         "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
       },
-      "checkedAt": "2026-12-22T04:09:48.738Z"
+      "checkedAt": "2026-12-22T04:16:10.439Z"
     },
     {
       "id": "bls-pubkey-in-vote-account-live",
@@ -330,12 +336,13 @@
         "state": "active",
         "activatedSlot": 431568000,
         "activatedEpoch": 999,
-        "observedAtSlot": 484461771,
-        "checkedAt": "2026-12-22T04:09:48.738Z",
+        "activatedAt": "2026-07-08T10:06:06.000Z",
+        "observedAtSlot": 484463523,
+        "checkedAt": "2026-12-22T04:16:10.439Z",
         "stale": false,
         "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
       },
-      "checkedAt": "2026-12-22T04:09:48.738Z"
+      "checkedAt": "2026-12-22T04:16:10.439Z"
     },
     {
       "id": "double-disinflation-not-live",
@@ -377,12 +384,13 @@
         "state": "inactive",
         "activatedSlot": null,
         "activatedEpoch": null,
-        "observedAtSlot": 484461771,
-        "checkedAt": "2026-12-22T04:09:48.738Z",
+        "activatedAt": null,
+        "observedAtSlot": 484463523,
+        "checkedAt": "2026-12-22T04:16:10.439Z",
         "stale": false,
         "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
       },
-      "checkedAt": "2026-12-22T04:09:48.738Z"
+      "checkedAt": "2026-12-22T04:16:10.439Z"
     },
     {
       "id": "alpenglow-finality-is-a-target",
@@ -410,6 +418,51 @@
       "file": "verification/claims/consensus.yaml",
       "outcome": "manual",
       "observed": "not machine-checkable"
+    },
+    {
+      "id": "confirmed-equals-finalized",
+      "statement": "Under Alpenglow, `finalized` no longer trails `confirmed` by ~32 slots as it did under Tower; on mainnet the two commitment levels report the same or adjacent slots.",
+      "check": {
+        "type": "commitment-gap",
+        "cluster": "mainnet-beta",
+        "maxSlots": 2
+      },
+      "simd": "0326",
+      "sources": [
+        {
+          "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0326-alpenglow.md",
+          "kind": "specification",
+          "label": "SIMD-0326: optimistic confirmation is superseded by finality"
+        },
+        {
+          "url": "https://solana.com/docs/rpc",
+          "kind": "primary",
+          "label": "Solana RPC docs: commitment levels"
+        }
+      ],
+      "pages": [
+        "/docs/alpenglow",
+        "/docs/tx-lifecycle",
+        "/docs/rpc-infra"
+      ],
+      "sdk": null,
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "reviewedAt": null
+      },
+      "file": "verification/claims/consensus.yaml",
+      "outcome": "verified",
+      "observed": "finalized trailed confirmed by at most 2 slot(s) over 6 samples on mainnet-beta",
+      "evidence": {
+        "cluster": "mainnet-beta",
+        "samples": 6,
+        "maxGap": 2,
+        "medianGap": 0,
+        "checkedAt": "2026-12-22T04:16:10.439Z",
+        "stale": false
+      },
+      "checkedAt": "2026-12-22T04:16:10.439Z"
     },
     {
       "id": "sbpf-v3-only-deployment-live",
@@ -452,12 +505,13 @@
         "state": "active",
         "activatedSlot": 479952000,
         "activatedEpoch": 1111,
-        "observedAtSlot": 484461771,
-        "checkedAt": "2026-12-22T04:09:48.738Z",
+        "activatedAt": "2026-12-10T21:33:15.000Z",
+        "observedAtSlot": 484463523,
+        "checkedAt": "2026-12-22T04:16:10.439Z",
         "stale": false,
         "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
       },
-      "checkedAt": "2026-12-22T04:09:48.738Z"
+      "checkedAt": "2026-12-22T04:16:10.439Z"
     },
     {
       "id": "zk-elgamal-proof-reenabled",
@@ -494,12 +548,13 @@
         "state": "active",
         "activatedSlot": 424224000,
         "activatedEpoch": 982,
-        "observedAtSlot": 484461771,
-        "checkedAt": "2026-12-22T04:09:48.738Z",
+        "activatedAt": "2026-06-04T10:18:07.000Z",
+        "observedAtSlot": 484463523,
+        "checkedAt": "2026-12-22T04:16:10.439Z",
         "stale": false,
         "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
       },
-      "checkedAt": "2026-12-22T04:09:48.738Z"
+      "checkedAt": "2026-12-22T04:16:10.439Z"
     },
     {
       "id": "bls12-381-syscalls-live",
@@ -536,12 +591,13 @@
         "state": "active",
         "activatedSlot": 425952004,
         "activatedEpoch": 986,
-        "observedAtSlot": 484461771,
-        "checkedAt": "2026-12-22T04:09:48.738Z",
+        "activatedAt": "2026-06-12T09:14:45.000Z",
+        "observedAtSlot": 484463523,
+        "checkedAt": "2026-12-22T04:16:10.439Z",
         "stale": false,
         "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
       },
-      "checkedAt": "2026-12-22T04:09:48.738Z"
+      "checkedAt": "2026-12-22T04:16:10.439Z"
     },
     {
       "id": "sbpf-v3-execution-live",
@@ -578,12 +634,13 @@
         "state": "active",
         "activatedSlot": 428976000,
         "activatedEpoch": 993,
-        "observedAtSlot": 484461771,
-        "checkedAt": "2026-12-22T04:09:48.738Z",
+        "activatedAt": "2026-06-26T07:25:53.000Z",
+        "observedAtSlot": 484463523,
+        "checkedAt": "2026-12-22T04:16:10.439Z",
         "stale": false,
         "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
       },
-      "checkedAt": "2026-12-22T04:09:48.738Z"
+      "checkedAt": "2026-12-22T04:16:10.439Z"
     },
     {
       "id": "kit-is-v8",
@@ -628,10 +685,10 @@
         "latest": "8.7.0",
         "published": "2026-12-18T18:58:32.270Z",
         "url": "https://www.npmjs.com/package/@solana/kit",
-        "checkedAt": "2026-12-22T04:09:48.738Z",
+        "checkedAt": "2026-12-22T04:16:10.439Z",
         "stale": false
       },
-      "checkedAt": "2026-12-22T04:09:48.738Z"
+      "checkedAt": "2026-12-22T04:16:10.439Z"
     },
     {
       "id": "web3js-latest-is-v3",
@@ -675,10 +732,10 @@
         "latest": "3.2.1",
         "published": "2026-11-10T21:20:14.470Z",
         "url": "https://www.npmjs.com/package/@solana/web3.js",
-        "checkedAt": "2026-12-22T04:09:48.738Z",
+        "checkedAt": "2026-12-22T04:16:10.439Z",
         "stale": false
       },
-      "checkedAt": "2026-12-22T04:09:48.738Z"
+      "checkedAt": "2026-12-22T04:16:10.439Z"
     },
     {
       "id": "anchor-crate-is-1x",
@@ -723,10 +780,10 @@
         "latest": "1.2.2",
         "published": "2026-10-28T15:24:03.845546Z",
         "url": "https://crates.io/crates/anchor-lang",
-        "checkedAt": "2026-12-22T04:09:48.738Z",
+        "checkedAt": "2026-12-22T04:16:10.439Z",
         "stale": false
       },
-      "checkedAt": "2026-12-22T04:09:48.738Z"
+      "checkedAt": "2026-12-22T04:16:10.439Z"
     },
     {
       "id": "anchor-ts-client-is-anchor-lang-core",
@@ -765,10 +822,10 @@
         "latest": "1.2.2",
         "published": "2026-10-28T15:19:44.008Z",
         "url": "https://www.npmjs.com/package/@anchor-lang/core",
-        "checkedAt": "2026-12-22T04:09:48.738Z",
+        "checkedAt": "2026-12-22T04:16:10.439Z",
         "stale": false
       },
-      "checkedAt": "2026-12-22T04:09:48.738Z"
+      "checkedAt": "2026-12-22T04:16:10.439Z"
     },
     {
       "id": "coral-anchor-package-is-legacy",
@@ -807,10 +864,10 @@
         "latest": "0.32.1",
         "published": "2025-10-10T02:34:12.654Z",
         "url": "https://www.npmjs.com/package/@coral-xyz/anchor",
-        "checkedAt": "2026-12-22T04:09:48.738Z",
+        "checkedAt": "2026-12-22T04:16:10.439Z",
         "stale": false
       },
-      "checkedAt": "2026-12-22T04:09:48.738Z"
+      "checkedAt": "2026-12-22T04:16:10.439Z"
     },
     {
       "id": "agave-stable-is-4x",
@@ -850,10 +907,10 @@
         "latest": "v4.5.0",
         "published": "2026-12-08T21:55:58Z",
         "url": "https://github.com/anza-xyz/agave/releases/tag/v4.5.0",
-        "checkedAt": "2026-12-22T04:09:48.738Z",
+        "checkedAt": "2026-12-22T04:16:10.439Z",
         "stale": false
       },
-      "checkedAt": "2026-12-22T04:09:48.738Z"
+      "checkedAt": "2026-12-22T04:16:10.439Z"
     },
     {
       "id": "tx-v1-live-mainnet",
@@ -898,12 +955,13 @@
         "state": "active",
         "activatedSlot": 447120000,
         "activatedEpoch": 1035,
-        "observedAtSlot": 484461771,
-        "checkedAt": "2026-12-22T04:09:48.738Z",
+        "activatedAt": "2026-09-15T01:04:23.000Z",
+        "observedAtSlot": 484463523,
+        "checkedAt": "2026-12-22T04:16:10.439Z",
         "stale": false,
         "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
       },
-      "checkedAt": "2026-12-22T04:09:48.738Z"
+      "checkedAt": "2026-12-22T04:16:10.439Z"
     },
     {
       "id": "tx-v1-lock-limit-96-not-live",
@@ -945,12 +1003,13 @@
         "state": "inactive",
         "activatedSlot": null,
         "activatedEpoch": null,
-        "observedAtSlot": 484461771,
-        "checkedAt": "2026-12-22T04:09:48.738Z",
+        "activatedAt": null,
+        "observedAtSlot": 484463523,
+        "checkedAt": "2026-12-22T04:16:10.439Z",
         "stale": false,
         "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
       },
-      "checkedAt": "2026-12-22T04:09:48.738Z"
+      "checkedAt": "2026-12-22T04:16:10.439Z"
     },
     {
       "id": "tx-v1-lock-limit-128-not-live",
@@ -992,12 +1051,13 @@
         "state": "inactive",
         "activatedSlot": null,
         "activatedEpoch": null,
-        "observedAtSlot": 484461771,
-        "checkedAt": "2026-12-22T04:09:48.738Z",
+        "activatedAt": null,
+        "observedAtSlot": 484463523,
+        "checkedAt": "2026-12-22T04:16:10.439Z",
         "stale": false,
         "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
       },
-      "checkedAt": "2026-12-22T04:09:48.738Z"
+      "checkedAt": "2026-12-22T04:16:10.439Z"
     },
     {
       "id": "block-limit-100m-cu-live",
@@ -1041,12 +1101,13 @@
         "state": "active",
         "activatedSlot": 435888000,
         "activatedEpoch": 1009,
-        "observedAtSlot": 484461771,
-        "checkedAt": "2026-12-22T04:09:48.738Z",
+        "activatedAt": "2026-07-29T05:31:09.000Z",
+        "observedAtSlot": 484463523,
+        "checkedAt": "2026-12-22T04:16:10.439Z",
         "stale": false,
         "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
       },
-      "checkedAt": "2026-12-22T04:09:48.738Z"
+      "checkedAt": "2026-12-22T04:16:10.439Z"
     },
     {
       "id": "block-limits-at-200ms",
@@ -1151,12 +1212,13 @@
         "state": "inactive",
         "activatedSlot": null,
         "activatedEpoch": null,
-        "observedAtSlot": 484461771,
-        "checkedAt": "2026-12-22T04:09:48.738Z",
+        "activatedAt": null,
+        "observedAtSlot": 484463523,
+        "checkedAt": "2026-12-22T04:16:10.439Z",
         "stale": false,
         "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
       },
-      "checkedAt": "2026-12-22T04:09:48.738Z"
+      "checkedAt": "2026-12-22T04:16:10.439Z"
     },
     {
       "id": "block-limit-200ms-70m-not-live",
@@ -1199,12 +1261,13 @@
         "state": "inactive",
         "activatedSlot": null,
         "activatedEpoch": null,
-        "observedAtSlot": 484461771,
-        "checkedAt": "2026-12-22T04:09:48.738Z",
+        "activatedAt": null,
+        "observedAtSlot": 484463523,
+        "checkedAt": "2026-12-22T04:16:10.439Z",
         "stale": false,
         "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
       },
-      "checkedAt": "2026-12-22T04:09:48.738Z"
+      "checkedAt": "2026-12-22T04:16:10.439Z"
     },
     {
       "id": "block-limit-200ms-80m-not-live",
@@ -1247,12 +1310,13 @@
         "state": "inactive",
         "activatedSlot": null,
         "activatedEpoch": null,
-        "observedAtSlot": 484461771,
-        "checkedAt": "2026-12-22T04:09:48.738Z",
+        "activatedAt": null,
+        "observedAtSlot": 484463523,
+        "checkedAt": "2026-12-22T04:16:10.439Z",
         "stale": false,
         "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
       },
-      "checkedAt": "2026-12-22T04:09:48.738Z"
+      "checkedAt": "2026-12-22T04:16:10.439Z"
     },
     {
       "id": "block-limit-200ms-90m-not-live",
@@ -1295,12 +1359,13 @@
         "state": "inactive",
         "activatedSlot": null,
         "activatedEpoch": null,
-        "observedAtSlot": 484461771,
-        "checkedAt": "2026-12-22T04:09:48.738Z",
+        "activatedAt": null,
+        "observedAtSlot": 484463523,
+        "checkedAt": "2026-12-22T04:16:10.439Z",
         "stale": false,
         "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
       },
-      "checkedAt": "2026-12-22T04:09:48.738Z"
+      "checkedAt": "2026-12-22T04:16:10.439Z"
     },
     {
       "id": "block-limit-200ms-100m-not-live",
@@ -1343,12 +1408,13 @@
         "state": "inactive",
         "activatedSlot": null,
         "activatedEpoch": null,
-        "observedAtSlot": 484461771,
-        "checkedAt": "2026-12-22T04:09:48.738Z",
+        "activatedAt": null,
+        "observedAtSlot": 484463523,
+        "checkedAt": "2026-12-22T04:16:10.439Z",
         "stale": false,
         "agaveCommit": "b2b6b066631de12672c92f401446356d3fab465f"
       },
-      "checkedAt": "2026-12-22T04:09:48.738Z"
+      "checkedAt": "2026-12-22T04:16:10.439Z"
     }
   ]
 }

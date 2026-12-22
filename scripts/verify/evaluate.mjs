@@ -9,7 +9,7 @@
 // `review` is separate and is only ever set by a person in the claim file.
 import { compareVersions } from "./registries.mjs";
 
-const CHECK_TYPES = new Set(["feature-gate", "package", "manual"]);
+const CHECK_TYPES = new Set(["feature-gate", "package", "commitment-gap", "manual"]);
 const SOURCE_KINDS = new Set(["primary", "implementation", "specification", "secondary"]);
 const REVIEW_STATUSES = new Set(["unreviewed", "expert-reviewed"]);
 const CLUSTERS = new Set(["mainnet-beta", "devnet", "testnet"]);
@@ -32,6 +32,7 @@ export function validateClaim(c) {
     const x = c.check.expect ?? {};
     if (x.major == null && !x.atLeast && !x.below) e.push("package check.expect needs major, atLeast or below");
   }
+  if (c.check?.type === "commitment-gap" && !(Number.isInteger(c.check.maxSlots) && c.check.maxSlots >= 0)) e.push("commitment-gap check needs integer check.maxSlots");
   if (!Array.isArray(c.sources) || !c.sources.length) e.push("at least one source is required");
   for (const s of c.sources ?? []) {
     if (!/^https:\/\//.test(s.url ?? "")) e.push(`source url must be https: ${s.url}`);
@@ -60,12 +61,22 @@ export function evaluateClaim(c, snapshot) {
     if (!f) return { ...out, outcome: "unavailable", observed: `feature ${c.check.feature} not in snapshot` };
     const s = f.clusters?.[cluster];
     if (!s || s.unavailable) return { ...out, outcome: "unavailable", observed: `${cluster} not readable: ${s?.lastError ?? "no data"}` };
-    const evidence = { featureId: f.id, cluster, state: s.state, activatedSlot: s.activatedSlot ?? null, activatedEpoch: s.activatedEpoch ?? null, observedAtSlot: s.observedAtSlot ?? null, checkedAt: s.checkedAt ?? null, stale: Boolean(s.stale), agaveCommit: snapshot.gates.source?.commit ?? null };
+    const evidence = { featureId: f.id, cluster, state: s.state, activatedSlot: s.activatedSlot ?? null, activatedEpoch: s.activatedEpoch ?? null, activatedAt: s.activatedAt ?? null, observedAtSlot: s.observedAtSlot ?? null, checkedAt: s.checkedAt ?? null, stale: Boolean(s.stale), agaveCommit: snapshot.gates.source?.commit ?? null };
     const observed = s.state === "active" ? `active on ${cluster} since epoch ${s.activatedEpoch} (slot ${s.activatedSlot})` : `${s.state} on ${cluster}`;
     const stateOk = c.check.expect === "active" ? s.state === "active" : s.state !== "active";
     const epochOk = c.check.epoch == null || s.activatedEpoch === c.check.epoch;
     const outcome = stateOk && epochOk ? (s.stale ? "unavailable" : "verified") : "conflict";
     return { ...out, outcome, observed: s.stale ? `${observed} (stale: ${s.lastError})` : observed, evidence, checkedAt: s.checkedAt ?? null };
+  }
+
+  if (c.check.type === "commitment-gap") {
+    const cluster = c.check.cluster ?? "mainnet-beta";
+    const g = snapshot.gates.commitmentGap?.[cluster];
+    if (!g || g.unavailable) return { ...out, outcome: "unavailable", observed: `commitment gap on ${cluster} not measured` };
+    const evidence = { cluster, samples: g.samples, maxGap: g.maxGap, medianGap: g.medianGap, checkedAt: g.checkedAt ?? null, stale: Boolean(g.stale) };
+    const observed = `finalized trailed confirmed by at most ${g.maxGap} slot(s) over ${g.samples} samples on ${cluster}`;
+    const outcome = g.maxGap <= c.check.maxSlots ? (g.stale ? "unavailable" : "verified") : "conflict";
+    return { ...out, outcome, observed, evidence, checkedAt: g.checkedAt ?? null };
   }
 
   // package

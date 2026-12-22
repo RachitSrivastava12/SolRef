@@ -67,7 +67,16 @@ export async function fetchFeatureSet() {
   return { ok: true, sha, url: `https://github.com/${AGAVE.repo}/blob/${sha}/${AGAVE.path}`, features };
 }
 
-export async function readGates(cluster, ids) {
+/** Wall-clock time of a slot; tries the next few slots if the slot itself was skipped. */
+export async function blockTimeNear(endpoint, slot) {
+  for (let s = slot; s < slot + 8; s++) {
+    const r = await rpc(endpoint, "getBlockTime", [s]);
+    if (r.ok && typeof r.data === "number") return { slot: s, time: new Date(r.data * 1000).toISOString() };
+  }
+  return null;
+}
+
+export async function readGates(cluster, ids, previous = {}) {
   const endpoint = CLUSTERS[cluster];
   const [schedule, info] = await Promise.all([rpc(endpoint, "getEpochSchedule"), rpc(endpoint, "getEpochInfo", [{ commitment: "finalized" }])]);
   if (!schedule.ok) return { ok: false, error: `getEpochSchedule: ${schedule.error}` };
@@ -83,5 +92,27 @@ export async function readGates(cluster, ids) {
       states[chunk[j]] = decoded;
     });
   }
+  // Activation wall-clock time (cached: an activation slot never changes).
+  for (const [id, st] of Object.entries(states)) {
+    if (st.state !== "active") continue;
+    const prev = previous[id];
+    if (prev?.activatedSlot === st.activatedSlot && prev.activatedAt) { st.activatedAt = prev.activatedAt; continue; }
+    const bt = await blockTimeNear(endpoint, st.activatedSlot);
+    if (bt) st.activatedAt = bt.time;
+  }
   return { ok: true, slot: info.data.absoluteSlot, epoch: info.data.epoch, states };
+}
+
+/** Sample how far `finalized` trails `confirmed` (in slots). Under Tower this was ~32 slots. */
+export async function sampleCommitmentGap(cluster, samples = 6) {
+  const endpoint = CLUSTERS[cluster];
+  const gaps = [];
+  for (let i = 0; i < samples; i++) {
+    const [c, f] = await Promise.all([rpc(endpoint, "getSlot", [{ commitment: "confirmed" }]), rpc(endpoint, "getSlot", [{ commitment: "finalized" }])]);
+    if (c.ok && f.ok) gaps.push(Math.max(0, c.data - f.data));
+    await new Promise((r) => setTimeout(r, 600));
+  }
+  if (gaps.length < Math.ceil(samples / 2)) return { ok: false, error: "too few successful samples" };
+  const sorted = [...gaps].sort((a, b) => a - b);
+  return { ok: true, value: { samples: gaps.length, maxGap: sorted.at(-1), medianGap: sorted[Math.floor(sorted.length / 2)] } };
 }

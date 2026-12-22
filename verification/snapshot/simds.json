@@ -9,7 +9,18 @@
       "type": "Core",
       "category": "Standard",
       "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0178-static-syscalls.md",
-      "checkedAt": "2026-12-22T04:09:48.738Z",
+      "checkedAt": "2026-12-22T04:16:10.439Z",
+      "stale": false
+    },
+    "0189": {
+      "simd": "0189",
+      "title": "SBPF stricter ELF headers",
+      "status": "Activated",
+      "created": "2024-10-21",
+      "type": "Core",
+      "category": "Standard",
+      "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0189-sbpf-stricter-elf-headers.md",
+      "checkedAt": "2026-12-22T04:16:10.439Z",
       "stale": false
     },
     "0286": {
@@ -20,7 +31,18 @@
       "type": "Core",
       "category": "Standard",
       "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0286-raise-block-limits-to-100M.md",
-      "checkedAt": "2026-12-22T04:09:48.738Z",
+      "checkedAt": "2026-12-22T04:16:10.439Z",
+      "stale": false
+    },
+    "0296": {
+      "simd": "0296",
+      "title": "Larger Transaction Size",
+      "status": "Review",
+      "created": "2025-05-28",
+      "type": "Core",
+      "category": "Standard",
+      "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0296-larger-transactions.md",
+      "checkedAt": "2026-12-22T04:16:10.439Z",
       "stale": false
     },
     "0326": {
@@ -31,7 +53,18 @@
       "type": "Core",
       "category": "Standard",
       "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0326-alpenglow.md",
-      "checkedAt": "2026-12-22T04:09:48.738Z",
+      "checkedAt": "2026-12-22T04:16:10.439Z",
+      "stale": false
+    },
+    "0377": {
+      "simd": "0377",
+      "title": "eBPF ISA compatibility",
+      "status": "Activated",
+      "created": "2025-10-09",
+      "type": "Core",
+      "category": "Standard",
+      "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0377-ebpf-isa-compatibility.md",
+      "checkedAt": "2026-12-22T04:16:10.439Z",
       "stale": false
     },
     "0385": {
@@ -42,7 +75,7 @@
       "type": "Core",
       "category": "Standard",
       "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0385-transaction-v1.md",
-      "checkedAt": "2026-12-22T04:09:48.738Z",
+      "checkedAt": "2026-12-22T04:16:10.439Z",
       "stale": false
     },
     "0387": {
@@ -53,7 +86,7 @@
       "type": "Core",
       "category": "Standard",
       "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0387-bls-pubkey-management-in-vote-account.md",
-      "checkedAt": "2026-12-22T04:09:48.738Z",
+      "checkedAt": "2026-12-22T04:16:10.439Z",
       "stale": false
     },
     "0388": {
@@ -64,7 +97,7 @@
       "type": "Core",
       "category": "Standard",
       "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0388-bls12-381-syscalls.md",
-      "checkedAt": "2026-12-22T04:09:48.738Z",
+      "checkedAt": "2026-12-22T04:16:10.439Z",
       "stale": false
     },
     "0500": {
@@ -75,7 +108,7 @@
       "type": "Core",
       "category": "Standard",
       "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0500-disable-deployment-of-sbpf-v0-v1-v2.md",
-      "checkedAt": "2026-12-22T04:09:48.738Z",
+      "checkedAt": "2026-12-22T04:16:10.439Z",
       "stale": false
     },
     "0525": {
@@ -86,7 +119,7 @@
       "type": "Core",
       "category": "Standard",
       "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0525-reduce-slot-times.md",
-      "checkedAt": "2026-12-22T04:09:48.738Z",
+      "checkedAt": "2026-12-22T04:16:10.439Z",
       "stale": false
     },
     "0550": {
@@ -97,7 +130,7 @@
       "type": "Core",
       "category": "Standard",
       "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0550-double-disinflation.md",
-      "checkedAt": "2026-12-22T04:09:48.738Z",
+      "checkedAt": "2026-12-22T04:16:10.439Z",
       "stale": false
     },
     "0596": {
@@ -108,7 +141,7 @@
       "type": "Core",
       "category": "Standard",
       "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0596-increase-txv1-account-lock-limit-to-96.md",
-      "checkedAt": "2026-12-22T04:09:48.738Z",
+      "checkedAt": "2026-12-22T04:16:10.439Z",
       "stale": false
     },
     "0698": {
@@ -119,7 +152,18 @@
       "type": "Core",
       "category": "Standard",
       "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0698-raise-block-limits-to-100M.md",
-      "checkedAt": "2026-12-22T04:09:48.738Z",
+      "checkedAt": "2026-12-22T04:16:10.439Z",
+      "stale": false
+    },
+    "0741": {
+      "simd": "0741",
+      "title": "Remove Transaction V0",
+      "status": "Review",
+      "created": "2026-11-29",
+      "type": "Core",
+      "category": "Standard",
+      "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0741-remove-transaction-v0.md",
+      "checkedAt": "2026-12-22T04:16:10.439Z",
       "stale": false
     },
     "0743": {
@@ -130,7 +174,7 @@
       "type": "Core",
       "category": "Standard",
       "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0743-increase-txv1-account-lock-limit-to-128.md",
-      "checkedAt": "2026-12-22T04:09:48.738Z",
+      "checkedAt": "2026-12-22T04:16:10.439Z",
       "stale": false
     }
   }

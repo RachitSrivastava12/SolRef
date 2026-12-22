@@ -12,7 +12,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from 
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parse as parseYaml } from "yaml";
-import { fetchFeatureSet, readGates, CLUSTERS } from "./feature-gates.mjs";
+import { fetchFeatureSet, readGates, sampleCommitmentGap, CLUSTERS } from "./feature-gates.mjs";
 import { npmLatest, crateLatest, githubLatestRelease, fetchSimds } from "./registries.mjs";
 import { evaluateClaim, validateClaim } from "./evaluate.mjs";
 
@@ -36,16 +36,17 @@ export function loadClaims() {
 
 function loadRadarRefs() {
   const dir = join(ROOT, "content", "radar");
-  if (!existsSync(dir)) return { features: [], simds: [] };
-  const features = new Set(), simds = new Set();
+  if (!existsSync(dir)) return { features: [], simds: [], since: [] };
+  const features = new Set(), simds = new Set(), since = [];
   for (const f of readdirSync(dir).filter((x) => x.endsWith(".md"))) {
     const fm = readFileSync(join(dir, f), "utf8").match(/^---\r?\n([\s\S]*?)\r?\n---/);
     if (!fm) continue;
     const meta = parseYaml(fm[1]);
     (meta.features ?? []).forEach((x) => features.add(x));
     (meta.simds ?? []).forEach((x) => simds.add(String(x).padStart(4, "0")));
+    if (meta.since) since.push(meta.since);
   }
-  return { features: [...features], simds: [...simds] };
+  return { features: [...features], simds: [...simds], since };
 }
 
 /** Keep the previous good value when a source fails, marked stale. */
@@ -76,7 +77,8 @@ async function collect(claims) {
     const trackedFeatures = [...tracked].map((n) => byName.get(n)).filter(Boolean);
     const clusters = {};
     for (const cluster of Object.keys(CLUSTERS)) {
-      const r = await readGates(cluster, trackedFeatures.map((f) => f.id));
+      const previous = Object.fromEntries(Object.values(prevGates.features ?? {}).map((f) => [f.id, f.clusters?.[cluster] ?? {}]));
+      const r = await readGates(cluster, trackedFeatures.map((f) => f.id), previous);
       if (!r.ok) errors.push(`${cluster}: ${r.error}`);
       clusters[cluster] = r;
     }
@@ -100,10 +102,20 @@ async function collect(claims) {
     };
   }
 
+  // ── RPC behaviour (measured, not quoted) ──────────────────────
+  const gapClusters = [...new Set(claims.filter((c) => c.check?.type === "commitment-gap").map((c) => c.check.cluster ?? "mainnet-beta"))];
+  gates.commitmentGap = {};
+  for (const cluster of gapClusters) {
+    const r = await sampleCommitmentGap(cluster);
+    if (!r.ok) errors.push(`commitment gap ${cluster}: ${r.error}`);
+    gates.commitmentGap[cluster] = merge(prevGates.commitmentGap, cluster, r);
+  }
+
   // ── packages and releases ─────────────────────────────────────
   const pkgs = { npm: {}, crates: {}, releases: {} };
-  for (const n of sources.npm ?? []) { const r = await npmLatest(n); if (!r.ok) errors.push(`npm ${n}: ${r.error}`); pkgs.npm[n] = merge(prevPkgs.npm, n, r); }
-  for (const n of sources.crates ?? []) { const r = await crateLatest(n); if (!r.ok) errors.push(`crate ${n}: ${r.error}`); pkgs.crates[n] = merge(prevPkgs.crates, n, r); }
+  const wanted = (registry, name) => radar.since.filter((x) => x.registry === registry && x.name === name).map((x) => x.version);
+  for (const n of sources.npm ?? []) { const r = await npmLatest(n, wanted("npm", n)); if (!r.ok) errors.push(`npm ${n}: ${r.error}`); pkgs.npm[n] = merge(prevPkgs.npm, n, r); }
+  for (const n of sources.crates ?? []) { const r = await crateLatest(n, wanted("crates", n)); if (!r.ok) errors.push(`crate ${n}: ${r.error}`); pkgs.crates[n] = merge(prevPkgs.crates, n, r); }
   for (const n of sources.releases ?? []) { const r = await githubLatestRelease(n); if (!r.ok) errors.push(`release ${n}: ${r.error}`); pkgs.releases[n] = merge(prevPkgs.releases, n, r); }
 
   // ── SIMDs (recorded, never used as deployment status) ─────────

@@ -2,21 +2,23 @@
 // keyed by source, plus per-source errors; one failing source never aborts a run.
 import { getJson, getText, githubHeaders } from "./http.mjs";
 
-export async function npmLatest(name) {
+export async function npmLatest(name, versions = []) {
   const res = await getJson(`https://registry.npmjs.org/${name.replace("/", "%2F")}`);
   if (!res.ok) return { ok: false, error: res.error };
   const latest = res.data["dist-tags"]?.latest;
   if (!latest) return { ok: false, error: "no latest dist-tag" };
-  return { ok: true, value: { version: latest, published: res.data.time?.[latest] ?? null, url: `https://www.npmjs.com/package/${name}` } };
+  const releases = Object.fromEntries(versions.map((v) => [v, res.data.time?.[v] ?? null]));
+  return { ok: true, value: { version: latest, published: res.data.time?.[latest] ?? null, releases, url: `https://www.npmjs.com/package/${name}` } };
 }
 
-export async function crateLatest(name) {
+export async function crateLatest(name, versions = []) {
   const res = await getJson(`https://crates.io/api/v1/crates/${name}`);
   if (!res.ok) return { ok: false, error: res.error };
   const c = res.data.crate;
   const version = c?.max_stable_version ?? c?.newest_version;
-  const v = res.data.versions?.find((x) => x.num === version);
-  return { ok: true, value: { version, published: v?.created_at ?? null, prerelease: c?.newest_version !== version ? c?.newest_version : null, url: `https://crates.io/crates/${name}` } };
+  const at = (num) => res.data.versions?.find((x) => x.num === num)?.created_at ?? null;
+  const releases = Object.fromEntries(versions.map((v) => [v, at(v)]));
+  return { ok: true, value: { version, published: at(version), releases, prerelease: c?.newest_version !== version ? c?.newest_version : null, url: `https://crates.io/crates/${name}` } };
 }
 
 /** Compare dotted version strings ("v4.5.1" vs "4.10.0"). Pure; unit-tested. */

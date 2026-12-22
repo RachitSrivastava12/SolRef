@@ -3,23 +3,23 @@
     "repo": "anza-xyz/agave",
     "commit": "b2b6b066631de12672c92f401446356d3fab465f",
     "url": "https://github.com/anza-xyz/agave/blob/b2b6b066631de12672c92f401446356d3fab465f/feature-set/src/lib.rs",
-    "checkedAt": "2026-12-22T04:09:48.738Z"
+    "checkedAt": "2026-12-22T04:16:10.439Z"
   },
   "clusters": {
     "mainnet-beta": {
-      "slot": 484461771,
+      "slot": 484463523,
       "epoch": 1121,
-      "checkedAt": "2026-12-22T04:09:48.738Z"
+      "checkedAt": "2026-12-22T04:16:10.439Z"
     },
     "devnet": {
-      "slot": 535738609,
+      "slot": 535740203,
       "epoch": 1240,
-      "checkedAt": "2026-12-22T04:09:48.738Z"
+      "checkedAt": "2026-12-22T04:16:10.439Z"
     },
     "testnet": {
-      "slot": 479251040,
+      "slot": 479252806,
       "epoch": 1122,
-      "checkedAt": "2026-12-22T04:09:48.738Z"
+      "checkedAt": "2026-12-22T04:16:10.439Z"
     }
   },
   "features": {
@@ -32,22 +32,25 @@
           "state": "active",
           "activatedSlot": 459648000,
           "activatedEpoch": 1064,
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 484461771
+          "activatedAt": "2026-10-21T13:36:05.000Z",
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 484463523
         },
         "devnet": {
           "state": "active",
           "activatedSlot": 504144000,
           "activatedEpoch": 1167,
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 535738609
+          "activatedAt": "2026-09-25T19:40:38.000Z",
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 535740203
         },
         "testnet": {
           "state": "active",
           "activatedSlot": 444620256,
           "activatedEpoch": 1042,
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 479251040
+          "activatedAt": "2026-09-24T17:50:17.000Z",
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 479252806
         }
       }
     },
@@ -58,18 +61,18 @@
       "clusters": {
         "mainnet-beta": {
           "state": "inactive",
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 484461771
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 484463523
         },
         "devnet": {
           "state": "inactive",
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 535738609
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 535740203
         },
         "testnet": {
           "state": "inactive",
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 479251040
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 479252806
         }
       }
     },
@@ -82,22 +85,25 @@
           "state": "active",
           "activatedSlot": 431568000,
           "activatedEpoch": 999,
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 484461771
+          "activatedAt": "2026-07-08T10:06:06.000Z",
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 484463523
         },
         "devnet": {
           "state": "active",
           "activatedSlot": 468288000,
           "activatedEpoch": 1084,
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 535738609
+          "activatedAt": "2026-06-09T18:02:56.000Z",
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 535740203
         },
         "testnet": {
           "state": "active",
           "activatedSlot": 416540256,
           "activatedEpoch": 977,
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 479251040
+          "activatedAt": "2026-06-20T08:18:14.000Z",
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 479252806
         }
       }
     },
@@ -110,22 +116,25 @@
           "state": "active",
           "activatedSlot": 479952000,
           "activatedEpoch": 1111,
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 484461771
+          "activatedAt": "2026-12-10T21:33:15.000Z",
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 484463523
         },
         "devnet": {
           "state": "active",
           "activatedSlot": 528768000,
           "activatedEpoch": 1224,
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 535738609
+          "activatedAt": "2026-12-02T19:22:55.000Z",
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 535740203
         },
         "testnet": {
           "state": "active",
           "activatedSlot": 468380256,
           "activatedEpoch": 1097,
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 479251040
+          "activatedAt": "2026-11-24T07:45:05.000Z",
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 479252806
         }
       }
     },
@@ -136,18 +145,18 @@
       "clusters": {
         "mainnet-beta": {
           "state": "inactive",
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 484461771
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 484463523
         },
         "devnet": {
           "state": "inactive",
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 535738609
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 535740203
         },
         "testnet": {
           "state": "inactive",
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 479251040
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 479252806
         }
       }
     },
@@ -160,22 +169,25 @@
           "state": "active",
           "activatedSlot": 425952004,
           "activatedEpoch": 986,
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 484461771
+          "activatedAt": "2026-06-12T09:14:45.000Z",
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 484463523
         },
         "devnet": {
           "state": "active",
           "activatedSlot": 457488000,
           "activatedEpoch": 1059,
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 535738609
+          "activatedAt": "2026-04-23T08:57:40.000Z",
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 535740203
         },
         "testnet": {
           "state": "active",
           "activatedSlot": 406604256,
           "activatedEpoch": 954,
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 479251040
+          "activatedAt": "2026-05-06T22:36:36.000Z",
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 479252806
         }
       }
     },
@@ -188,22 +200,25 @@
           "state": "active",
           "activatedSlot": 428976000,
           "activatedEpoch": 993,
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 484461771
+          "activatedAt": "2026-06-26T07:25:53.000Z",
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 484463523
         },
         "devnet": {
           "state": "active",
           "activatedSlot": 461808000,
           "activatedEpoch": 1069,
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 535738609
+          "activatedAt": "2026-05-12T08:14:32.000Z",
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 535740203
         },
         "testnet": {
           "state": "active",
           "activatedSlot": 406604256,
           "activatedEpoch": 954,
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 479251040
+          "activatedAt": "2026-05-06T22:36:36.000Z",
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 479252806
         }
       }
     },
@@ -216,22 +231,25 @@
           "state": "active",
           "activatedSlot": 447120000,
           "activatedEpoch": 1035,
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 484461771
+          "activatedAt": "2026-09-15T01:04:23.000Z",
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 484463523
         },
         "devnet": {
           "state": "active",
           "activatedSlot": 492480000,
           "activatedEpoch": 1140,
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 535738609
+          "activatedAt": "2026-09-03T11:38:04.000Z",
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 535740203
         },
         "testnet": {
           "state": "active",
           "activatedSlot": 437276256,
           "activatedEpoch": 1025,
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 479251040
+          "activatedAt": "2026-09-02T10:39:27.000Z",
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 479252806
         }
       }
     },
@@ -242,18 +260,18 @@
       "clusters": {
         "mainnet-beta": {
           "state": "inactive",
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 484461771
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 484463523
         },
         "devnet": {
           "state": "inactive",
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 535738609
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 535740203
         },
         "testnet": {
           "state": "inactive",
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 479251040
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 479252806
         }
       }
     },
@@ -264,18 +282,18 @@
       "clusters": {
         "mainnet-beta": {
           "state": "inactive",
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 484461771
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 484463523
         },
         "devnet": {
           "state": "inactive",
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 535738609
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 535740203
         },
         "testnet": {
           "state": "inactive",
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 479251040
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 479252806
         }
       }
     },
@@ -286,18 +304,18 @@
       "clusters": {
         "mainnet-beta": {
           "state": "inactive",
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 484461771
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 484463523
         },
         "devnet": {
           "state": "inactive",
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 535738609
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 535740203
         },
         "testnet": {
           "state": "inactive",
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 479251040
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 479252806
         }
       }
     },
@@ -308,18 +326,18 @@
       "clusters": {
         "mainnet-beta": {
           "state": "inactive",
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 484461771
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 484463523
         },
         "devnet": {
           "state": "inactive",
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 535738609
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 535740203
         },
         "testnet": {
           "state": "inactive",
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 479251040
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 479252806
         }
       }
     },
@@ -330,18 +348,18 @@
       "clusters": {
         "mainnet-beta": {
           "state": "inactive",
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 484461771
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 484463523
         },
         "devnet": {
           "state": "inactive",
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 535738609
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 535740203
         },
         "testnet": {
           "state": "inactive",
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 479251040
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 479252806
         }
       }
     },
@@ -352,18 +370,18 @@
       "clusters": {
         "mainnet-beta": {
           "state": "inactive",
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 484461771
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 484463523
         },
         "devnet": {
           "state": "inactive",
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 535738609
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 535740203
         },
         "testnet": {
           "state": "inactive",
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 479251040
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 479252806
         }
       }
     },
@@ -374,18 +392,18 @@
       "clusters": {
         "mainnet-beta": {
           "state": "inactive",
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 484461771
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 484463523
         },
         "devnet": {
           "state": "inactive",
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 535738609
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 535740203
         },
         "testnet": {
           "state": "inactive",
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 479251040
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 479252806
         }
       }
     },
@@ -398,22 +416,25 @@
           "state": "active",
           "activatedSlot": 435888000,
           "activatedEpoch": 1009,
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 484461771
+          "activatedAt": "2026-07-29T05:31:09.000Z",
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 484463523
         },
         "devnet": {
           "state": "active",
           "activatedSlot": 475200000,
           "activatedEpoch": 1100,
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 535738609
+          "activatedAt": "2026-07-10T03:11:17.000Z",
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 535740203
         },
         "testnet": {
           "state": "active",
           "activatedSlot": 419132256,
           "activatedEpoch": 983,
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 479251040
+          "activatedAt": "2026-07-01T23:33:26.000Z",
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 479252806
         }
       }
     },
@@ -426,22 +447,25 @@
           "state": "active",
           "activatedSlot": 454464000,
           "activatedEpoch": 1052,
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 484461771
+          "activatedAt": "2026-10-08T06:28:01.000Z",
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 484463523
         },
         "devnet": {
           "state": "active",
           "activatedSlot": 487296000,
           "activatedEpoch": 1128,
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 535738609
+          "activatedAt": "2026-08-24T06:53:09.000Z",
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 535740203
         },
         "testnet": {
           "state": "active",
           "activatedSlot": 429068256,
           "activatedEpoch": 1006,
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 479251040
+          "activatedAt": "2026-08-15T00:43:54.000Z",
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 479252806
         }
       }
     },
@@ -454,22 +478,25 @@
           "state": "active",
           "activatedSlot": 447552000,
           "activatedEpoch": 1036,
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 484461771
+          "activatedAt": "2026-09-16T15:03:24.000Z",
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 484463523
         },
         "devnet": {
           "state": "active",
           "activatedSlot": 485136000,
           "activatedEpoch": 1123,
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 535738609
+          "activatedAt": "2026-08-18T15:23:15.000Z",
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 535740203
         },
         "testnet": {
           "state": "active",
           "activatedSlot": 428204256,
           "activatedEpoch": 1004,
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 479251040
+          "activatedAt": "2026-08-12T08:12:50.000Z",
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 479252806
         }
       }
     },
@@ -482,22 +509,25 @@
           "state": "active",
           "activatedSlot": 441936000,
           "activatedEpoch": 1023,
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 484461771
+          "activatedAt": "2026-08-26T19:29:59.000Z",
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 484463523
         },
         "devnet": {
           "state": "active",
           "activatedSlot": 482976000,
           "activatedEpoch": 1118,
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 535738609
+          "activatedAt": "2026-08-11T17:58:35.000Z",
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 535740203
         },
         "testnet": {
           "state": "active",
           "activatedSlot": 427340256,
           "activatedEpoch": 1002,
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 479251040
+          "activatedAt": "2026-08-09T03:56:38.000Z",
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 479252806
         }
       }
     },
@@ -510,22 +540,25 @@
           "state": "active",
           "activatedSlot": 440208000,
           "activatedEpoch": 1019,
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 484461771
+          "activatedAt": "2026-08-19T05:50:49.000Z",
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 484463523
         },
         "devnet": {
           "state": "active",
           "activatedSlot": 481680000,
           "activatedEpoch": 1115,
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 535738609
+          "activatedAt": "2026-08-06T18:20:59.000Z",
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 535740203
         },
         "testnet": {
           "state": "active",
           "activatedSlot": 426476256,
           "activatedEpoch": 1000,
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 479251040
+          "activatedAt": "2026-08-05T11:49:02.000Z",
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 479252806
         }
       }
     },
@@ -538,22 +571,25 @@
           "state": "active",
           "activatedSlot": 424224000,
           "activatedEpoch": 982,
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 484461771
+          "activatedAt": "2026-06-04T10:18:07.000Z",
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 484463523
         },
         "devnet": {
           "state": "active",
           "activatedSlot": 455760000,
           "activatedEpoch": 1055,
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 535738609
+          "activatedAt": "2026-04-15T19:07:58.000Z",
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 535740203
         },
         "testnet": {
           "state": "active",
           "activatedSlot": 406604256,
           "activatedEpoch": 954,
-          "checkedAt": "2026-12-22T04:09:48.738Z",
-          "observedAtSlot": 479251040
+          "activatedAt": "2026-05-06T22:36:36.000Z",
+          "checkedAt": "2026-12-22T04:16:10.439Z",
+          "observedAtSlot": 479252806
         }
       }
     }
@@ -860,5 +896,14 @@
     "warp_timestamp_with_a_vengeance",
     "zk_elgamal_proof_program_enabled",
     "zk_token_sdk_enabled"
-  ]
+  ],
+  "commitmentGap": {
+    "mainnet-beta": {
+      "samples": 6,
+      "maxGap": 2,
+      "medianGap": 0,
+      "checkedAt": "2026-12-22T04:16:10.439Z",
+      "stale": false
+    }
+  }
 }
