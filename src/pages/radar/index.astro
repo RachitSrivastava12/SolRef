@@ -1,0 +1,186 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import StatusBadge from "../../components/StatusBadge.astro";
+import { radarEntries, isChanged, statusMeta, CATEGORY_LABEL, AUDIENCE_LABEL } from "../../lib/radar";
+import { gates, fmtDate, lastCollected } from "../../lib/verification";
+import { pageMeta } from "../../lib/pages";
+
+const entries = await radarEntries();
+const changed = entries.filter(isChanged);
+const coming = entries.filter((e) => !isChanged(e));
+const meta = pageMeta("/radar");
+const main = gates.clusters?.["mainnet-beta"];
+const collected = lastCollected();
+const categories = [...new Set(entries.map((e) => e.data.category))];
+const audiences = [...new Set(entries.flatMap((e) => e.data.audience))];
+const verifiedCount = (e: (typeof entries)[number]) => e.claimResults.filter((c) => c.outcome === "verified").length;
+---
+<SiteLayout {...meta} feed="/radar/feed.xml">
+  <div class="shell radar">
+    <header class="radar__head">
+      <div class="eyebrow">Radar</div>
+      <h1 class="page-title">What changed on Solana, and what it means for your code.</h1>
+      <p class="page-subtitle">
+        Every status on this page is derived by SolRef's verification engine: from feature-gate accounts read on mainnet, devnet and
+        testnet, and from npm, crates.io and GitHub releases. The explanations are written by SolRef, and each one says
+        whether a domain expert has reviewed it.
+      </p>
+      <p class="radar__provenance mono">
+        <span>Collected {fmtDate(collected, { year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })} UTC</span>
+        {main?.epoch != null && <span>Mainnet epoch {main.epoch} · slot {main.slot?.toLocaleString("en-US")}</span>}
+        {gates.source && <span>Agave <a href={gates.source.url}>{gates.source.commit.slice(0, 10)}</a></span>}
+        <a href="/radar/method">Method</a>
+        <a href="/radar/feed.xml">RSS</a>
+      </p>
+    </header>
+
+    <div class="radar__filters" data-radar-filters hidden>
+      <div class="radar__filter-group" role="group" aria-label="Status">
+        <button type="button" class="pill on" data-filter="status" data-value="">All</button>
+        <button type="button" class="pill" data-filter="status" data-value="changed">Changed</button>
+        <button type="button" class="pill" data-filter="status" data-value="coming">Coming</button>
+        <button type="button" class="pill" data-filter="breaking" data-value="true">Breaking only</button>
+        <button type="button" class="pill" data-filter="impact" data-value="high">High impact</button>
+      </div>
+      <label class="radar__select">
+        <span class="sr-only">Category</span>
+        <select data-filter-select="category">
+          <option value="">All categories</option>
+          {categories.map((c) => <option value={c}>{CATEGORY_LABEL[c] ?? c}</option>)}
+        </select>
+      </label>
+      <label class="radar__select">
+        <span class="sr-only">Audience</span>
+        <select data-filter-select="audience">
+          <option value="">Everyone</option>
+          {audiences.map((a) => <option value={a}>{AUDIENCE_LABEL[a] ?? a}</option>)}
+        </select>
+      </label>
+      <span class="radar__count mono" data-radar-count aria-live="polite"></span>
+    </div>
+
+    {[{ title: "Changed", note: "Live on mainnet or published, newest first", items: changed, id: "changed" }, { title: "Coming", note: "Declared in Agave, on test clusters, or proposed", items: coming, id: "coming" }].map((section) => (
+      <section class="radar__section" aria-labelledby={`radar-${section.id}`} data-radar-section={section.id}>
+        <div class="radar__section-head">
+          <h2 id={`radar-${section.id}`}>{section.title}</h2>
+          <span class="mono">{section.note}</span>
+        </div>
+        <ol class="radar__list" role="list">
+          {section.items.map((e) => {
+            const sm = statusMeta(e);
+            return (
+              <li class="radar-row" data-radar-row data-group={section.id} data-category={e.data.category} data-impact={e.data.impact} data-breaking={String(e.data.breaking)} data-audience={e.data.audience.join(" ")}>
+                <div class="radar-row__when mono">
+                  {e.derived.date ? <time datetime={e.derived.date}>{fmtDate(e.derived.date)}</time> : <span>Not dated</span>}
+                </div>
+                <div class="radar-row__body">
+                  <div class="radar-row__badges">
+                    <StatusBadge tone={sm.tone} label={sm.label} title={sm.help} size="sm" />
+                    {e.data.breaking && <StatusBadge tone="danger" label="Breaking" size="sm" title="Existing code or pipelines can break" />}
+                    <span class="radar-row__cat mono">{CATEGORY_LABEL[e.data.category]} · {e.data.impact} impact</span>
+                  </div>
+                  <h3><a href={`/radar/${e.data.id}`}>{e.data.title}</a></h3>
+                  <p>{e.data.summary}</p>
+                  <div class="radar-row__meta mono">
+                    <span>For {e.data.audience.map((a) => AUDIENCE_LABEL[a]).join(", ")}</span>
+                    {e.claimResults.length > 0 && <span>{verifiedCount(e)}/{e.claimResults.length} claims machine-verified</span>}
+                    {e.data.pages.length > 0 && <span>{e.data.pages.length} SolRef page{e.data.pages.length === 1 ? "" : "s"} affected</span>}
+                    {e.data.reviewStatus === "unreviewed" && <span>Explanation not yet expert-reviewed</span>}
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+    ))}
+    <p class="radar__empty" data-radar-empty hidden>No entries match these filters.</p>
+  </div>
+</SiteLayout>
+
+<script>
+  // Progressive enhancement: without JS every entry is listed; with JS the
+  // filters appear and keep their state in the URL (?status=&category=&…).
+  const bar = document.querySelector<HTMLElement>("[data-radar-filters]");
+  const rows = [...document.querySelectorAll<HTMLElement>("[data-radar-row]")];
+  const sections = [...document.querySelectorAll<HTMLElement>("[data-radar-section]")];
+  const count = document.querySelector<HTMLElement>("[data-radar-count]");
+  const empty = document.querySelector<HTMLElement>("[data-radar-empty]");
+  if (bar) {
+    bar.hidden = false;
+    const state = new URLSearchParams(location.search);
+    const apply = () => {
+      const status = state.get("status") ?? "", breaking = state.get("breaking") === "true", impact = state.get("impact") ?? "";
+      const category = state.get("category") ?? "", audience = state.get("audience") ?? "";
+      let shown = 0;
+      for (const r of rows) {
+        const ok = (!status || r.dataset.group === status) && (!breaking || r.dataset.breaking === "true") && (!impact || r.dataset.impact === impact)
+          && (!category || r.dataset.category === category) && (!audience || (r.dataset.audience ?? "").split(" ").includes(audience));
+        r.hidden = !ok;
+        if (ok) shown++;
+      }
+      for (const s of sections) s.hidden = !s.querySelector("[data-radar-row]:not([hidden])");
+      if (count) count.textContent = `${shown} of ${rows.length}`;
+      if (empty) empty.hidden = shown > 0;
+      for (const b of bar.querySelectorAll<HTMLButtonElement>("[data-filter]")) {
+        const key = b.dataset.filter!, val = b.dataset.value!;
+        const on = key === "status" ? (state.get("status") ?? "") === val : state.get(key) === val;
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-pressed", String(on));
+      }
+      for (const sel of bar.querySelectorAll<HTMLSelectElement>("[data-filter-select]")) sel.value = state.get(sel.dataset.filterSelect!) ?? "";
+      const qs = state.toString();
+      history.replaceState(null, "", qs ? `?${qs}` : location.pathname);
+    };
+    bar.addEventListener("click", (ev) => {
+      const b = (ev.target as HTMLElement).closest<HTMLButtonElement>("[data-filter]");
+      if (!b) return;
+      const key = b.dataset.filter!, val = b.dataset.value!;
+      if (key === "status") { if (val) state.set("status", val); else state.delete("status"); }
+      else if (state.get(key) === val) state.delete(key); else state.set(key, val);
+      apply();
+    });
+    bar.addEventListener("change", (ev) => {
+      const sel = ev.target as HTMLSelectElement;
+      if (!sel.dataset.filterSelect) return;
+      if (sel.value) state.set(sel.dataset.filterSelect, sel.value); else state.delete(sel.dataset.filterSelect);
+      apply();
+    });
+    apply();
+  }
+</script>
+
+<style>
+  .radar { position: relative; z-index: 1; padding-top: 40px; max-width: 1040px; }
+  .radar__head { margin-bottom: 28px; }
+  .radar__head .page-title { margin-top: 10px; max-width: 820px; }
+  .radar__head .page-subtitle { max-width: 760px; }
+  .radar__provenance { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 18px; font-size: 12px; color: var(--text-dim); }
+  .radar__provenance a { color: var(--text-mid); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-3); }
+  .radar__provenance a:hover { color: var(--text); }
+  .radar__filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 0 20px; border-bottom: 1px solid var(--line); margin-bottom: 8px; position: sticky; top: 76px; z-index: 5; background: var(--bg); }
+  .radar__filter-group { display: flex; flex-wrap: wrap; gap: 6px; }
+  .radar__select select { height: 34px; padding: 0 30px 0 12px; border-radius: 99px; border: 1px solid var(--line-2); background: var(--surface); color: var(--text-mid); font: inherit; font-size: 13px; }
+  .radar__count { margin-left: auto; font-size: 12px; color: var(--text-dim); }
+  .radar__section { margin-top: 30px; }
+  .radar__section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .radar__section-head h2 { font-size: 18px; font-weight: 650; }
+  .radar__section-head span { font-size: 11.5px; color: var(--text-dim); }
+  .radar__list { list-style: none; }
+  .radar-row { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .radar-row__when { font-size: 12px; color: var(--text-dim); padding-top: 3px; }
+  .radar-row__badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .radar-row__cat { font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: .08em; }
+  .radar-row h3 { font-size: 17.5px; font-weight: 650; line-height: 1.3; margin-top: 9px; letter-spacing: -.01em; }
+  .radar-row h3 a:hover { color: var(--accent); }
+  .radar-row p { color: var(--text-mid); font-size: 14.5px; line-height: 1.6; margin-top: 6px; max-width: 72ch; }
+  .radar-row__meta { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; font-size: 11.5px; color: var(--text-dim); }
+  .radar__empty { padding: 40px 0; color: var(--text-dim); }
+  /* author display rules above must not defeat the hidden attribute */
+  .radar [hidden] { display: none !important; }
+  @media (max-width: 640px) {
+    .radar-row { grid-template-columns: 1fr; gap: 6px; }
+    .radar__filters { position: static; }
+    .radar__count { margin-left: 0; }
+  }
+</style>

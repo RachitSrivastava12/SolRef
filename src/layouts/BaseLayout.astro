@@ -31,6 +31,16 @@ const ogImage = new URL(ogImagePath(noindex ? "/" : (path ?? "/")), Astro.site).
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script is:inline>
+      // Theme before first paint: saved choice, else OS preference, else dark (the brand default).
+      (function () {
+        try {
+          var t = localStorage.getItem("solref-theme");
+          if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", t);
+        } catch (e) { document.documentElement.setAttribute("data-theme", "dark"); }
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
@@ -40,7 +50,8 @@ const ogImage = new URL(ogImagePath(noindex ? "/" : (path ?? "/")), Astro.site).
     <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png?v=2" />
     <link rel="apple-touch-icon" href="/favicon.png?v=2" />
     <link rel="sitemap" href="/sitemap.xml" />
-    <meta name="theme-color" content="#050505" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta property="og:site_name" content="SolRef" />
     <meta property="og:type" content={type} />
     <meta property="og:title" content={fullTitle} />
@@ -57,6 +68,7 @@ const ogImage = new URL(ogImagePath(noindex ? "/" : (path ?? "/")), Astro.site).
     <meta name="twitter:image" content={ogImage} />
     {modified && <meta property="article:modified_time" content={modified} />}
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <slot name="head" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -68,6 +80,20 @@ const ogImage = new URL(ogImagePath(noindex ? "/" : (path ?? "/")), Astro.site).
         var onScroll = function () { if (header) header.classList.toggle("is-scrolled", window.scrollY > 12); };
         onScroll();
         window.addEventListener("scroll", onScroll, { passive: true });
+        var themeBtn = document.querySelector("[data-theme-toggle]");
+        var label = function () {
+          var next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+          if (themeBtn) { themeBtn.setAttribute("aria-label", "Switch to " + next + " theme"); themeBtn.title = "Switch to " + next + " theme"; }
+        };
+        if (themeBtn) {
+          label();
+          themeBtn.addEventListener("click", function () {
+            var next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+            document.documentElement.setAttribute("data-theme", next);
+            try { localStorage.setItem("solref-theme", next); } catch (e) {}
+            label();
+          });
+        }
         var toggle = document.querySelector("[data-menu-toggle]");
         var menu = document.querySelector("[data-mobile-menu]");
         if (toggle && menu) {

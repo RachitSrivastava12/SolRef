@@ -1,24 +1,19 @@
 import type { CSSProperties, ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Search, Command, Menu, X, ExternalLink } from "lucide-react";
-import { Wordmark, SolanaMark } from "./Brand";
-import { concepts } from "../lib/concepts";
-
-const NAV = [
-  { to: "/innovations", label: "Innovations" },
-  { to: "/deep-dives", label: "Deep Dives" },
-  { to: "/docs", label: "Docs" },
-  { to: "/labs", label: "Labs" },
-  { to: "/learn", label: "Learn" },
-  { to: "/resources", label: "Resources" },
-];
+import { Search, Command, Menu, X, ExternalLink, Sun, Moon } from "lucide-react";
+import { Wordmark } from "./Brand";
+import { NAV, SITE } from "../lib/site";
 
 export default function Layout({ children, wide }: { children: ReactNode; wide?: boolean }) {
   // Static markup: scroll state, the mobile menu and search are wired by the
   // inline script in BaseLayout.astro and the SearchIsland (data-* hooks).
   const loc = useLocation();
 
-  const isActive = (to: string) => loc.pathname === to || (to !== "/" && loc.pathname.startsWith(to));
+  const isActive = (to: string) => {
+    const item = NAV.find((n) => n.to === to);
+    const prefixes = item?.match ?? [to];
+    return prefixes.some((p) => loc.pathname === p || loc.pathname.startsWith(`${p}/`));
+  };
   const isLanding = loc.pathname === "/";
 
   const dockStyle: CSSProperties = {
@@ -67,11 +62,15 @@ export default function Layout({ children, wide }: { children: ReactNode; wide?:
           </div>
 
           {/* right: search */}
-          <div style={{ display: "flex", alignItems: "center", gap: 8, justifySelf: "end" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 6, justifySelf: "end" }}>
             <button type="button" data-open-search className="nav-desktop nav-search" aria-label="Search (⌘K)"
               style={{ display: "flex", alignItems: "center", gap: 9, height: 38, padding: "0 11px 0 13px", borderRadius: 11, background: "var(--surface-2)", border: "1px solid var(--line)", color: "var(--text-dim)", fontSize: 13 }}>
               <Search size={14} /> <span className="nav-search-label">Search</span>
               <kbd style={{ display: "inline-flex", alignItems: "center", gap: 2 }}><Command size={10} />K</kbd>
+            </button>
+            <button type="button" className="icon-btn" data-theme-toggle aria-label="Switch theme" title="Switch theme">
+              <span className="theme-icon-dark" aria-hidden="true"><Moon size={16} /></span>
+              <span className="theme-icon-light" aria-hidden="true"><Sun size={16} /></span>
             </button>
             <button type="button" className="nav-mobile" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" style={{ background: "transparent", border: "none", color: "var(--text)", display: "none", alignItems: "center", justifyContent: "center", width: 40, height: 40 }} aria-label="Menu">
               <span className="menu-icon-open"><Menu size={22} /></span>
@@ -81,9 +80,12 @@ export default function Layout({ children, wide }: { children: ReactNode; wide?:
 
           {/* mobile dropdown — anchored under the dock */}
           {(
-            <div id="mobile-menu" className="nav-mobile mobile-menu" data-mobile-menu hidden style={{ position: "absolute", top: "calc(100% + 8px)", left: 0, right: 0, display: "none", flexDirection: "column", padding: 10, borderRadius: 16, border: "1px solid var(--line-2)", background: "rgba(7,7,7,.96)", backdropFilter: "blur(20px)", boxShadow: "0 24px 60px rgba(0,0,0,.6)" }}>
+            <div id="mobile-menu" className="nav-mobile mobile-menu" data-mobile-menu hidden style={{ position: "absolute", top: "calc(100% + 8px)", left: 0, right: 0, display: "none", flexDirection: "column", padding: 10, borderRadius: 16, border: "1px solid var(--line-2)", background: "var(--menu-bg)", backdropFilter: "blur(20px)", boxShadow: "var(--shadow-lg)" }}>
               {NAV.map((n) => (
-                <Link key={n.to} to={n.to} style={{ padding: "12px 14px", borderRadius: 10, fontSize: 15, fontWeight: 550, color: isActive(n.to) ? "var(--text)" : "var(--text-mid)", background: isActive(n.to) ? "var(--surface-2)" : "transparent" }} aria-current={isActive(n.to) ? "page" : undefined}>{n.label}</Link>
+                <Link key={n.to} to={n.to} style={{ padding: "11px 14px", borderRadius: 10, color: isActive(n.to) ? "var(--text)" : "var(--text-mid)", background: isActive(n.to) ? "var(--surface-2)" : "transparent" }} aria-current={isActive(n.to) ? "page" : undefined}>
+                  <span style={{ display: "block", fontSize: 15, fontWeight: 600 }}>{n.label}</span>
+                  <span style={{ display: "block", fontSize: 12.5, color: "var(--text-dim)", marginTop: 2 }}>{n.blurb}</span>
+                </Link>
               ))}
               <button type="button" data-open-search style={{ marginTop: 4, display: "flex", alignItems: "center", gap: 9, padding: "12px 14px", borderRadius: 10, background: "var(--surface-2)", border: "1px solid var(--line)", color: "var(--text)", fontSize: 15 }}>
                 <Search size={16} /> Search concepts
@@ -96,45 +98,42 @@ export default function Layout({ children, wide }: { children: ReactNode; wide?:
       <main id="main" tabIndex={-1} style={{ position: "relative", zIndex: 1, background: "var(--bg)", paddingTop: isLanding ? 0 : 84 }}>{children}</main>
 
       {/* FOOTER */}
-      <footer style={{ borderTop: "1px solid var(--line)", marginTop: 88, background: "var(--bg)" }}>
+      <footer className="site-footer">
         <div className={wide ? "shell-wide" : "shell"} style={{ padding: "40px 28px 32px" }}>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 40, justifyContent: "space-between" }}>
-            <div style={{ maxWidth: 300 }}>
+          <div className="site-footer__grid">
+            <div style={{ maxWidth: 320 }}>
               <Wordmark />
               <p style={{ color: "var(--text-dim)", fontSize: 13, marginTop: 14, lineHeight: 1.65 }}>
-                A concise Solana reference for protocol internals, infrastructure, and program-side concepts.
+                An independent Solana engineering reference. Protocol status is checked against chain state and package registries.
+                Machine checks are not expert review, and every page says which one it has had.
               </p>
-              <a href="https://x.com/soldotref" target="_blank" rel="noopener noreferrer"
-                aria-label="SolRef on X"
-                style={{ display: "inline-flex", alignItems: "center", gap: 8, marginTop: 16, padding: "7px 12px", borderRadius: 9, border: "1px solid var(--line-2)", color: "var(--text-mid)", fontSize: 13, transition: "border-color .18s var(--ease-out), color .18s var(--ease-out)" }}
-                className="footer-social">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                </svg>
-                Follow on X
-              </a>
             </div>
-            <div style={{ display: "flex", gap: 56, flexWrap: "wrap" }}>
-              <FootCol title="Learn" links={[["Deep dives", "/deep-dives"], ["Docs", "/docs"], ["Learning path", "/learn"], ["Labs", "/labs"], ["Resources", "/resources"]]} />
-              <FootCol title="Build" links={[["Solana Playground", "https://beta.solpg.io"], ["Solana Docs", "https://solana.com/docs"], ["Anchor", "https://www.anchor-lang.com"], ["Cookbook", "https://solana.com/developers/cookbook"]]} ext />
-            </div>
+            <FootCol title="SolRef" links={[["Reference", "/docs"], ["Guides", "/learn"], ["Research", "/research"], ["Radar", "/radar"], ["Labs", "/labs"], ["Resources", "/resources"]]} />
+            <FootCol title="Trust" links={[["How verification works", "/radar/method"], ["Report an error", `${SITE.repo}/issues/new?labels=correction`], ["Source on GitHub", SITE.repo]]} />
+            <FootCol title="Elsewhere" links={[["Solana Docs", "https://solana.com/docs"], ["SIMDs", "https://github.com/solana-foundation/solana-improvement-documents"], ["Anchor", "https://www.anchor-lang.com"], ["Follow on X", "https://x.com/soldotref"]]} />
           </div>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12, marginTop: 40, paddingTop: 24, borderTop: "1px solid var(--line)" }}>
-            <span style={{ fontSize: 12, color: "var(--text-dim)" }} className="mono">{concepts.length} concepts · diagrams · open reference content</span>
-            <span style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 12.5, color: "var(--text-dim)" }}>
-              Powered by <SolanaMark size={14} /> Solana
-            </span>
+          <div className="site-footer__base mono">
+            <span>Content GPL-3.0-only · not affiliated with the Solana Foundation, Anza or Firedancer</span>
+            <span>Built as static HTML</span>
           </div>
         </div>
       </footer>
 
-      
       <style>{`
         .nav-link:hover { color: var(--text) !important; background: var(--surface-2); }
         .site-header { padding: 16px; transition: padding .3s var(--ease-out); }
         .site-header.is-scrolled { padding: 10px 16px; }
-        .dock { background: rgba(9,9,9,.46); border: 1px solid var(--line); box-shadow: 0 8px 30px rgba(0,0,0,.28); }
-        .site-header.is-scrolled .dock { background: rgba(9,9,9,.86); border-color: var(--line-2); box-shadow: 0 16px 50px rgba(0,0,0,.55); }
+        .dock { background: var(--header-bg); border: 1px solid var(--line); }
+        .site-header.is-scrolled .dock { background: var(--header-bg-scrolled); border-color: var(--line-2); box-shadow: var(--shadow-lg); }
+        .icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 11px; background: transparent; border: 1px solid transparent; color: var(--text-dim); }
+        .icon-btn:hover { color: var(--text); background: var(--surface-2); border-color: var(--line); }
+        .theme-icon-light { display: none; }
+        [data-theme="light"] .theme-icon-light { display: inline-flex; }
+        [data-theme="light"] .theme-icon-dark { display: none; }
+        .site-footer { border-top: 1px solid var(--line); margin-top: 88px; background: var(--bg); }
+        .site-footer__grid { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); gap: 40px; }
+        .site-footer__base { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--text-dim); }
+        @media (max-width: 760px) { .site-footer__grid { grid-template-columns: 1fr 1fr; } .site-footer__grid > :first-child { grid-column: 1 / -1; } }
         .menu-icon-close { display: none; }
         [data-menu-toggle][aria-expanded="true"] .menu-icon-open { display: none; }
         [data-menu-toggle][aria-expanded="true"] .menu-icon-close { display: inline-flex; }
@@ -147,18 +146,19 @@ export default function Layout({ children, wide }: { children: ReactNode; wide?:
         @media (max-width: 920px) {
           .nav-desktop { display: none !important; }
           .nav-mobile { display: flex !important; }
+          .dock { grid-template-columns: 1fr auto !important; }
         }
       `}</style>
     </div>
   );
 }
 
-function FootCol({ title, links, ext }: { title: string; links: [string, string][]; ext?: boolean }) {
+function FootCol({ title, links }: { title: string; links: [string, string][] }) {
   return (
     <div>
       <div className="eyebrow" style={{ marginBottom: 14 }}>{title}</div>
       <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-        {links.map(([label, to]) => ext ? (
+        {links.map(([label, to]) => /^https?:/.test(to) ? (
           <a key={label} href={to} target="_blank" rel="noopener noreferrer" style={{ fontSize: 13.5, color: "var(--text-mid)", display: "inline-flex", alignItems: "center", gap: 5 }}>{label} <ExternalLink size={11} /></a>
         ) : (
           <Link key={label} to={to} style={{ fontSize: 13.5, color: "var(--text-mid)" }}>{label}</Link>

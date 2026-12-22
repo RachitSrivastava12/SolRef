@@ -67,8 +67,10 @@ test("mobile menu toggles and exposes navigation", async ({ page, isMobile }) =>
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
   await toggle.click();
   await expect(toggle).toHaveAttribute("aria-expanded", "true");
-  await expect(page.locator("[data-mobile-menu]").getByRole("link", { name: "Docs" })).toBeVisible();
-  await page.locator("[data-mobile-menu]").getByRole("link", { name: "Docs" }).click();
+  const menu = page.locator("[data-mobile-menu]");
+  for (const label of ["Reference", "Guides", "Research", "Radar", "Labs"]) await expect(menu.getByRole("link", { name: new RegExp(`^${label}`) })).toBeVisible();
+  // the IA was renamed; the URL was not
+  await menu.getByRole("link", { name: /^Reference/ }).click();
   await page.waitForURL("**/docs");
 });
 

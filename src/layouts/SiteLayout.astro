@@ -1,0 +1,17 @@
+---
+// BaseLayout (head, scripts) + the site's header/footer for pages written in Astro.
+import BaseLayout from "./BaseLayout.astro";
+import Layout from "../components/Layout";
+import { withRoute } from "../compat/router";
+import type { PageMeta } from "../lib/pages";
+
+export interface Props extends Partial<PageMeta> { title: string; description: string; path: string; wide?: boolean; type?: "website" | "article"; jsonLd?: Record<string, unknown>; modified?: string | null; feed?: string }
+const { wide = false, path, ...rest } = Astro.props;
+const Shell = withRoute(Layout);
+---
+<BaseLayout {...rest} path={path}>
+  {Astro.props.feed && <link slot="head" rel="alternate" type="application/rss+xml" title="SolRef Radar" href={Astro.props.feed} />}
+  <Shell route={{ pathname: path }} wide={wide}>
+    <slot />
+  </Shell>
+</BaseLayout>

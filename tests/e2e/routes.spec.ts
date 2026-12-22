@@ -75,7 +75,12 @@ test("commitment explorer on /innovations switches state", async ({ page }) => {
 test("sitemap lists every reference and track URL", async ({ request }) => {
   const xml = await (await request.get("/sitemap.xml")).text();
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  expect(locs.length).toBe(56);
+  // 56 pre-2.0 URLs (all still present) + /radar, /radar/method, /research + one per Radar entry
+  const radarEntries = locs.filter((l) => /\/radar\/(?!method$)[a-z0-9-]+$/.test(l)).length;
+  expect(radarEntries).toBeGreaterThan(5);
+  expect(locs.length).toBe(56 + 3 + radarEntries);
+  expect(locs).toContain("https://www.solref.fun/radar");
+  expect(locs).toContain("https://www.solref.fun/research");
   expect(locs).toContain("https://www.solref.fun/docs/alpenglow");
   expect(locs).toContain("https://www.solref.fun/deep-dives/execution-hot-path");
   expect(locs.every((l) => !l.endsWith("/") || l === "https://www.solref.fun/")).toBe(true);

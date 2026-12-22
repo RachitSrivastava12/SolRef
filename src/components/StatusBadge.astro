@@ -1,0 +1,6 @@
+---
+// One badge vocabulary for Radar status, claim outcomes and page status.
+export interface Props { tone: "live" | "queued" | "proposed" | "research" | "neutral" | "danger"; label: string; title?: string; size?: "sm" | "md" }
+const { tone, label, title, size = "md" } = Astro.props;
+---
+<span class:list={["badge", `badge--${tone}`, size === "sm" && "badge--sm"]} title={title}><span class="badge__dot" aria-hidden="true"></span>{label}</span>

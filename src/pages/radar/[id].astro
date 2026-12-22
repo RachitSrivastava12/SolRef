@@ -1,0 +1,186 @@
+---
+import { render } from "astro:content";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import StatusBadge from "../../components/StatusBadge.astro";
+import { radarEntries, statusMeta, CATEGORY_LABEL, AUDIENCE_LABEL, type RadarEntry } from "../../lib/radar";
+import { gates, simds, fmtDate, OUTCOME_META } from "../../lib/verification";
+import { CLUSTER_ORDER, CLUSTER_LABEL, lookupPackage } from "../../lib/radar-status";
+import { snapshot } from "../../lib/verification";
+import { allPages } from "../../lib/pages";
+import { editUrl, reportUrl } from "../../lib/site";
+
+export async function getStaticPaths() {
+  return (await radarEntries()).map((entry) => ({ params: { id: entry.data.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props as { entry: RadarEntry };
+const { Content } = await render(entry);
+const d = entry.data;
+const sm = statusMeta(entry);
+const path = `/radar/${d.id}`;
+const pageTitles = new Map(allPages().map((p) => [p.path, p.title]));
+const features = d.features.map((name) => ({ name, g: gates.features?.[name] })).filter((x) => x.g);
+const fmtTime = (iso?: string) => (iso ? fmtDate(iso) : null);
+const pkgs = d.packages.map((ref) => ({ ref, p: lookupPackage(snapshot, ref) }));
+const jsonLd = {
+  "@context": "https://schema.org", "@type": "TechArticle", headline: d.title, description: d.summary,
+  url: new URL(path, Astro.site).href, dateModified: d.updated.toISOString().slice(0, 10),
+  ...(entry.derived.date ? { datePublished: entry.derived.date.slice(0, 10) } : {}),
+};
+---
+<SiteLayout title={d.title} description={d.summary} path={path} type="article" jsonLd={jsonLd} feed="/radar/feed.xml" modified={d.updated.toISOString()}>
+  <article class="shell rd">
+    <nav class="crumb mono" aria-label="Breadcrumb"><a href="/radar">Radar</a> <span aria-hidden="true">/</span> <span>{CATEGORY_LABEL[d.category]}</span></nav>
+
+    <header class="rd__head">
+      <div class="rd__badges">
+        <StatusBadge tone={sm.tone} label={sm.label} title={sm.help} />
+        {d.breaking && <StatusBadge tone="danger" label="Breaking" title="Existing code or pipelines can break" />}
+        <span class="mono rd__impact">{d.impact} impact</span>
+      </div>
+      <h1 class="page-title">{d.title}</h1>
+      <p class="page-subtitle">{d.summary}</p>
+      <dl class="rd__facts">
+        <div><dt>Status</dt><dd>{sm.label}{entry.derived.date && <> · <time datetime={entry.derived.date}>{fmtDate(entry.derived.date)}</time></>}{entry.derived.stale && <> · <em>data stale</em></>}</dd></div>
+        <div><dt>Affects</dt><dd>{d.audience.map((a) => AUDIENCE_LABEL[a]).join(", ")}</dd></div>
+        {d.simds.length > 0 && <div><dt>SIMDs</dt><dd>{d.simds.map((n, i) => <>{i > 0 && ", "}<a href={simds[n]?.url ?? `https://github.com/solana-foundation/solana-improvement-documents/pulls?q=${n}`}>SIMD-{n}</a></>)}</dd></div>}
+        <div><dt>Status checked</dt><dd>{entry.derived.checkedAt ? fmtDate(entry.derived.checkedAt) : "—"} (machine)</dd></div>
+        <div><dt>Explanation</dt><dd>{d.reviewStatus === "expert-reviewed" ? `Expert-reviewed by ${d.reviewer}` : "Written by SolRef · not yet expert-reviewed"}</dd></div>
+      </dl>
+    </header>
+
+    {features.length > 0 && (
+      <section class="rd__block" aria-labelledby="timeline">
+        <h2 id="timeline">Status timeline</h2>
+        <p class="rd__note">Read from each gate's on-chain feature account. Dates are the block time of the activation slot. A change can take effect after the gate activates; the SIMD defines when.</p>
+        <div class="rd__table-wrap" tabindex="0" role="region" aria-label="Feature gate status by cluster">
+          <table class="rd__table">
+            <thead><tr><th scope="col">Feature gate</th>{CLUSTER_ORDER.map((c) => <th scope="col">{CLUSTER_LABEL[c]}</th>)}</tr></thead>
+            <tbody>
+              {features.map(({ name, g }) => (
+                <tr>
+                  <th scope="row"><code>{name}</code>{g!.description && <span>{g!.description}</span>}</th>
+                  {CLUSTER_ORDER.map((c) => {
+                    const s = g!.clusters[c];
+                    if (!s || s.unavailable) return <td class="rd__cell rd__cell--na">Not read</td>;
+                    return s.state === "active"
+                      ? <td class="rd__cell rd__cell--on"><strong>Active</strong><span>epoch {s.activatedEpoch}{s.activatedAt && <> · {fmtTime(s.activatedAt)}</>}</span></td>
+                      : <td class="rd__cell rd__cell--off"><strong>{s.state === "pending" ? "Pending" : "Not active"}</strong></td>;
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    )}
+
+    {pkgs.length > 0 && (
+      <section class="rd__block" aria-labelledby="versions">
+        <h2 id="versions">Current versions</h2>
+        <ul class="rd__pkgs" role="list">
+          {pkgs.map(({ ref, p }) => (
+            <li><code>{ref.replace(/^(npm|crates|releases):/, "")}</code> <span class="mono">{ref.split(":")[0]}</span> <strong>{p?.version ?? "—"}</strong>{p?.published && <span class="mono">published {fmtDate(p.published)}</span>}</li>
+          ))}
+        </ul>
+        {d.since && entry.derived.date && <p class="rd__note">{d.since.name} {d.since.version} was published {fmtDate(entry.derived.date)} (from the {d.since.registry} registry).</p>}
+      </section>
+    )}
+
+    <div class="prose rd__prose"><Content /></div>
+
+    {entry.claimResults.length > 0 && (
+      <section class="rd__block" aria-labelledby="claims">
+        <h2 id="claims">Claims behind this entry</h2>
+        <p class="rd__note">Each claim is checked automatically against a primary source. A machine check is not an expert review; review is recorded separately and is human-only.</p>
+        <ul class="rd__claims" role="list">
+          {entry.claimResults.map((c) => {
+            const om = OUTCOME_META[c.outcome];
+            return (
+              <li>
+                <div class="rd__claim-head"><StatusBadge tone={om.tone} label={om.label} size="sm" /><span class="mono">{c.id}</span></div>
+                <p>{c.statement}</p>
+                <p class="rd__observed mono">Observed: {c.observed}{c.checkedAt && <> · {fmtDate(c.checkedAt)}</>}</p>
+                <p class="rd__claim-sources">{c.sources.map((s, i) => <>{i > 0 && " · "}<a href={s.url}>{s.label ?? s.url}</a> <span class="mono">({s.kind})</span></>)}</p>
+                <p class="rd__observed mono">Review: {c.review.status === "expert-reviewed" ? `${c.review.reviewer}, ${c.review.reviewedAt}` : "not expert-reviewed"}</p>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    )}
+
+    {features.length > 0 && (
+      <section class="rd__block" aria-labelledby="verify">
+        <h2 id="verify">Verify it yourself</h2>
+        <p class="rd__note">With the Solana CLI, or with a raw RPC call. An activated feature account is owned by <code>Feature111111111111111111111111111111111111</code>; its first data byte is 1, followed by the activation slot.</p>
+        <pre class="rd__code" tabindex="0" aria-label="Commands to check these feature gates"><code>{features.map(({ name, g }) => `# ${name}\nsolana feature status ${g!.id} --url mainnet-beta`).join("\n\n")}
+
+{`curl -s https://api.mainnet-beta.solana.com -H 'content-type: application/json' \\\n  -d '{"jsonrpc":"2.0","id":1,"method":"getAccountInfo","params":["${features[0].g!.id}",{"encoding":"base64"}]}'`}</code></pre>
+      </section>
+    )}
+
+    {d.pages.length > 0 && (
+      <section class="rd__block" aria-labelledby="pages">
+        <h2 id="pages">SolRef pages this affects</h2>
+        <ul class="rd__links" role="list">{d.pages.map((p) => <li><a href={p}>{pageTitles.get(p) ?? p}</a></li>)}</ul>
+      </section>
+    )}
+
+    <section class="rd__block" aria-labelledby="sources">
+      <h2 id="sources">Sources</h2>
+      <ul class="rd__links" role="list">{d.sources.map((s) => <li><a href={s.url}>{s.label}</a></li>)}</ul>
+    </section>
+
+    <footer class="rd__foot mono">
+      <span>Explanation updated {fmtDate(d.updated.toISOString())}</span>
+      <a href={editUrl(`content/radar/${d.id}.md`)}>Edit this entry</a>
+      <a href={reportUrl(d.title, path)}>Report an error</a>
+    </footer>
+  </article>
+</SiteLayout>
+
+<style>
+  .rd { position: relative; z-index: 1; padding-top: 36px; max-width: 880px; }
+  .crumb a { color: var(--text-mid); }
+  .crumb { font-size: 12px; color: var(--text-dim); display: flex; gap: 8px; }
+  .rd__head { margin-top: 18px; }
+  .rd__badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .rd__impact { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--text-dim); }
+  .rd__head .page-title { margin-top: 14px; }
+  .rd__facts { display: flex; flex-wrap: wrap; gap: 1px; margin-top: 26px; border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; background: var(--line); }
+  .rd__facts > div { flex: 1 1 180px; background: var(--surface); padding: 12px 14px; }
+  .rd__facts dt { font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--text-dim); }
+  .rd__facts dd { font-size: 13.5px; color: var(--text); margin-top: 5px; line-height: 1.45; }
+  .rd__facts a, .rd__links a, .rd__claim-sources a, .rd__foot a { color: var(--accent); }
+  .rd__block { margin-top: 40px; }
+  .rd__block h2 { font-size: 20px; font-weight: 650; letter-spacing: -.01em; }
+  .rd__note { font-size: 13.5px; color: var(--text-dim); margin-top: 6px; line-height: 1.6; max-width: 72ch; }
+  .rd__table-wrap { margin-top: 14px; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-md); }
+  .rd__table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .rd__table th, .rd__table td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .rd__table tr:last-child th, .rd__table tr:last-child td { border-bottom: 0; }
+  .rd__table thead th { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--text-dim); font-weight: 500; background: var(--surface); }
+  .rd__table tbody th { font-weight: 400; min-width: 220px; }
+  .rd__table tbody th code { font-size: 12px; color: var(--text); }
+  .rd__table tbody th span { display: block; font-size: 12px; color: var(--text-dim); margin-top: 4px; }
+  .rd__cell strong { display: block; font-size: 12.5px; font-weight: 600; }
+  .rd__cell span { display: block; font-family: var(--font-mono); font-size: 11.5px; color: var(--text-dim); margin-top: 3px; font-variant-numeric: tabular-nums; }
+  .rd__cell--on strong { color: var(--st-live); }
+  .rd__cell--off strong, .rd__cell--na { color: var(--text-dim); }
+  .rd__pkgs { list-style: none; margin-top: 12px; display: grid; gap: 8px; }
+  .rd__pkgs li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; font-size: 14px; }
+  .rd__pkgs .mono { font-size: 11.5px; color: var(--text-dim); }
+  .rd__prose { margin-top: 36px; }
+  .rd__claims { list-style: none; margin-top: 14px; display: grid; gap: 10px; }
+  .rd__claims li { border: 1px solid var(--line); border-radius: var(--r-md); padding: 14px 16px; background: var(--surface); }
+  .rd__claim-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .rd__claim-head .mono { font-size: 11px; color: var(--text-dim); }
+  .rd__claims p { font-size: 14px; line-height: 1.55; margin-top: 8px; }
+  .rd__observed { font-size: 11.5px !important; color: var(--text-dim); margin-top: 6px !important; }
+  .rd__claim-sources { font-size: 12.5px !important; }
+  .rd__claim-sources .mono { color: var(--text-dim); font-size: 11px; }
+  .rd__code { margin-top: 14px; padding: 16px; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--code-bg); overflow-x: auto; font-size: 12.5px; line-height: 1.6; }
+  .rd__links { margin-top: 12px; padding-left: 18px; display: grid; gap: 6px; font-size: 14.5px; }
+  .rd__foot { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 12px; color: var(--text-dim); }
+</style>
