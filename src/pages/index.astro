@@ -1,17 +1,304 @@
 ---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import StatusBadge from "../components/StatusBadge.astro";
 import { pageMeta } from "../lib/pages";
-import BaseLayout from "../layouts/BaseLayout.astro";
-import { withRoute } from "../compat/router";
-import LandingView from "../views/Landing";
-import RaysHero from "../components/RaysHero";
+import { concepts, categories } from "../lib/concepts";
+import { chapters } from "../lib/chapters";
+import { radarEntries, isChanged, statusMeta, AUDIENCE_LABEL } from "../lib/radar";
+import { claims, claimById, gates, fmtDate, lastCollected } from "../lib/verification";
+import { SITE } from "../lib/site";
 
-const Landing = withRoute(LandingView);
+const meta = pageMeta("/");
+const entries = await radarEntries();
+const recent = entries.filter(isChanged).slice(0, 4);
+const coming = entries.filter((e) => !isChanged(e)).slice(0, 5);
+const collected = lastCollected();
+const mainnet = gates.clusters?.["mainnet-beta"];
+
+// "Mainnet now": each row is tied to a feature gate and rendered from the
+// snapshot. If the gate is not active (or the backing claim is no longer
+// machine-verified), the row says so instead of showing the value.
+const STATE: { label: string; value: string; feature: string; radar: string; claim?: string }[] = [
+  { label: "Consensus", value: "Alpenglow (Votor)", feature: "alpenglow", radar: "alpenglow" },
+  { label: "Slot time", value: "200 ms", feature: "reduce_slot_time_to_200ms", radar: "slot-time-200ms" },
+  { label: "Block limits", value: "50M CU · 20M per writable account", feature: "reduce_slot_time_to_200ms", radar: "block-limits-200ms", claim: "block-limits-at-200ms" },
+  { label: "Transaction formats", value: "legacy · v0 · v1", feature: "enable_tx_v1", radar: "transaction-v1" },
+  { label: "New deployments", value: "SBPFv3 only", feature: "disable_sbpf_v0_v1_v2_deployment", radar: "sbpf-v3-only-deployment" },
+];
+const stateRows = STATE.map((row) => {
+  const f = gates.features?.[row.feature];
+  if (!f) throw new Error(`Homepage state row "${row.label}" names unknown feature gate ${row.feature}`);
+  if (row.claim && !claimById(row.claim)) throw new Error(`Homepage state row "${row.label}" names unknown claim ${row.claim}`);
+  const g = f.clusters?.["mainnet-beta"];
+  const outcome = row.claim ? claimById(row.claim)!.outcome : "verified";
+  // "manual" claims are read from pinned client source; show them, but say so
+  const claimOk = outcome === "verified" || outcome === "manual";
+  return { ...row, active: g?.state === "active", claimOk, fromSource: outcome === "manual", epoch: g?.activatedEpoch, at: g?.activatedAt };
+});
+
+const claimsVerified = claims.filter((c) => c.outcome === "verified").length;
+const claimsConflict = claims.filter((c) => c.outcome === "conflict").length;
+const pagesTotal = concepts.length + chapters.length;
+const pagesReviewed = concepts.filter((c) => c.reviewStatus === "expert-reviewed").length + chapters.filter((c) => c.reviewStatus === "expert-reviewed").length;
+const catCounts = categories.filter((c) => c !== "All").map((c) => ({ c, n: concepts.filter((x) => x.tag === c).length })).filter((x) => x.n > 0);
+const orderedChapters = [...chapters].sort((a, b) => a.sequence - b.sequence);
+
+const JUMP = [
+  ["Program Derived Addresses", "/docs/pda"],
+  ["Transaction v1", "/radar/transaction-v1"],
+  ["Alpenglow", "/docs/alpenglow"],
+  ["Compute units", "/docs/compute-units"],
+  ["Async execution", "/docs/async-execution"],
+] as const;
+
+const LABS = [
+  { to: "/lifecycle", title: "Transaction lifecycle", desc: "Follow one transaction from signature to finality, stage by stage." },
+  { to: "/labs#sealevel", title: "Sealevel scheduler", desc: "Change which accounts each transaction writes and see what runs in parallel." },
+  { to: "/labs#fees", title: "Fee & compute estimator", desc: "Set the compute-unit limit and price; read the base and priority fee." },
+  { to: "/sandwich", title: "Sandwich simulator", desc: "Slippage, bundles and protection, on a model pool." },
+  { to: "/labs#poh", title: "Proof of History", desc: "The SHA-256 clock as it worked under Tower BFT. Historical model." },
+  { to: "/labs#tower", title: "Tower lockouts", desc: "The lockout rule Votor replaced on mainnet. Historical model." },
+];
 ---
-<BaseLayout
-  {...pageMeta("/")}
-  jsonLd={{ "@context": "https://schema.org", "@type": "WebSite", name: "SolRef", url: Astro.site!.href }}
->
-  <Landing route={{ pathname: "/" }}>
-    <RaysHero slot="hero" client:visible />
-  </Landing>
-</BaseLayout>
+<SiteLayout {...meta} jsonLd={{ "@context": "https://schema.org", "@type": "WebSite", name: "SolRef", url: SITE.url + "/" }}>
+  <div class="shell home">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__main">
+        <p class="eyebrow">Independent Solana engineering reference</p>
+        <h1 id="hero-title" class="hero__title">How Solana works, at the depth you need to build on it.</h1>
+        <p class="hero__lead">
+          {concepts.length} concept references, {chapters.length} ordered guides and interactive labs on execution, consensus,
+          networking and programs. Protocol status is checked against mainnet, and every page says when it was checked and by whom.
+        </p>
+        <button type="button" class="hero__search" data-open-search>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+          <span>Search concepts, SIMDs and feature gates</span>
+          <kbd>⌘K</kbd>
+        </button>
+        <nav class="hero__jump" aria-label="Popular pages">
+          <span class="mono">Jump to</span>
+          {JUMP.map(([label, to]) => <a href={to}>{label}</a>)}
+        </nav>
+      </div>
+
+      <aside class="state" aria-labelledby="state-title">
+        <div class="state__head">
+          <h2 id="state-title">Mainnet now</h2>
+          <a class="mono" href="/radar/method">How this is checked</a>
+        </div>
+        <dl class="state__rows">
+          {stateRows.map((r) => (
+            <div class="state__row">
+              <dt>{r.label}</dt>
+              <dd>
+                {r.active && r.claimOk
+                  ? <a href={`/radar/${r.radar}`}>{r.value}</a>
+                  : <a class="state__off" href={`/radar/${r.radar}`}>{r.active ? "Being re-checked" : "Gate not active"}</a>}
+                {r.active && r.claimOk && r.epoch != null && <span class="mono">{r.fromSource ? "Agave source · " : ""}since epoch {r.epoch}{r.at && <> · {fmtDate(r.at, { year: "numeric", month: "short" })}</>}</span>}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <p class="state__foot mono">
+          From feature-gate accounts{mainnet?.epoch != null && <> · epoch {mainnet.epoch}</>} · {fmtDate(collected, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })} UTC
+        </p>
+      </aside>
+    </section>
+
+    <section class="block" aria-labelledby="recent-title">
+      <div class="block__head">
+        <h2 id="recent-title">Recently changed</h2>
+        <a class="mono" href="/radar">All of Radar →</a>
+      </div>
+      <div class="recent">
+        <ol class="recent__list" role="list">
+          {recent.map((e) => { const sm = statusMeta(e); return (
+            <li>
+              <div class="recent__meta">
+                <StatusBadge tone={sm.tone} label={sm.label} size="sm" />
+                {e.data.breaking && <StatusBadge tone="danger" label="Breaking" size="sm" />}
+                {e.derived.date && <time class="mono" datetime={e.derived.date}>{fmtDate(e.derived.date)}</time>}
+              </div>
+              <h3><a href={`/radar/${e.data.id}`}>{e.data.title}</a></h3>
+              <p>{e.data.summary}</p>
+              <p class="recent__for mono">For {e.data.audience.map((a) => AUDIENCE_LABEL[a]).join(", ")}</p>
+            </li>
+          ); })}
+        </ol>
+        <div class="coming">
+          <h3 class="eyebrow">In flight</h3>
+          <ul role="list">
+            {coming.map((e) => { const sm = statusMeta(e); return (
+              <li><a href={`/radar/${e.data.id}`}>{e.data.title}</a><StatusBadge tone={sm.tone} label={sm.label} size="sm" /></li>
+            ); })}
+          </ul>
+          <a class="coming__rss mono" href="/radar/feed.xml">Follow via RSS</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="learn-title">
+      <div class="block__head">
+        <h2 id="learn-title">Learn it in order</h2>
+        <a class="mono" href="/learn">The learning path →</a>
+      </div>
+      <ol class="path" role="list">
+        {orderedChapters.map((c) => (
+          <li>
+            <a href={`/deep-dives/${c.id}`}>
+              <span class="path__n mono">{String(c.sequence).padStart(2, "0")}</span>
+              <span class="path__t">{c.title}</span>
+              <span class="path__d">{c.summary}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="block" aria-labelledby="ref-title">
+      <div class="block__head">
+        <h2 id="ref-title">Or look it up</h2>
+        <a class="mono" href="/docs">All {concepts.length} concepts →</a>
+      </div>
+      <ul class="cats" role="list">
+        {catCounts.map(({ c, n }) => (
+          <li><a href={`/docs?cat=${encodeURIComponent(c)}`}><span>{c}</span><span class="mono">{n}</span></a></li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="block" aria-labelledby="labs-title">
+      <div class="block__head">
+        <h2 id="labs-title">Labs</h2>
+        <a class="mono" href="/labs">All labs →</a>
+      </div>
+      <ul class="labs" role="list">
+        {LABS.map((l) => (
+          <li><a href={l.to}><span class="labs__t">{l.title}</span><span class="labs__d">{l.desc}</span></a></li>
+        ))}
+      </ul>
+      <p class="labs__note">Labs run entirely in your browser. None of them asks for a wallet, a private key or a seed phrase, and none of them sends a transaction.</p>
+    </section>
+
+    <section class="block trust" aria-labelledby="trust-title">
+      <div class="block__head">
+        <h2 id="trust-title">What you can check</h2>
+      </div>
+      <div class="trust__grid">
+        <div>
+          <h3>Checked against the chain</h3>
+          <p class="trust__num"><strong>{claimsVerified}</strong> of {claims.length} claims machine-verified{claimsConflict > 0 && <>, <strong>{claimsConflict}</strong> in conflict</>}</p>
+          <p>Feature gates are read from mainnet, devnet and testnet; SDK versions from npm, crates.io and GitHub. Last run {fmtDate(collected)}.</p>
+          <a href="/radar/method">The method</a>
+        </div>
+        <div>
+          <h3>Reviewed by people</h3>
+          <p class="trust__num"><strong>{pagesReviewed}</strong> of {pagesTotal} pages expert-reviewed</p>
+          <p>A machine check is not a review. Pages say whether a named expert has reviewed them, and none is marked reviewed without one.</p>
+          <a href={`${SITE.repo}/issues/new?labels=review&title=Offer%20to%20review`}>Offer to review a page</a>
+        </div>
+        <div>
+          <h3>Open and correctable</h3>
+          <p class="trust__num">Content licensed <strong>GPL-3.0</strong></p>
+          <p>Every page and every claim is in a public repository. Corrections need a primary source and land as reviewable pull requests.</p>
+          <a href={`${SITE.repo}/issues/new?labels=correction`}>Report an error</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</SiteLayout>
+
+<style>
+  .home { position: relative; z-index: 1; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 56px; align-items: start; padding-top: 56px; }
+  .hero__title { font-size: clamp(36px, 5.2vw, 60px); line-height: 1.02; letter-spacing: -.035em; font-weight: 750; margin-top: 14px; max-width: 14ch; text-wrap: balance; }
+  .hero__lead { margin-top: 20px; font-size: 17px; line-height: 1.6; color: var(--text-mid); max-width: 58ch; }
+  .hero__search { margin-top: 28px; display: flex; align-items: center; gap: 12px; width: 100%; max-width: 520px; height: 52px; padding: 0 12px 0 18px; border-radius: 14px; border: 1px solid var(--line-2); background: var(--surface); color: var(--text-dim); font: inherit; font-size: 15px; text-align: left; cursor: text; transition: border-color .18s var(--ease-out), background .18s var(--ease-out); }
+  .hero__search span { flex: 1; }
+  .hero__search:hover { border-color: var(--line-3); color: var(--text-mid); }
+  .hero__search kbd { font-family: var(--font-mono); font-size: 11.5px; padding: 3px 7px; border-radius: 6px; border: 1px solid var(--line-2); background: var(--surface-2); color: var(--text-mid); }
+  .hero__jump { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 16px; font-size: 13.5px; }
+  .hero__jump .mono { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--text-dim); }
+  .hero__jump a { color: var(--text-mid); text-decoration: underline; text-decoration-color: var(--line-3); text-underline-offset: 4px; }
+  .hero__jump a:hover { color: var(--text); text-decoration-color: var(--accent); }
+
+  .state { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: hidden; margin-top: 8px; }
+  .state__head { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+  .state__head h2 { font-size: 13px; font-weight: 650; letter-spacing: .01em; }
+  .state__head h2::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 99px; background: var(--st-live); margin-right: 9px; vertical-align: 1px; }
+  .state__head a { font-size: 11px; color: var(--text-dim); }
+  .state__head a:hover { color: var(--accent); }
+  .state__rows { margin: 0; }
+  .state__row { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 12px; padding: 12px 18px; border-bottom: 1px solid var(--line); }
+  .state__row dt { font-size: 12.5px; color: var(--text-dim); padding-top: 1px; }
+  .state__row dd { font-size: 14px; font-weight: 550; }
+  .state__row dd a:hover { color: var(--accent); }
+  .state__row dd .mono { display: block; font-size: 11px; font-weight: 400; color: var(--text-dim); margin-top: 3px; }
+  .state__off { color: var(--text-dim); font-weight: 400; }
+  .state__foot { padding: 11px 18px; font-size: 11px; color: var(--text-dim); }
+
+  .block { margin-top: 88px; }
+  .block__head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+  .block__head h2 { font-size: 22px; font-weight: 700; letter-spacing: -.015em; }
+  .block__head a { font-size: 12px; color: var(--text-dim); }
+  .block__head a:hover { color: var(--accent); }
+
+  .recent { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 48px; }
+  .recent__list { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+  .recent__list li { padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .recent__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .recent__meta time { font-size: 11.5px; color: var(--text-dim); }
+  .recent h3 { font-size: 16.5px; font-weight: 650; line-height: 1.3; margin-top: 10px; letter-spacing: -.01em; }
+  .recent h3 a:hover { color: var(--accent); }
+  .recent__list p { font-size: 14px; line-height: 1.55; color: var(--text-mid); margin-top: 6px; }
+  .recent__list .recent__for { font-size: 11px; color: var(--text-dim); margin-top: 10px; }
+  .coming { padding-top: 22px; }
+  .coming ul { list-style: none; margin-top: 12px; }
+  .coming li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .coming li a:hover { color: var(--accent); }
+  .coming__rss { display: inline-block; margin-top: 14px; font-size: 11.5px; color: var(--text-dim); }
+  .coming__rss:hover { color: var(--accent); }
+
+  .path { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); counter-reset: none; }
+  .path a { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 20px 20px 22px 0; border-bottom: 1px solid var(--line); }
+  .path li:nth-child(4n + 2) a, .path li:nth-child(4n + 3) a, .path li:nth-child(4n + 4) a { padding-left: 20px; border-left: 1px solid var(--line); }
+  .path__n { font-size: 11px; color: var(--accent); }
+  .path__t { font-size: 15.5px; font-weight: 650; }
+  .path a:hover .path__t { color: var(--accent); }
+  .path__d { font-size: 13px; color: var(--text-dim); line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+  .cats { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; }
+  .cats a { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 15px; font-weight: 550; }
+  .cats a .mono { font-size: 12px; color: var(--text-dim); font-weight: 400; }
+  .cats a:hover span:first-child { color: var(--accent); }
+
+  .labs { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+  .labs a { display: block; height: 100%; padding: 18px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); transition: border-color .18s var(--ease-out); }
+  .labs a:hover { border-color: var(--line-3); }
+  .labs__t { display: block; font-size: 15px; font-weight: 650; }
+  .labs__d { display: block; font-size: 13.5px; color: var(--text-mid); line-height: 1.55; margin-top: 6px; }
+  .labs__note { font-size: 13px; color: var(--text-dim); margin-top: 14px; }
+
+  .trust__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; padding-top: 22px; }
+  .trust h3 { font-size: 15px; font-weight: 650; }
+  .trust__num { font-size: 14px; color: var(--text-mid); margin-top: 10px; }
+  .trust__num strong { font-size: 24px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .trust p:not(.trust__num) { font-size: 13.5px; color: var(--text-dim); line-height: 1.6; margin-top: 8px; }
+  .trust a { display: inline-block; margin-top: 10px; font-size: 13.5px; color: var(--accent); }
+
+  @media (max-width: 980px) {
+    .hero { grid-template-columns: 1fr; gap: 36px; padding-top: 32px; }
+    .recent { grid-template-columns: 1fr; gap: 8px; }
+    .path { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .path li a { padding-left: 0 !important; border-left: 0 !important; padding-right: 16px; }
+    .path li:nth-child(even) a { padding-left: 16px !important; border-left: 1px solid var(--line) !important; }
+    .labs, .cats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .recent__list, .path, .labs, .cats, .trust__grid { grid-template-columns: 1fr; }
+    .path li:nth-child(even) a { padding-left: 0 !important; border-left: 0 !important; }
+    .block { margin-top: 64px; }
+    .state__row { grid-template-columns: 1fr; gap: 3px; }
+    .hero__lead { font-size: 16px; }
+  }
+</style>

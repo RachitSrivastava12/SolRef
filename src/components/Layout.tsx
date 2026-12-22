@@ -14,7 +14,6 @@ export default function Layout({ children, wide }: { children: ReactNode; wide?:
     const prefixes = item?.match ?? [to];
     return prefixes.some((p) => loc.pathname === p || loc.pathname.startsWith(`${p}/`));
   };
-  const isLanding = loc.pathname === "/";
 
   const dockStyle: CSSProperties = {
     pointerEvents: "auto",
@@ -95,7 +94,7 @@ export default function Layout({ children, wide }: { children: ReactNode; wide?:
         </nav>
       </header>
 
-      <main id="main" tabIndex={-1} style={{ position: "relative", zIndex: 1, background: "var(--bg)", paddingTop: isLanding ? 0 : 84 }}>{children}</main>
+      <main id="main" tabIndex={-1} style={{ position: "relative", zIndex: 1, background: "var(--bg)", paddingTop: 84 }}>{children}</main>
 
       {/* FOOTER */}
       <footer className="site-footer">
