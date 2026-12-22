@@ -96,8 +96,7 @@ SEO difference shows up for crawlers and link unfurlers that do not, which is wh
 - **PR #1 (AkashJana18)** edits `src/pages/ConceptPage.tsx`, `src/pages/Labs.tsx` and `src/lib/Labs.tsx`. After this branch
   those views live in `src/views/`, so the PR will conflict. The content files (`content/*.md`) merge cleanly.
 - **`og:image`** points at `/og/default.png`, which does not exist yet. It is planned with the design-system work.
-- **RSS** is linked in the layout but there is nothing to syndicate until Radar exists (Phase 5). The link will be removed
-  until then.
+- **RSS:** the feed link was removed from the layout. It comes back with Radar (Phase 5), when there is something to syndicate.
 - **`.env.local`** contains what looks like a live API key (untracked, never committed). Revoke it if it is unused.
 
 ## Verification commands
