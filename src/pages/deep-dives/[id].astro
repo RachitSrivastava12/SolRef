@@ -1,0 +1,18 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { withRoute } from "../../compat/router";
+import ChapterPageView from "../../views/ChapterPage";
+import { chapters } from "../../lib/chapters";
+
+export function getStaticPaths() {
+  return chapters.map((chapter) => ({ params: { id: chapter.id } }));
+}
+
+const ChapterPage = withRoute(ChapterPageView);
+const { id } = Astro.params;
+const chapter = chapters.find((c) => c.id === id)!;
+const path = `/deep-dives/${id}`;
+---
+<BaseLayout title={`${chapter.title} — learning track`} description={chapter.outcome} path={path} type="article">
+  <ChapterPage route={{ pathname: path, params: { id } }} />
+</BaseLayout>

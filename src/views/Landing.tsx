@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, ExternalLink, BookOpen, FileText, Sparkles } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useState, useEffect, type ReactNode } from "react";
 import Layout from "../components/Layout";
 import RaysHero from "../components/RaysHero";
 import { concepts, conceptById, metaFor } from "../lib/concepts";
@@ -25,8 +25,8 @@ const INTERACTIVE = [
 ];
 
 const QUICK_LINKS = [
-  { label: "Solana Docs", url: "https://docs.solana.com", desc: "Official reference" },
-  { label: "Solana Cookbook", url: "https://solanacookbook.com", desc: "Practical recipes" },
+  { label: "Solana Docs", url: "https://solana.com/docs", desc: "Official reference" },
+  { label: "Solana Cookbook", url: "https://solana.com/developers/cookbook", desc: "Practical recipes" },
   { label: "Anchor", url: "https://www.anchor-lang.com", desc: "Program framework" },
   { label: "Helius Blog", url: "https://www.helius.dev/blog", desc: "Deep technical posts" },
   { label: "Jito Labs", url: "https://docs.jito.wtf", desc: "MEV infrastructure" },
@@ -60,14 +60,15 @@ function useLiveTps() {
   return { tps, epoch };
 }
 
-export default function Landing() {
+export default function Landing({ hero }: { hero?: ReactNode } = {}) {
   const { tps, epoch } = useLiveTps();
   const startChapter = chapters[0];
   const finishChapter = chapters[chapters.length - 1];
 
   return (
     <Layout>
-      <RaysHero />
+      <h1 className="sr-only">SolRef — how Solana actually works, end to end</h1>
+      {hero ?? <RaysHero />}
 
       {tps && (
         <div className="shell" style={{ position: "relative", zIndex: 1, paddingTop: 8, paddingBottom: 8 }}>
@@ -86,7 +87,7 @@ export default function Landing() {
                 <span style={{ width: 38, height: 38, borderRadius: 9, display: "flex", alignItems: "center", justifyContent: "center", color: "var(--neon-green)", background: "var(--surface-2)", border: "1px solid var(--line)" }}>{p.icon}</span>
                 <span className="doc-muted">{p.label}</span>
               </div>
-              <h3 style={{ fontSize: 18, fontWeight: 700, marginBottom: 8 }}>{p.title}</h3>
+              <h2 style={{ fontSize: 18, fontWeight: 700, marginBottom: 8 }}>{p.title}</h2>
               <p style={{ fontSize: 13.5, color: "var(--text-dim)", lineHeight: 1.55 }}>{p.desc}</p>
               <div style={{ marginTop: 14, display: "flex", alignItems: "center", gap: 6, fontSize: 13, color: "var(--text)", fontWeight: 650 }}>
                 Open <ArrowRight size={13} />

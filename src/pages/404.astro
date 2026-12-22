@@ -1,0 +1,10 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { withRoute } from "../compat/router";
+import NotFoundView from "../views/NotFound";
+
+const NotFound = withRoute(NotFoundView);
+---
+<BaseLayout title="Page not found" description="This SolRef page does not exist." path="/404" noindex>
+  <NotFound route={{ pathname: "/404" }} />
+</BaseLayout>

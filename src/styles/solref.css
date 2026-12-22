@@ -1551,3 +1551,14 @@ pre {
   .doc-row__icon { width: 36px; height: 36px; }
   .doc-row__title { flex-direction: column; align-items: flex-start; gap: 2px; }
 }
+
+/* ── Accessibility helpers (Astro migration) ─────────────────────────────── */
+.skip-link {
+  position: absolute; left: 12px; top: -48px; z-index: 100;
+  padding: 10px 14px; border-radius: 10px;
+  background: var(--surface-2); color: var(--text); border: 1px solid var(--line-2);
+  font-size: 14px; transition: top .15s var(--ease-out);
+}
+.skip-link:focus { top: 12px; outline: 2px solid var(--neon-green); outline-offset: 2px; }
+main:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--neon-green); outline-offset: 2px; }

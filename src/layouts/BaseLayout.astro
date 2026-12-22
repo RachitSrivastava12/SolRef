@@ -1,0 +1,78 @@
+---
+import "../index.css";
+import "../styles/solref.css";
+
+export interface Props {
+  title: string;
+  description: string;
+  /** Path for the canonical URL, e.g. "/docs/pda". Defaults to the current path. */
+  path?: string;
+  type?: "website" | "article";
+  noindex?: boolean;
+  /** ISO date for article:modified_time / dateModified */
+  modified?: string | null;
+  jsonLd?: Record<string, unknown>;
+}
+
+const { title, description, path, type = "website", noindex = false, modified, jsonLd } = Astro.props;
+const canonical = new URL(path ?? Astro.url.pathname, Astro.site).href.replace(/\/$/, "") || Astro.site!.href;
+const fullTitle = title === "SolRef" ? "SolRef — Solana engineering reference" : `${title} · SolRef`;
+const ogImage = new URL("/og/default.png", Astro.site).href;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png?v=2" />
+    <link rel="apple-touch-icon" href="/favicon.png?v=2" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title="SolRef updates" href="/rss.xml" />
+    <meta name="theme-color" content="#050505" />
+    <meta property="og:site_name" content="SolRef" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@soldotref" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    {modified && <meta property="article:modified_time" content={modified} />}
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <slot />
+    <script is:inline>
+      // Header scroll state + mobile menu. No framework needed.
+      (function () {
+        var header = document.querySelector("[data-site-header]");
+        var onScroll = function () { if (header) header.classList.toggle("is-scrolled", window.scrollY > 12); };
+        onScroll();
+        window.addEventListener("scroll", onScroll, { passive: true });
+        var toggle = document.querySelector("[data-menu-toggle]");
+        var menu = document.querySelector("[data-mobile-menu]");
+        if (toggle && menu) {
+          toggle.addEventListener("click", function () {
+            var open = toggle.getAttribute("aria-expanded") !== "true";
+            toggle.setAttribute("aria-expanded", String(open));
+            menu.hidden = !open;
+          });
+          menu.addEventListener("click", function (e) {
+            if (e.target.closest("a,[data-open-search]")) { toggle.setAttribute("aria-expanded", "false"); menu.hidden = true; }
+          });
+        }
+      })();
+    </script>
+    <script src="../scripts/search-loader.ts"></script>
+  </body>
+</html>

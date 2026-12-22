@@ -1,0 +1,51 @@
+{
+ "desktop": {
+  "/": {
+   "color-contrast": 34,
+   "label-content-name-mismatch": 2
+  },
+  "/docs/proof-of-history": {
+   "color-contrast": 40,
+   "label-content-name-mismatch": 2
+  },
+  "/docs/pda": {
+   "color-contrast": 13,
+   "label-content-name-mismatch": 2
+  },
+  "/deep-dives/consensus-finality": {
+   "color-contrast": 18,
+   "label-content-name-mismatch": 2
+  },
+  "/labs": {
+   "color-contrast": 33,
+   "label-content-name-mismatch": 2,
+   "label": 2
+  }
+ },
+ "mobile": {
+  "/": {
+   "color-contrast": 33,
+   "label-content-name-mismatch": 1
+  },
+  "/docs/proof-of-history": {
+   "color-contrast": 39,
+   "label-content-name-mismatch": 1,
+   "scrollable-region-focusable": 3
+  },
+  "/docs/pda": {
+   "color-contrast": 12,
+   "label-content-name-mismatch": 1,
+   "scrollable-region-focusable": 2
+  },
+  "/deep-dives/consensus-finality": {
+   "color-contrast": 17,
+   "label-content-name-mismatch": 1
+  },
+  "/labs": {
+   "color-contrast": 32,
+   "label-content-name-mismatch": 1,
+   "label": 2,
+   "scrollable-region-focusable": 1
+  }
+ }
+}

@@ -1,0 +1,37 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { withRoute } from "../../compat/router";
+import ConceptPageView from "../../views/ConceptPage";
+import ConceptLab, { hasLab } from "../../lib/Labs";
+import { concepts } from "../../lib/concepts";
+import { deepDiveFor } from "../../lib/deepDives";
+
+export function getStaticPaths() {
+  return concepts.map((concept) => ({ params: { id: concept.id } }));
+}
+
+const ConceptPage = withRoute(ConceptPageView);
+const { id } = Astro.params;
+const concept = concepts.find((c) => c.id === id)!;
+const dive = deepDiveFor(id);
+const description = concept.desc.length > 158 ? `${concept.desc.slice(0, 155).replace(/\s+\S*$/, "")}…` : concept.desc;
+const path = `/docs/${id}`;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  headline: concept.title,
+  description,
+  url: new URL(path, Astro.site).href,
+  ...(concept.lastReviewed ? { dateModified: concept.lastReviewed } : {}),
+  isPartOf: { "@type": "WebSite", name: "SolRef", url: Astro.site!.href },
+  license: "https://www.gnu.org/licenses/gpl-3.0.txt",
+  proficiencyLevel: concept.level,
+  ...(dive ? { articleSection: ["Reference", "Deep dive"] } : {}),
+};
+---
+<BaseLayout title={concept.title} description={description} path={path} type="article" modified={concept.lastReviewed} jsonLd={jsonLd}>
+  <ConceptPage route={{ pathname: path, params: { id } }}>
+    {hasLab(id) && <ConceptLab slot="lab" client:visible id={id} />}
+  </ConceptPage>
+</BaseLayout>
+<script src="../../scripts/docs-page.ts"></script>

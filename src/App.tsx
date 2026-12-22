@@ -8,18 +8,18 @@ import { Analytics } from "@vercel/analytics/react";
 
 // Landing loads eagerly (first paint); everything else is lazy so heavy deps
 // like Monaco only download when that route is actually opened.
-import Landing from "./pages/Landing";
-const DocsIndex = lazy(() => import("./pages/DocsIndex"));
-const ConceptPage = lazy(() => import("./pages/ConceptPage"));
-const DeepDives = lazy(() => import("./pages/DeepDives"));
-const ChapterPage = lazy(() => import("./pages/ChapterPage"));
-const Innovations = lazy(() => import("./pages/Innovations"));
-const Lifecycle = lazy(() => import("./pages/Lifecycle"));
-const SandwichSim = lazy(() => import("./pages/SandwichSim"));
-const Learn = lazy(() => import("./pages/Learn"));
-const Labs = lazy(() => import("./pages/Labs"));
-const Resources = lazy(() => import("./pages/Resources"));
-const NotFound = lazy(() => import("./pages/NotFound"));
+import Landing from "./views/Landing";
+const DocsIndex = lazy(() => import("./views/DocsIndex"));
+const ConceptPage = lazy(() => import("./views/ConceptPage"));
+const DeepDives = lazy(() => import("./views/DeepDives"));
+const ChapterPage = lazy(() => import("./views/ChapterPage"));
+const Innovations = lazy(() => import("./views/Innovations"));
+const Lifecycle = lazy(() => import("./views/Lifecycle"));
+const SandwichSim = lazy(() => import("./views/SandwichSim"));
+const Learn = lazy(() => import("./views/Learn"));
+const Labs = lazy(() => import("./views/Labs"));
+const Resources = lazy(() => import("./views/Resources"));
+const NotFound = lazy(() => import("./views/NotFound"));
 
 const queryClient = new QueryClient();
 

@@ -1,0 +1,16 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { withRoute } from "../compat/router";
+import LabsView from "../views/Labs";
+import ConceptLab from "../lib/Labs";
+
+const Labs = withRoute(LabsView);
+---
+<BaseLayout title="Labs" description="Interactive widgets for Proof of History, Sealevel scheduling, priority fees and Tower lockouts — each linked to its reference page." path="/labs">
+  <Labs route={{ pathname: "/labs" }}>
+    <ConceptLab slot="poh" client:visible id="proof-of-history" />
+    <ConceptLab slot="sealevel" client:visible id="sealevel" />
+    <ConceptLab slot="fees" client:visible id="priority-fees" />
+    <ConceptLab slot="tower" client:visible id="tower-bft" />
+  </Labs>
+</BaseLayout>

@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, type ReactNode } from "react";
 import { useParams, Link } from "react-router-dom";
 import {
   ArrowLeft, ArrowRight, Copy, Check, ExternalLink,
@@ -31,7 +31,7 @@ function useActiveSection(ids: string[]) {
   return active;
 }
 
-export default function ConceptPage() {
+export default function ConceptPage({ lab }: { lab?: ReactNode } = {}) {
   const { id = "" } = useParams();
   const concept = conceptById(id);
   const [copied, setCopied] = useState(false);
@@ -181,7 +181,7 @@ export default function ConceptPage() {
               <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 14 }}>
                 <span className="eyebrow">Try it</span>
               </div>
-              <ConceptLab id={m.id} />
+              {lab ?? <ConceptLab id={m.id} />}
             </section>
           )}
 
@@ -242,12 +242,12 @@ export default function ConceptPage() {
                   </span>
                   {concept.codeLanguage}
                 </span>
-                <button onClick={copy} style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "5px 10px", borderRadius: 7, background: "var(--surface-2)", border: "1px solid var(--line-2)", color: copied ? "var(--neon-green)" : "var(--text-dim)", fontSize: 11.5, fontFamily: "var(--font-mono)" }}>
+                <button type="button" onClick={copy} data-copy-target="concept-code" aria-label="Copy code" style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "5px 10px", borderRadius: 7, background: "var(--surface-2)", border: "1px solid var(--line-2)", color: copied ? "var(--neon-green)" : "var(--text-dim)", fontSize: 11.5, fontFamily: "var(--font-mono)" }}>
                   {copied ? <Check size={12} /> : <Copy size={12} />}{copied ? "Copied" : "Copy"}
                 </button>
               </div>
               <div className="codeblock__body">
-                <pre style={{ color: "var(--text-mid)" }}>{concept.code}</pre>
+                <pre id="concept-code" style={{ color: "var(--text-mid)" }}>{concept.code}</pre>
               </div>
             </div>
           </section>
@@ -285,7 +285,7 @@ export default function ConceptPage() {
         </article>
 
         {/* RIGHT — on this page */}
-        <aside className="docs-toc">
+        <aside className="docs-toc" data-toc aria-label="On this page">
           <div className="docs-toc__label">On this page</div>
           <nav style={{ marginBottom: 22 }}>
             {toc.map(([anchor, label]) => (

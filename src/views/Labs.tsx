@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Activity, Crosshair } from "lucide-react";
 import Layout from "../components/Layout";
@@ -17,7 +17,7 @@ const MORE = [
   { to: "/sandwich", icon: <Crosshair size={18} />, title: "Sandwich simulator", desc: "Set slippage and attacker size; see the extracted value and how protection changes it." },
 ];
 
-export default function Labs() {
+export default function Labs(slots: Partial<Record<"poh" | "sealevel" | "fees" | "tower", ReactNode>> = {}) {
   useEffect(() => {
     const h = window.location.hash.slice(1);
     if (h) {
@@ -56,7 +56,7 @@ export default function Labs() {
                   </Link>
                 )}
               </div>
-              <ConceptLab id={l.id} />
+              {slots[l.anchor as keyof typeof slots] ?? <ConceptLab id={l.id} />}
             </section>
           );
         })}
